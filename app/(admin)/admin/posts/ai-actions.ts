@@ -19,14 +19,49 @@ const rewriteInputSchema = z.object({
   instruction: z.string().trim().min(3, "Instruksi minimal 3 karakter.").max(500),
 });
 
+const articleCtaTargets = [
+  "auto",
+  "onlineMentoring",
+  "offlineMentoring",
+  "onlineCourse",
+  "websiteSeo",
+] as const;
+
+export type ArticleCtaTarget = (typeof articleCtaTargets)[number];
+
 const articleBriefSchema = z.object({
   topic: z.string().trim().min(5, "Topik artikel minimal 5 karakter.").max(300),
   focusKeyword: z.string().trim().max(120).optional(),
   audience: z.string().trim().max(200).optional(),
   tone: z.string().trim().max(100).optional(),
+  ctaTarget: z.enum(articleCtaTargets).optional(),
 });
 
 export type ArticleBriefInput = z.infer<typeof articleBriefSchema>;
+
+function getCtaInstruction(ctaTarget: ArticleCtaTarget): string {
+  switch (ctaTarget) {
+    case "websiteSeo":
+      return `7. Tutup "content" dengan ajakan bertindak (CTA) relevan dan sertakan persis 1 tombol CTA HTML semantik berikut:
+   <p><a data-type="cta-button" class="article-cta-btn" href="/services/website-seo" target="_blank" rel="noopener noreferrer">Pelajari Website SEO &amp; AI CMS</a></p>`;
+    case "onlineMentoring":
+      return `7. Tutup "content" dengan ajakan bertindak (CTA) relevan dan sertakan persis 1 tombol CTA HTML semantik berikut:
+   <p><a data-type="cta-button" class="article-cta-btn" href="/services/online-mentoring" target="_blank" rel="noopener noreferrer">Konsultasi Online Mentoring RidleyLab</a></p>`;
+    case "offlineMentoring":
+      return `7. Tutup "content" dengan ajakan bertindak (CTA) relevan dan sertakan persis 1 tombol CTA HTML semantik berikut:
+   <p><a data-type="cta-button" class="article-cta-btn" href="/services/offline-mentoring" target="_blank" rel="noopener noreferrer">Cek Jadwal Offline Mentoring RidleyLab</a></p>`;
+    case "onlineCourse":
+      return `7. Tutup "content" dengan ajakan bertindak (CTA) relevan dan sertakan persis 1 tombol CTA HTML semantik berikut:
+   <p><a data-type="cta-button" class="article-cta-btn" href="/services/online-course" target="_blank" rel="noopener noreferrer">Pelajari Online Course RidleyLab</a></p>`;
+    case "auto":
+    default:
+      return `7. Tutup "content" dengan ajakan bertindak (CTA) relevan dan sertakan persis 1 tombol CTA HTML semantik yang paling cocok dengan topik artikel:
+   - Jika topik membahas SEO website, Google Search, Schema.org, Google Business Profile (GBP), PageSpeed, atau AI-CMS, gunakan:
+     <p><a data-type="cta-button" class="article-cta-btn" href="/services/website-seo" target="_blank" rel="noopener noreferrer">Pelajari Website SEO &amp; AI CMS</a></p>
+   - Jika topik membahas social media, TikTok/Instagram, sistem konten tim, SOP admin closing, atau AI marketing umum, gunakan:
+     <p><a data-type="cta-button" class="article-cta-btn" href="/services/online-mentoring" target="_blank" rel="noopener noreferrer">Konsultasi Online Mentoring RidleyLab</a></p>`;
+  }
+}
 
 export async function generateSEO(content: string, focusKeyword?: string) {
   try {
@@ -57,7 +92,7 @@ export async function generateSEO(content: string, focusKeyword?: string) {
       ? `Sertakan focus keyword "${parsed.data.focusKeyword}" secara natural di awal judul maupun meta description.`
       : "";
 
-    const prompt = `Anda adalah spesialis SEO bahasa Indonesia untuk RidleyLab (platform pelatihan AI Social Media Marketing bisnis jasa).
+    const prompt = `Anda adalah spesialis SEO bahasa Indonesia untuk RidleyLab (platform pelatihan AI Social Media Marketing & layanan Website SEO + AI CMS untuk bisnis jasa di Indonesia).
 Berdasarkan konten artikel berikut, buat:
 1. "title": Judul artikel SEO-friendly maksimal 60 karakter.
 2. "description": Meta description persuasif antara 120 hingga 155 karakter.
@@ -175,11 +210,14 @@ export async function generateFullArticle(input: string | ArticleBriefInput) {
     const {
       topic,
       focusKeyword = "",
-      audience = "Pemilik bisnis jasa, UMKM, klinik, konstruksi, dan tim marketing di Indonesia",
+      audience = "Pemilik bisnis jasa, UMKM, klinik, properti, konstruksi, dan tim marketing di Indonesia",
       tone = "Praktis, terstruktur, dan mudah dipraktekkan",
+      ctaTarget = "auto",
     } = parsed.data;
 
-    const prompt = `Anda adalah senior content strategist & SEO specialist berbahasa Indonesia untuk RidleyLab (platform pelatihan AI Social Media Marketing untuk bisnis jasa di Indonesia).
+    const ctaInstruction = getCtaInstruction(ctaTarget);
+
+    const prompt = `Anda adalah senior content strategist & SEO specialist berbahasa Indonesia untuk RidleyLab (platform pelatihan AI Social Media Marketing & layanan Website SEO + AI CMS untuk bisnis jasa di Indonesia).
 
 Susun artikel blog SEO yang mendalam dan komprehensif dari brief berikut:
 - Topik Utama: "${topic}"
@@ -191,11 +229,10 @@ Ketentuan Kualitas & Struktur (WAJIB DIPATUHI):
 1. Panjang artikel antara 1.200 hingga 1.600 kata. Tulis substansial, konkret, tidak normatif/klise.
 2. Paragraf pembuka langsung menjawab kebutuhan audiens dan menyebut focus keyword secara natural.
 3. Gunakan struktur heading HTML rapi: 4 sampai 5 heading <h2> serta beberapa <h3> pendukung di dalamnya. Jangan pakai tag <h1>.
-4. Sertakan contoh nyata penerapan untuk bisnis jasa di Indonesia (misalnya alur riset ide, contoh prompt AI siap pakai di dalam <blockquote>, SOP tim konten, atau alur konversi DM/WA).
+4. Sertakan contoh nyata penerapan untuk bisnis jasa di Indonesia (sesuai topik: misalnya alur riset ide & prompt AI di dalam <blockquote>, SOP tim konten, funnel DM/WA, atau checklist audit SEO teknikal, Schema.org, Google Business Profile, dan AI-CMS).
 5. Gunakan daftar poin (<ul><li> atau <ol><li>) dan penebalan (<strong>) agar artikel nyaman dipindai pembaca.
 6. JANGAN masukkan bagian FAQ ke dalam "content" HTML. Sebagai gantinya, susun tepat 3 tanya-jawab ringkas dan praktis di field JSON "faqs" (yang otomatis dirender sebagai Accordion FAQ + Schema FAQPage).
-7. Tutup "content" dengan ajakan bertindak (CTA) relevan dan sertakan persis 1 tombol CTA HTML semantik berikut:
-   <p><a data-type="cta-button" class="article-cta-btn" href="/services/online-mentoring" target="_blank" rel="noopener noreferrer">Konsultasi Online Mentoring RidleyLab</a></p>
+${ctaInstruction}
 8. Kembalikan HTML bersih (<p>, <h2>, <h3>, <ul>, <ol>, <li>, <strong>, <blockquote>, <a>) TANPA markdown dan TANPA backticks.
 
 Format respons HARUS berupa JSON murni persis dengan key berikut:

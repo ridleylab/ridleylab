@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 export interface TopicCategoryGroup {
   name: string;
   topics: string[];
+  defaultCta?: string;
 }
 
 interface TopicsExplorerProps {
@@ -24,6 +25,7 @@ export default function TopicsExplorer({ categories }: TopicsExplorerProps) {
       .filter((c) => activeCategory === "Semua" || c.name === activeCategory)
       .map((c) => ({
         name: c.name,
+        defaultCta: c.defaultCta,
         topics: q
           ? c.topics.filter((t) => t.toLowerCase().includes(q))
           : c.topics,
@@ -86,9 +88,12 @@ export default function TopicsExplorer({ categories }: TopicsExplorerProps) {
 
             <ul className="divide-y divide-zinc-100 dark:divide-zinc-800 max-h-[420px] overflow-y-auto p-2">
               {group.topics.map((topic, idx) => {
+                const ctaQuery = group.defaultCta
+                  ? `&cta=${encodeURIComponent(group.defaultCta)}`
+                  : "";
                 const writeUrl = `/admin/posts/new?topic=${encodeURIComponent(
                   topic
-                )}&category=${encodeURIComponent(group.name)}`;
+                )}&category=${encodeURIComponent(group.name)}${ctaQuery}`;
 
                 return (
                   <li

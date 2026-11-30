@@ -127,6 +127,32 @@ const topicCategories: TopicCategoryGroup[] = [
       "Review Kinerja Tim (Performance Review) Berbasis Data, Bukan Perasaan",
     ],
   },
+  {
+    name: "Website SEO & Local SEO",
+    defaultCta: "websiteSeo",
+    topics: [
+      "Checklist Audit SEO Website Bisnis Jasa: Dari Metadata hingga PageSpeed",
+      "Kenapa Website Company Profile Statis Sering Sepi Leads Organik?",
+      "Cara Mengisi Meta Title dan Meta Description agar CTR di Google Naik",
+      "Memahami Schema.org JSON-LD dan Pengaruhnya untuk Website Bisnis Jasa",
+      "Pentingnya Schema LocalBusiness untuk Bisnis Jasa di Yogyakarta & Indonesia",
+      "Cara Optimasi Google Business Profile agar Konsisten Muncul di Maps",
+      "Kesalahan Fatal NAP (Name, Address, Phone) yang Menghambat Local SEO",
+      "Cara Menautkan Website dan Google Business Profile Pakai Parameter UTM",
+      "Mengapa PageSpeed Mobile Berpengaruh Langsung ke Closing WhatsApp",
+      "Arsitektur Blog SEO dengan AI-CMS: Cara Memproduksi Artikel Tanpa Thin Content",
+      "Cara Memakai Live SERP Preview dan SEO Checklist Sebelum Publish Artikel",
+      "Panduan Migrasi Website Lama ke Sistem Baru Tanpa Merusak Ranking Google (301 Redirect)",
+      "Mengenal File /llms.txt agar Website Bisnis Mudah Dibaca Mesin AI Search",
+      "Perbedaan SEO Teknis vs SEO Konten untuk Bisnis Properti dan Kontraktor",
+      "Cara Merancang Halaman Layanan Website agar Langsung Mendorong Chat WhatsApp",
+      "Riset Keyword Berbasis Intent Pembeli (Transactional vs Informational) untuk B2B",
+      "Pentingnya Internal Linking di Blog untuk Mengangkat Halaman Penawaran Jasa",
+      "Kenapa Website Bisnis Perlu Perawatan Bulanan dan Monitoring Search Console",
+      "Sinergi TikTok & Instagram dengan Website SEO untuk Menangkap Prospek Aktif",
+      "Kesalahan Umum Website Agen Properti & Vendor B2B yang Membuat Google Sulit Mengindeks",
+    ],
+  },
 ];
 
 export default function TopikPage() {
@@ -142,9 +168,9 @@ export default function TopikPage() {
           List Topik Artikel ({totalCount} Ide)
         </h1>
         <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
-          Pilih salah satu dari {totalCount} ide konten di 4 pilar utama{" "}
-          {siteConfig.name} lalu klik <strong>Tulis Artikel</strong> untuk langsung
-          membuka AI Brief Modal.
+          Pilih salah satu dari {totalCount} ide konten di{" "}
+          {topicCategories.length} pilar utama {siteConfig.name} lalu klik{" "}
+          <strong>Tulis Artikel</strong> untuk langsung membuka AI Brief Modal.
         </p>
       </div>
 

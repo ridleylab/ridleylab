@@ -7,7 +7,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { programs } from "@/config/programs";
+import { programs, websiteSeoService } from "@/config/programs";
 import { locations } from "@/config/locations";
 
 export const metadata = {
@@ -55,6 +55,7 @@ export default function AdminSettingsPage() {
     { label: "Blog RSS Feed", path: "/blog/rss" },
     { label: "Default OG Image", path: "/opengraph-image" },
     { label: "Services Hub", path: "/services" },
+    { label: "Website SEO & AI CMS", path: websiteSeoService.path },
   ];
 
   const programRows = [
@@ -201,6 +202,31 @@ export default function AdminSettingsPage() {
               </Link>
             </div>
           ))}
+        </div>
+
+        <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+              MANAGED INFRASTRUCTURE
+            </p>
+            <p className="text-base font-semibold text-zinc-950 dark:text-zinc-50">
+              {websiteSeoService.name}
+            </p>
+            <p className="text-xs text-zinc-600 dark:text-zinc-400">
+              Setup Awal {websiteSeoService.setupPriceRange} ({websiteSeoService.setupPriceUnit}) · Bulanan{" "}
+              {websiteSeoService.monthlyPlans.map((p) => p.priceFormatted).join(" / ")} · GBP Add-on{" "}
+              {websiteSeoService.gbpAddon.priceLabel}
+            </p>
+          </div>
+          <Link
+            href={websiteSeoService.path}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 text-xs font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white shrink-0"
+          >
+            <span>{websiteSeoService.path}</span>
+            <ExternalLink size={11} />
+          </Link>
         </div>
       </div>
 

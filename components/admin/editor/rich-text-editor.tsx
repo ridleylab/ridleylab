@@ -32,7 +32,7 @@ import {
   UploadCloud,
 } from "lucide-react";
 import { getWhatsAppUrl } from "@/config/site";
-import { programs } from "@/config/programs";
+import { programs, websiteSeoService } from "@/config/programs";
 import { uploadFiles } from "@/utils/uploadthing";
 import { Button } from "@/components/ui/button";
 import { Modal } from "@/components/ui/modal";
@@ -530,15 +530,39 @@ function MenuBar({ editor, onOpenMediaGallery }: MenuBarProps) {
 
           <div className="flex flex-wrap gap-1.5">
             {[
-              { label: "Online Mentoring", href: programs.onlineMentoring.path },
-              { label: "Offline Mentoring", href: programs.offlineMentoring.path },
-              { label: "Online Course", href: programs.onlineCourse.path },
-              { label: "WhatsApp", href: getWhatsAppUrl() },
+              {
+                label: "Online Mentoring",
+                href: programs.onlineMentoring.path,
+                text: "Konsultasi Online Mentoring",
+              },
+              {
+                label: "Offline Mentoring",
+                href: programs.offlineMentoring.path,
+                text: "Cek Jadwal Offline Mentoring",
+              },
+              {
+                label: "Online Course",
+                href: programs.onlineCourse.path,
+                text: "Pelajari Online Course",
+              },
+              {
+                label: "Website SEO & AI CMS",
+                href: websiteSeoService.path,
+                text: "Pelajari Website SEO & AI CMS",
+              },
+              {
+                label: "WhatsApp",
+                href: getWhatsAppUrl(),
+                text: "Konsultasi via WhatsApp",
+              },
             ].map((preset) => (
               <button
                 key={preset.label}
                 type="button"
-                onClick={() => setCtaHref(preset.href)}
+                onClick={() => {
+                  setCtaHref(preset.href);
+                  setCtaText(preset.text);
+                }}
                 className="px-2.5 py-1 rounded-lg border border-zinc-200 dark:border-zinc-800 text-[11px] font-medium text-zinc-700 dark:text-zinc-300 hover:border-zinc-950 dark:hover:border-zinc-400 cursor-pointer"
               >
                 {preset.label}

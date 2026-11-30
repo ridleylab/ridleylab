@@ -4,6 +4,7 @@ import type { Editor } from "@tiptap/react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { HelpCircle, Lock, Plus, Sparkles, Trash2, Unlock } from "lucide-react";
+import type { ArticleCtaTarget } from "@/app/(admin)/admin/posts/ai-actions";
 import { deletePost, savePost } from "@/app/(admin)/admin/posts/actions";
 import type { PostFaqItem } from "@/lib/posts";
 import { siteConfig } from "@/config/site";
@@ -25,6 +26,7 @@ interface PostEditorShellProps {
   defaultAuthorName?: string;
   initialTopic?: string;
   initialCategoryId?: string;
+  initialCtaTarget?: ArticleCtaTarget;
   initialPost?: {
     id: string;
     title: string;
@@ -64,6 +66,7 @@ export default function PostEditorShell({
   defaultAuthorName = siteConfig.founder.name,
   initialTopic = "",
   initialCategoryId = "",
+  initialCtaTarget = "auto",
   initialPost,
 }: PostEditorShellProps) {
   const router = useRouter();
@@ -512,6 +515,7 @@ export default function PostEditorShell({
         open={isAiWriterOpen}
         onClose={() => setIsAiWriterOpen(false)}
         initialTopic={initialTopic}
+        initialCtaTarget={initialCtaTarget}
         onGenerated={(res) => {
           setTitle(res.title);
           setDescription(res.description);

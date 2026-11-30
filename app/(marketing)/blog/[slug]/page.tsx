@@ -13,7 +13,7 @@ import TableOfContents from "@/components/blog/table-of-contents";
 import JsonLd from "@/components/seo/json-ld";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { getBlogPostSchemaGraph } from "@/lib/seo/schema";
-import { programs } from "@/config/programs";
+import { programs, websiteSeoService } from "@/config/programs";
 import { Accordion } from "@/components/ui/accordion";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { ButtonLink } from "@/components/ui/button";
@@ -102,6 +102,16 @@ export default async function PostPage({ params }: PostPageProps) {
   );
   const authorInitial =
     post.metadata.author.trim().charAt(0).toUpperCase() || "R";
+
+  const isWebsiteSeoTopic =
+    /\b(seo|website|schema|google business|gbp|pagespeed|sitemap|llms|cms|keyword|backlink|serp)\b/i.test(
+      [
+        post.metadata.category,
+        post.metadata.title,
+        post.metadata.slug,
+        post.metadata.focusKeyword || "",
+      ].join(" ")
+    );
 
   return (
     <>
@@ -207,34 +217,74 @@ export default async function PostPage({ params }: PostPageProps) {
                 {/* SOFT CONVERSION BANNER */}
                 <div className="mt-12 rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/70 p-7 sm:p-8">
                   <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2">
-                    Implementasi Bersama Tim
+                    {isWebsiteSeoTopic
+                      ? "Infrastruktur Website & SEO"
+                      : "Implementasi Bersama Tim"}
                   </p>
                   <h3 className="text-xl sm:text-2xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 mb-2">
-                    Ingin Memasang Sistem Konten &amp; Prompt AI Ini ke Tim
-                    Marketing Anda?
+                    {isWebsiteSeoTopic
+                      ? "Ingin Membangun Website SEO Profesional + AI CMS di Domain Anda?"
+                      : "Ingin Memasang Sistem Konten & Prompt AI Ini ke Tim Marketing Anda?"}
                   </h3>
                   <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-6">
-                    Pelajari fondasinya lewat Online Course (
-                    {programs.onlineCourse.priceFormatted}) atau bimbing tim
-                    Anda 8x sesi privat lewat Online Mentoring Google Meet (
-                    {programs.onlineMentoring.priceFormatted}).
+                    {isWebsiteSeoTopic ? (
+                      <>
+                        Pasang fondasi Technical SEO, Schema.org, Local SEO
+                        (GBP), dan AI-CMS langsung di domain perusahaan Anda (
+                        Setup Awal {websiteSeoService.setupPriceRange}, perawatan{" "}
+                        {websiteSeoService.monthlyStartingLabel}).
+                      </>
+                    ) : (
+                      <>
+                        Pelajari fondasinya lewat Online Course (
+                        {programs.onlineCourse.priceFormatted}) atau bimbing tim
+                        Anda 8x sesi privat lewat Online Mentoring Google Meet (
+                        {programs.onlineMentoring.priceFormatted}).
+                      </>
+                    )}
                   </p>
                   <div className="flex flex-col sm:flex-row gap-3">
-                    <ButtonLink
-                      href={programs.onlineMentoring.path}
-                      variant="primary"
-                      size="md"
-                    >
-                      <span>Lihat Online Mentoring</span>
-                      <ArrowRight size={15} />
-                    </ButtonLink>
-                    <ButtonLink
-                      href={programs.onlineCourse.path}
-                      variant="outline"
-                      size="md"
-                    >
-                      Cek Online Course
-                    </ButtonLink>
+                    {isWebsiteSeoTopic ? (
+                      <>
+                        <ButtonLink
+                          href={websiteSeoService.path}
+                          variant="primary"
+                          size="md"
+                          className="whitespace-nowrap"
+                        >
+                          <span>Detail Website SEO</span>
+                          <ArrowRight size={15} />
+                        </ButtonLink>
+                        <ButtonLink
+                          href="/services"
+                          variant="outline"
+                          size="md"
+                          className="whitespace-nowrap"
+                        >
+                          Lihat Semua Layanan
+                        </ButtonLink>
+                      </>
+                    ) : (
+                      <>
+                        <ButtonLink
+                          href={programs.onlineMentoring.path}
+                          variant="primary"
+                          size="md"
+                          className="whitespace-nowrap"
+                        >
+                          <span>Lihat Online Mentoring</span>
+                          <ArrowRight size={15} />
+                        </ButtonLink>
+                        <ButtonLink
+                          href={websiteSeoService.path}
+                          variant="outline"
+                          size="md"
+                          className="whitespace-nowrap"
+                        >
+                          Cek Website SEO &amp; AI CMS
+                        </ButtonLink>
+                      </>
+                    )}
                   </div>
                 </div>
 

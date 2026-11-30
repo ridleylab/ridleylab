@@ -3,7 +3,16 @@ import { ArrowLeft } from "lucide-react";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/db/prisma";
 import { siteConfig } from "@/config/site";
+import type { ArticleCtaTarget } from "@/app/(admin)/admin/posts/ai-actions";
 import PostEditorShell from "@/components/admin/editor/post-editor-shell";
+
+const validCtaTargets: ReadonlySet<string> = new Set<ArticleCtaTarget>([
+  "auto",
+  "onlineMentoring",
+  "offlineMentoring",
+  "onlineCourse",
+  "websiteSeo",
+]);
 
 export const metadata = {
   title: `Artikel Baru - ${siteConfig.name} Admin`,
@@ -13,6 +22,7 @@ interface NewPostPageProps {
   searchParams: Promise<{
     topic?: string;
     category?: string;
+    cta?: string;
   }>;
 }
 
@@ -20,6 +30,10 @@ export default async function NewPostPage({ searchParams }: NewPostPageProps) {
   const params = await searchParams;
   const initialTopic = (params.topic || "").trim();
   const initialCategoryName = (params.category || "").trim().toLowerCase();
+  const initialCtaTarget: ArticleCtaTarget =
+    params.cta && validCtaTargets.has(params.cta)
+      ? (params.cta as ArticleCtaTarget)
+      : "auto";
 
   const [session, categories, tags, media, authors] = await Promise.all([
     auth(),
@@ -79,6 +93,7 @@ export default async function NewPostPage({ searchParams }: NewPostPageProps) {
         defaultAuthorName={activeAuthor?.name || siteConfig.founder.name}
         initialTopic={initialTopic}
         initialCategoryId={matchedCategory?.id || ""}
+        initialCtaTarget={initialCtaTarget}
       />
     </div>
   );

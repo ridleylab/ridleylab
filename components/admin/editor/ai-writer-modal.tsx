@@ -5,6 +5,7 @@ import { Loader2, Sparkles } from "lucide-react";
 import {
   generateFullArticle,
   type ArticleBriefInput,
+  type ArticleCtaTarget,
 } from "@/app/(admin)/admin/posts/ai-actions";
 import type { PostFaqItem } from "@/lib/posts";
 import { Button } from "@/components/ui/button";
@@ -15,6 +16,7 @@ interface AiWriterModalProps {
   open: boolean;
   onClose: () => void;
   initialTopic?: string;
+  initialCtaTarget?: ArticleCtaTarget;
   onGenerated: (result: {
     title: string;
     description: string;
@@ -32,19 +34,30 @@ const toneOptions = [
   "Ramah & Konsultatif",
 ];
 
+const ctaOptions: Array<{ value: ArticleCtaTarget; label: string }> = [
+  { value: "auto", label: "Otomatis sesuai topik" },
+  { value: "websiteSeo", label: "Website SEO & AI CMS (/services/website-seo)" },
+  { value: "onlineMentoring", label: "Online Mentoring (/services/online-mentoring)" },
+  { value: "offlineMentoring", label: "Offline Mentoring (/services/offline-mentoring)" },
+  { value: "onlineCourse", label: "Online Course (/services/online-course)" },
+];
+
 export default function AiWriterModal({
   open,
   onClose,
   initialTopic = "",
+  initialCtaTarget = "auto",
   onGenerated,
 }: AiWriterModalProps) {
   const { toast } = useToast();
   const [topic, setTopic] = useState(initialTopic);
   const [focusKeyword, setFocusKeyword] = useState("");
   const [audience, setAudience] = useState(
-    "Pemilik bisnis jasa, UMKM, klinik, konstruksi, dan tim marketing di Indonesia"
+    "Pemilik bisnis jasa, UMKM, klinik, properti, konstruksi, dan tim marketing di Indonesia"
   );
   const [tone, setTone] = useState(toneOptions[0]);
+  const [ctaTarget, setCtaTarget] =
+    useState<ArticleCtaTarget>(initialCtaTarget);
   const [isGenerating, setIsGenerating] = useState(false);
 
   const handleGenerate = async (e: React.FormEvent) => {
@@ -64,6 +77,7 @@ export default function AiWriterModal({
       focusKeyword: focusKeyword.trim() || undefined,
       audience: audience.trim() || undefined,
       tone,
+      ctaTarget,
     };
 
     const res = await generateFullArticle(brief);
@@ -156,20 +170,43 @@ export default function AiWriterModal({
           </div>
         </div>
 
-        <div>
-          <label
-            htmlFor="ai-brief-audience"
-            className="block text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1.5"
-          >
-            Target Audiens
-          </label>
-          <input
-            id="ai-brief-audience"
-            type="text"
-            value={audience}
-            onChange={(e) => setAudience(e.target.value)}
-            className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-sm text-zinc-950 dark:text-zinc-50 outline-none focus:border-zinc-950 dark:focus:border-zinc-400"
-          />
+        <div className="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label
+              htmlFor="ai-brief-audience"
+              className="block text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1.5"
+            >
+              Target Audiens
+            </label>
+            <input
+              id="ai-brief-audience"
+              type="text"
+              value={audience}
+              onChange={(e) => setAudience(e.target.value)}
+              className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-sm text-zinc-950 dark:text-zinc-50 outline-none focus:border-zinc-950 dark:focus:border-zinc-400"
+            />
+          </div>
+
+          <div>
+            <label
+              htmlFor="ai-brief-cta"
+              className="block text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1.5"
+            >
+              Target CTA Artikel
+            </label>
+            <select
+              id="ai-brief-cta"
+              value={ctaTarget}
+              onChange={(e) => setCtaTarget(e.target.value as ArticleCtaTarget)}
+              className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-sm text-zinc-950 dark:text-zinc-50 outline-none focus:border-zinc-950 dark:focus:border-zinc-400"
+            >
+              {ctaOptions.map((opt) => (
+                <option key={opt.value} value={opt.value}>
+                  {opt.label}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
 
         <div className="pt-3 flex items-center justify-end gap-3 border-t border-zinc-200 dark:border-zinc-800">

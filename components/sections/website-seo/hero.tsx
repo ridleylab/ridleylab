@@ -29,9 +29,6 @@ export default function WebsiteSeoHero() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* LEFT */}
           <div className="min-w-0 lg:col-span-7">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500 dark:text-zinc-400 mb-3">
-              MANAGED SEO INFRASTRUCTURE &amp; AI CMS
-            </p>
             <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.08] text-zinc-950 dark:text-zinc-50 mb-5">
               Website SEO &amp; AI CMS untuk Bisnis Jasa.
             </h1>

@@ -36,9 +36,6 @@ export default function WebsiteSeoWorkflow() {
     <Section variant="subtle" borderTop>
       <Container size="xl">
         <div className="max-w-3xl mx-auto text-center mb-12">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500 dark:text-zinc-400 mb-3">
-            ALUR PENGERJAAN
-          </p>
           <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 mb-4 leading-tight">
             Dari Audit Hingga Website Siap Berjalan Mandiri
           </h2>
