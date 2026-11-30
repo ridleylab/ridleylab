@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { useMemo, useState } from "react";
-import { Copy, ImagePlus, Search } from "lucide-react";
+import { useMemo, useRef, useState } from "react";
+import { Copy, ImagePlus, Loader2, Search, UploadCloud } from "lucide-react";
+import { uploadFiles } from "@/utils/uploadthing";
 import { Modal } from "@/components/ui/modal";
 import { useToast } from "@/components/ui/toast";
 
@@ -19,7 +20,10 @@ interface MediaPickerModalProps {
   selectLabel?: string;
   onSelectCover?: (url: string) => void;
   onInsertToEditor?: (url: string, alt: string) => void;
+  onMediaUploaded?: (item: MediaAssetItem) => void;
 }
+
+const MAX_UPLOAD_BYTES = 4 * 1024 * 1024;
 
 export default function MediaPickerModal({
   open,
@@ -28,9 +32,12 @@ export default function MediaPickerModal({
   selectLabel = "Cover",
   onSelectCover,
   onInsertToEditor,
+  onMediaUploaded,
 }: MediaPickerModalProps) {
   const { toast } = useToast();
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
+  const [isUploading, setIsUploading] = useState(false);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -53,27 +60,105 @@ export default function MediaPickerModal({
     }
   };
 
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    if (file.size > MAX_UPLOAD_BYTES) {
+      toast({
+        title: "Ukuran file terlalu besar",
+        description: "Maksimal ukuran gambar adalah 4MB.",
+        variant: "error",
+      });
+      e.target.value = "";
+      return;
+    }
+
+    setIsUploading(true);
+    try {
+      const res = await uploadFiles("imageUploader", {
+        files: [file],
+      });
+
+      if (res && res.length > 0 && res[0].url) {
+        const uploaded = res[0];
+        const newItem: MediaAssetItem = {
+          id: uploaded.key || String(Date.now()),
+          filename: uploaded.name || file.name,
+          url: uploaded.url,
+        };
+        onMediaUploaded?.(newItem);
+        setQuery("");
+        toast({
+          title: "Gambar berhasil di-upload & siap dipilih",
+          variant: "success",
+        });
+      } else {
+        toast({
+          title: "Gagal meng-upload gambar",
+          description: "Respons UploadThing kosong.",
+          variant: "error",
+        });
+      }
+    } catch (error) {
+      const message =
+        error instanceof Error ? error.message : "Terjadi kesalahan saat upload.";
+      toast({
+        title: "Upload gambar gagal",
+        description: message,
+        variant: "error",
+      });
+    } finally {
+      setIsUploading(false);
+      e.target.value = "";
+    }
+  };
+
   return (
     <Modal
       open={open}
       onClose={onClose}
       title="Pilih Aset Media"
-      description="Gunakan sebagai cover artikel, sisipkan ke dalam tulisan, atau salin URL."
+      description="Upload gambar baru langsung atau pilih aset yang sudah tersedia untuk cover, OG image, dan konten."
       size="lg"
     >
       <div className="space-y-4">
-        <div className="relative">
-          <Search
-            size={15}
-            className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 pointer-events-none"
-          />
+        <div className="flex flex-col sm:flex-row gap-2.5">
+          <div className="relative flex-1">
+            <Search
+              size={15}
+              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 pointer-events-none"
+            />
+            <input
+              type="text"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Cari nama file media..."
+              className="w-full pl-9 pr-4 py-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-sm text-zinc-950 dark:text-zinc-50 placeholder-zinc-400 outline-none focus:border-zinc-950 dark:focus:border-zinc-400"
+            />
+          </div>
+
           <input
-            type="text"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Cari nama file media..."
-            className="w-full pl-9 pr-4 py-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-sm text-zinc-950 dark:text-zinc-50 placeholder-zinc-400 outline-none focus:border-zinc-950 dark:focus:border-zinc-400"
+            ref={fileInputRef}
+            type="file"
+            accept="image/*"
+            onChange={handleFileUpload}
+            className="hidden"
           />
+
+          <button
+            type="button"
+            disabled={isUploading}
+            onClick={() => fileInputRef.current?.click()}
+            className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-zinc-950 text-white dark:bg-zinc-100 dark:text-zinc-950 text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer disabled:opacity-50 shrink-0 whitespace-nowrap"
+          >
+            {isUploading ? (
+              <Loader2 size={14} className="animate-spin" />
+            ) : (
+              <UploadCloud size={14} />
+            )}
+            <span>{isUploading ? "Mengupload..." : "Upload Gambar"}</span>
+          </button>
         </div>
 
         <div className="max-h-[420px] overflow-y-auto pr-1">
@@ -151,8 +236,12 @@ export default function MediaPickerModal({
               ))}
             </div>
           ) : (
-            <div className="py-12 text-center text-sm text-zinc-500 dark:text-zinc-400 border border-dashed border-zinc-200 dark:border-zinc-800 rounded-xl">
-              Belum ada media yang cocok. Upload gambar baru dari menu Media Gallery.
+            <div className="py-12 text-center text-sm text-zinc-500 dark:text-zinc-400 border border-dashed border-zinc-200 dark:border-zinc-800 rounded-xl px-4">
+              Belum ada media yang cocok. Klik tombol{" "}
+              <strong className="text-zinc-900 dark:text-zinc-100">
+                Upload Gambar
+              </strong>{" "}
+              di atas untuk mengunggah aset baru.
             </div>
           )}
         </div>

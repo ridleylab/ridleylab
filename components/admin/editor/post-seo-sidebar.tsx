@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import {
   AlertCircle,
   CheckCircle2,
@@ -13,11 +13,14 @@ import {
   Send,
   Sparkles,
   Trash2,
+  UploadCloud,
 } from "lucide-react";
 import { generateSEO } from "@/app/(admin)/admin/posts/ai-actions";
 import { siteConfig } from "@/config/site";
+import { uploadFiles } from "@/utils/uploadthing";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/components/ui/toast";
+import type { MediaAssetItem } from "./media-picker-modal";
 import { cn } from "@/lib/utils";
 
 export interface AuthorOption {
@@ -64,8 +67,11 @@ interface PostSeoSidebarProps {
   onRequestDelete: () => void;
   onOpenMediaPicker: () => void;
   onOpenOgMediaPicker: () => void;
+  onMediaUploaded?: (item: MediaAssetItem) => void;
   onApplyAiSeo: (seo: { title: string; description: string }) => void;
 }
+
+const MAX_UPLOAD_BYTES = 4 * 1024 * 1024;
 
 export default function PostSeoSidebar({
   title,
@@ -104,10 +110,79 @@ export default function PostSeoSidebar({
   onRequestDelete,
   onOpenMediaPicker,
   onOpenOgMediaPicker,
+  onMediaUploaded,
   onApplyAiSeo,
 }: PostSeoSidebarProps) {
   const { toast } = useToast();
   const [isGeneratingSEO, setIsGeneratingSEO] = useState(false);
+  const [uploadingTarget, setUploadingTarget] = useState<"cover" | "og" | null>(
+    null
+  );
+  const coverFileInputRef = useRef<HTMLInputElement>(null);
+  const ogFileInputRef = useRef<HTMLInputElement>(null);
+
+  const handleDirectUpload = async (
+    target: "cover" | "og",
+    e: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    if (file.size > MAX_UPLOAD_BYTES) {
+      toast({
+        title: "Ukuran file terlalu besar",
+        description: "Maksimal ukuran gambar adalah 4MB.",
+        variant: "error",
+      });
+      e.target.value = "";
+      return;
+    }
+
+    setUploadingTarget(target);
+    try {
+      const res = await uploadFiles("imageUploader", {
+        files: [file],
+      });
+      if (res && res.length > 0 && res[0].url) {
+        const uploaded = res[0];
+        if (target === "cover") {
+          onCoverImageChange(uploaded.url);
+        } else {
+          onOgImageChange(uploaded.url);
+        }
+        onMediaUploaded?.({
+          id: uploaded.key || String(Date.now()),
+          filename: uploaded.name || file.name,
+          url: uploaded.url,
+        });
+        toast({
+          title:
+            target === "cover"
+              ? "Cover image berhasil di-upload"
+              : "OG image berhasil di-upload",
+          variant: "success",
+        });
+      } else {
+        toast({
+          title: "Gagal meng-upload gambar",
+          variant: "error",
+        });
+      }
+    } catch (error) {
+      const message =
+        error instanceof Error
+          ? error.message
+          : "Terjadi kesalahan saat upload.";
+      toast({
+        title: "Upload gambar gagal",
+        description: message,
+        variant: "error",
+      });
+    } finally {
+      setUploadingTarget(null);
+      e.target.value = "";
+    }
+  };
 
   const effectiveTitle = metaTitle.trim() || title.trim();
   const effectiveDescription = metaDescription.trim() || description.trim();
@@ -541,21 +616,43 @@ export default function PostSeoSidebar({
         </h3>
 
         <div>
-          <div className="flex items-center justify-between mb-1.5">
+          <div className="flex items-center justify-between gap-2 mb-1.5">
             <label
               htmlFor="post-cover-url"
               className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400"
             >
               Cover Image
             </label>
-            <button
-              type="button"
-              onClick={onOpenMediaPicker}
-              className="inline-flex items-center gap-1 text-[11px] font-semibold text-zinc-900 dark:text-zinc-100 hover:underline cursor-pointer"
-            >
-              <ImageIcon size={12} />
-              <span>Pilih Media</span>
-            </button>
+            <div className="flex items-center gap-3 shrink-0">
+              <input
+                ref={coverFileInputRef}
+                type="file"
+                accept="image/*"
+                onChange={(e) => handleDirectUpload("cover", e)}
+                className="hidden"
+              />
+              <button
+                type="button"
+                disabled={uploadingTarget !== null}
+                onClick={() => coverFileInputRef.current?.click()}
+                className="inline-flex items-center gap-1 text-[11px] font-semibold text-zinc-900 dark:text-zinc-100 hover:underline cursor-pointer disabled:opacity-50"
+              >
+                {uploadingTarget === "cover" ? (
+                  <Loader2 size={12} className="animate-spin" />
+                ) : (
+                  <UploadCloud size={12} />
+                )}
+                <span>{uploadingTarget === "cover" ? "Upload..." : "Upload"}</span>
+              </button>
+              <button
+                type="button"
+                onClick={onOpenMediaPicker}
+                className="inline-flex items-center gap-1 text-[11px] font-semibold text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100 hover:underline cursor-pointer"
+              >
+                <ImageIcon size={12} />
+                <span>Pilih Media</span>
+              </button>
+            </div>
           </div>
           <input
             id="post-cover-url"
@@ -580,21 +677,43 @@ export default function PostSeoSidebar({
         </div>
 
         <div>
-          <div className="flex items-center justify-between mb-1.5">
+          <div className="flex items-center justify-between gap-2 mb-1.5">
             <label
               htmlFor="post-og-url"
               className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400"
             >
               OG Image Kustom (Opsional)
             </label>
-            <button
-              type="button"
-              onClick={onOpenOgMediaPicker}
-              className="inline-flex items-center gap-1 text-[11px] font-semibold text-zinc-900 dark:text-zinc-100 hover:underline cursor-pointer"
-            >
-              <ImageIcon size={12} />
-              <span>Pilih Media</span>
-            </button>
+            <div className="flex items-center gap-3 shrink-0">
+              <input
+                ref={ogFileInputRef}
+                type="file"
+                accept="image/*"
+                onChange={(e) => handleDirectUpload("og", e)}
+                className="hidden"
+              />
+              <button
+                type="button"
+                disabled={uploadingTarget !== null}
+                onClick={() => ogFileInputRef.current?.click()}
+                className="inline-flex items-center gap-1 text-[11px] font-semibold text-zinc-900 dark:text-zinc-100 hover:underline cursor-pointer disabled:opacity-50"
+              >
+                {uploadingTarget === "og" ? (
+                  <Loader2 size={12} className="animate-spin" />
+                ) : (
+                  <UploadCloud size={12} />
+                )}
+                <span>{uploadingTarget === "og" ? "Upload..." : "Upload"}</span>
+              </button>
+              <button
+                type="button"
+                onClick={onOpenOgMediaPicker}
+                className="inline-flex items-center gap-1 text-[11px] font-semibold text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100 hover:underline cursor-pointer"
+              >
+                <ImageIcon size={12} />
+                <span>Pilih Media</span>
+              </button>
+            </div>
           </div>
           <input
             id="post-og-url"

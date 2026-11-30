@@ -109,11 +109,19 @@ export default function PostEditorShell({
   const [isAiWriterOpen, setIsAiWriterOpen] = useState(
     Boolean(initialTopic) && !initialPost
   );
+  const [mediaList, setMediaList] = useState<MediaAssetItem[]>(media);
   const [mediaModalMode, setMediaModalMode] = useState<
     "cover" | "insert" | "og" | null
   >(null);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [editorInstance, setEditorInstance] = useState<Editor | null>(null);
+
+  const handleMediaUploaded = (item: MediaAssetItem) => {
+    setMediaList((prev) => [
+      item,
+      ...prev.filter((existing) => existing.url !== item.url),
+    ]);
+  };
 
   const handleTitleChange = (nextTitle: string) => {
     setTitle(nextTitle);
@@ -493,6 +501,7 @@ export default function PostEditorShell({
             onRequestDelete={() => setIsDeleteModalOpen(true)}
             onOpenMediaPicker={() => setMediaModalMode("cover")}
             onOpenOgMediaPicker={() => setMediaModalMode("og")}
+            onMediaUploaded={handleMediaUploaded}
             onApplyAiSeo={(seo) => {
               setMetaTitle(seo.title);
               setMetaDescription(seo.description);
@@ -537,8 +546,9 @@ export default function PostEditorShell({
       <MediaPickerModal
         open={mediaModalMode !== null}
         onClose={() => setMediaModalMode(null)}
-        media={media}
+        media={mediaList}
         selectLabel={mediaModalMode === "og" ? "OG Image" : "Cover"}
+        onMediaUploaded={handleMediaUploaded}
         onSelectCover={(url) => {
           if (mediaModalMode === "og") {
             setOgImage(url);
