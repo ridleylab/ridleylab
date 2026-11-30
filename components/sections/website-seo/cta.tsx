@@ -23,12 +23,23 @@ export default function WebsiteSeoCTA() {
         </p>
 
         <div className="flex flex-col sm:flex-row justify-center gap-3.5">
-          <ButtonLink href={whatsappUrl} external variant="inverted" size="lg">
+          <ButtonLink
+            href={whatsappUrl}
+            external
+            variant="inverted"
+            size="lg"
+            className="whitespace-nowrap"
+          >
             <WhatsAppIcon className="w-4 h-4" />
             <span>Konsultasi via WhatsApp</span>
           </ButtonLink>
-          <ButtonLink href="/services" variant="inverted-outline" size="lg">
-            <span>Lihat Semua Layanan RidleyLab</span>
+          <ButtonLink
+            href="/services"
+            variant="inverted-outline"
+            size="lg"
+            className="whitespace-nowrap"
+          >
+            <span>Lihat Semua Layanan</span>
             <ArrowRight size={16} />
           </ButtonLink>
         </div>

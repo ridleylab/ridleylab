@@ -22,8 +22,8 @@ export default function WebsiteSeoBanner({
   const whatsappUrl = getWhatsAppUrl(websiteSeoService.whatsappMessage);
 
   const cardContent = (
-    <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-7 sm:p-9 lg:p-10 shadow-sm">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+    <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-5 sm:p-9 lg:p-10 shadow-sm">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
         <div className="lg:col-span-7 min-w-0">
           <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500 dark:text-zinc-400 mb-2.5">
             INFRASTRUKTUR ORGANIK &amp; AI CMS
@@ -60,7 +60,7 @@ export default function WebsiteSeoBanner({
           </ul>
         </div>
 
-        <div className="lg:col-span-5 min-w-0 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/70 p-6 space-y-5">
+        <div className="lg:col-span-5 min-w-0 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/70 p-4 sm:p-6 space-y-5">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4 pb-5 border-b border-zinc-200 dark:border-zinc-800">
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
@@ -87,13 +87,25 @@ export default function WebsiteSeoBanner({
           </div>
 
           <div className="flex flex-col gap-2.5">
-            <ButtonLink href={websiteSeoService.path} variant="primary" fullWidth>
-              <span>Pelajari {websiteSeoService.name}</span>
+            <ButtonLink
+              href={websiteSeoService.path}
+              variant="primary"
+              fullWidth
+              className="whitespace-nowrap"
+            >
+              <span>Detail Website SEO</span>
               <ArrowRight size={15} />
             </ButtonLink>
-            <ButtonLink href={whatsappUrl} external variant="outline" size="sm" fullWidth>
+            <ButtonLink
+              href={whatsappUrl}
+              external
+              variant="outline"
+              size="sm"
+              fullWidth
+              className="whitespace-nowrap"
+            >
               <WhatsAppIcon className="w-3.5 h-3.5" />
-              <span>Konsultasi &amp; Audit Website</span>
+              <span>Konsultasi &amp; Audit WA</span>
             </ButtonLink>
           </div>
         </div>

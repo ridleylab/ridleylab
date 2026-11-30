@@ -31,7 +31,7 @@ export default function WebsiteSeoSetupAndPricing() {
         </div>
 
         {/* 1. SETUP AWAL CARD */}
-        <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/60 p-7 sm:p-9 lg:p-10 mb-14">
+        <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/60 p-5 sm:p-9 lg:p-10 mb-14">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-5 min-w-0">
               <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500 dark:text-zinc-400 mb-2">
@@ -54,9 +54,14 @@ export default function WebsiteSeoSetupAndPricing() {
                 {websiteSeoService.setupNote}
               </p>
 
-              <ButtonLink href={setupWhatsappUrl} external variant="primary">
+              <ButtonLink
+                href={setupWhatsappUrl}
+                external
+                variant="primary"
+                className="w-full sm:w-auto whitespace-nowrap"
+              >
                 <WhatsAppIcon className="w-4 h-4" />
-                <span>Diskusikan Kebutuhan &amp; Estimasi</span>
+                <span>Konsultasi &amp; Estimasi</span>
               </ButtonLink>
             </div>
 
@@ -109,8 +114,8 @@ export default function WebsiteSeoSetupAndPricing() {
               key={plan.key}
               className={
                 plan.highlighted
-                  ? "min-w-0 rounded-3xl p-8 bg-zinc-950 dark:bg-zinc-900 text-zinc-50 border border-zinc-800 dark:border-zinc-700 shadow-xl flex flex-col"
-                  : "min-w-0 rounded-3xl p-8 bg-white dark:bg-zinc-950 text-zinc-950 dark:text-zinc-50 border border-zinc-200 dark:border-zinc-800 flex flex-col"
+                  ? "min-w-0 rounded-3xl p-6 sm:p-8 bg-zinc-950 dark:bg-zinc-900 text-zinc-50 border border-zinc-800 dark:border-zinc-700 shadow-xl flex flex-col"
+                  : "min-w-0 rounded-3xl p-6 sm:p-8 bg-white dark:bg-zinc-950 text-zinc-950 dark:text-zinc-50 border border-zinc-200 dark:border-zinc-800 flex flex-col"
               }
             >
               <div className="flex items-center justify-between gap-2 mb-4 min-h-5">
@@ -178,6 +183,7 @@ export default function WebsiteSeoSetupAndPricing() {
                 variant={plan.highlighted ? "inverted" : "primary"}
                 size="lg"
                 fullWidth
+                className="whitespace-nowrap"
               >
                 <WhatsAppIcon className="w-4 h-4" />
                 <span>Pilih {plan.name}</span>
@@ -187,7 +193,7 @@ export default function WebsiteSeoSetupAndPricing() {
         </div>
 
         {/* 3. GBP ADD-ON CARD */}
-        <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/60 p-7 sm:p-8 mb-10">
+        <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/60 p-5 sm:p-8 mb-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
             <div className="lg:col-span-7 min-w-0">
               <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500 dark:text-zinc-400 mb-2">
@@ -204,7 +210,13 @@ export default function WebsiteSeoSetupAndPricing() {
                 {websiteSeoService.gbpAddon.priceNote}
               </p>
 
-              <ButtonLink href={gbpWhatsappUrl} external variant="outline" size="sm">
+              <ButtonLink
+                href={gbpWhatsappUrl}
+                external
+                variant="outline"
+                size="sm"
+                className="whitespace-nowrap"
+              >
                 <WhatsAppIcon className="w-3.5 h-3.5" />
                 <span>Tanya Add-on GBP</span>
               </ButtonLink>
