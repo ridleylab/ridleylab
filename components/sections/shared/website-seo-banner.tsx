@@ -25,9 +25,6 @@ export default function WebsiteSeoBanner({
     <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-5 sm:p-9 lg:p-10 shadow-sm">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
         <div className="lg:col-span-7 min-w-0">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500 dark:text-zinc-400 mb-2.5">
-            INFRASTRUKTUR ORGANIK &amp; AI CMS
-          </p>
           <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 mb-3 leading-snug">
             {compact
               ? "Sekalian Bangun Website SEO & AI CMS di Domain Anda?"

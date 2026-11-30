@@ -68,9 +68,6 @@ export default function WebsiteSeoWorkflow() {
         {/* Ecosystem Synergy Strip */}
         <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-7 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="max-w-2xl">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500 dark:text-zinc-400 mb-1.5">
-              SINERGI EKOSISTEM RIDLEYLAB
-            </p>
             <h3 className="text-xl font-semibold text-zinc-950 dark:text-zinc-50 mb-1.5">
               Gabungkan Traffic Media Sosial + Penangkapan Leads Google SEO
             </h3>
