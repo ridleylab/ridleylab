@@ -34,8 +34,8 @@ export default function WebsiteSeoSetupAndPricing() {
               <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500 dark:text-zinc-400 mb-2">
                 TAHAP 1 · SETUP AWAL (SEKALI BAYAR)
               </p>
-              <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 mb-3">
-                Instalasi di Domain Milik Perusahaan Anda
+              <h3 className="text-xl sm:text-2xl xl:text-[1.65rem] font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 mb-3">
+                Instalasi di Domain Milik Anda
               </h3>
 
               <div className="mb-4 pb-4 border-b border-zinc-200 dark:border-zinc-800">
