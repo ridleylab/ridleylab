@@ -64,7 +64,7 @@ const nichePresets: NichePreset[] = [
       answer:
         "Pengecekan sertifikat melalui PPAT/Notaris di kantor BPN umumnya memakan waktu 1–3 hari kerja setelah berkas asli diverifikasi.",
     },
-    ctaLabel: "Konsultasi Properti Legal & Aman via WhatsApp",
+    ctaLabel: "Konsultasi Properti via WA",
   },
   {
     id: "kontraktor",
@@ -88,7 +88,7 @@ const nichePresets: NichePreset[] = [
       answer:
         "RAB akurat disusun setelah gambar kerja arsitektur dan struktur final karena volume material dihitung langsung dari gambar detail.",
     },
-    ctaLabel: "Ajukan Survei & Estimasi RAB Proyek via WhatsApp",
+    ctaLabel: "Ajukan Survei & RAB via WA",
   },
   {
     id: "konveksi",
@@ -112,7 +112,7 @@ const nichePresets: NichePreset[] = [
       answer:
         "Mayoritas vendor konveksi B2B menerima order mulai 24–50 pcs per desain dengan harga grosir bertingkat sesuai jumlah.",
     },
-    ctaLabel: "Minta Penawaran Harga & Sampel Bahan via WhatsApp",
+    ctaLabel: "Minta Penawaran via WA",
   },
 ];
 
@@ -421,7 +421,7 @@ export default function WebsiteSeoCmsDemo() {
                 </div>
 
                 {/* Right Simulated Output */}
-                <div className="min-w-0 lg:col-span-7 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-5 sm:p-6 space-y-4">
+                <div className="min-w-0 lg:col-span-7 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-4 sm:p-6 space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-zinc-200 dark:border-zinc-800">
                     <span className="text-xs font-semibold text-zinc-950 dark:text-zinc-100">
                       Pratinjau Output Editor + Metadata SEO
@@ -476,7 +476,7 @@ export default function WebsiteSeoCmsDemo() {
                       </div>
 
                       <div className="pt-1 flex flex-wrap items-center justify-between gap-3">
-                        <span className="inline-flex items-center px-3.5 py-2 rounded-xl bg-zinc-950 text-white dark:bg-zinc-100 dark:text-zinc-950 text-xs font-semibold">
+                        <span className="inline-flex items-center px-3.5 py-2 rounded-xl bg-zinc-950 text-white dark:bg-zinc-100 dark:text-zinc-950 text-xs font-semibold whitespace-nowrap">
                           {outputPreset.ctaLabel}
                         </span>
                         <span className="text-[11px] text-zinc-400">
