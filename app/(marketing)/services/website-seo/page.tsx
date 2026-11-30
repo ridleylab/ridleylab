@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import WebsiteSeoHero from "@/components/sections/website-seo/hero";
 import WebsiteSeoProblems from "@/components/sections/website-seo/problems";
+import WebsiteSeoCmsDemo from "@/components/sections/website-seo/cms-demo";
 import WebsiteSeoLiveShowcase from "@/components/sections/website-seo/live-showcase";
 import WebsiteSeoSetupAndPricing from "@/components/sections/website-seo/setup-and-pricing";
 import WebsiteSeoWorkflow from "@/components/sections/website-seo/workflow";
@@ -25,7 +26,8 @@ export default function WebsiteSeoPage() {
       <JsonLd data={getWebsiteSeoSchemaGraph()} />
       <WebsiteSeoHero />
       <WebsiteSeoProblems />
-      <WebsiteSeoLiveShowcase variant="default" borderTop />
+      <WebsiteSeoCmsDemo />
+      <WebsiteSeoLiveShowcase variant="subtle" borderTop />
       <WebsiteSeoSetupAndPricing />
       <WebsiteSeoWorkflow />
       <ProgramFaqSection
