@@ -7,6 +7,7 @@ import MentoringResults from "@/components/sections/offline-mentoring/results";
 import MentoringDesignedFor from "@/components/sections/offline-mentoring/designed-for";
 import MentoringCTA from "@/components/sections/offline-mentoring/cta";
 import ProgramFaqSection from "@/components/sections/shared/program-faq";
+import WebsiteSeoBanner from "@/components/sections/shared/website-seo-banner";
 import JsonLd from "@/components/seo/json-ld";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { getProgramSchemaGraph } from "@/lib/seo/schema";
@@ -33,6 +34,7 @@ export default function Page() {
       <MentoringWhatYouGet />
       <MentoringResults />
       <MentoringDesignedFor />
+      <WebsiteSeoBanner compact standaloneSection variant="default" borderTop />
       <ProgramFaqSection
         title="Pertanyaan Seputar Offline Mentoring"
         faqs={program.faqs}

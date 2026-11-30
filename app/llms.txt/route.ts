@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { siteConfig } from "@/config/site";
-import { programs } from "@/config/programs";
+import { programs, websiteSeoService } from "@/config/programs";
+import { portfolioItems, websitePortfolioItems } from "@/config/portfolio";
 import { locations } from "@/config/locations";
 import { getAllPosts } from "@/lib/posts";
 
@@ -28,6 +29,7 @@ export async function GET() {
     `- **${programs.onlineCourse.name} (${[programs.onlineCourse.priceFormatted, programs.onlineCourse.priceUnit].filter(Boolean).join(" ")})**: ${programs.onlineCourse.description} (${siteConfig.url}${programs.onlineCourse.path})`,
     `- **${programs.onlineMentoring.name} (${programs.onlineMentoring.priceFormatted} ${programs.onlineMentoring.priceUnit})**: ${programs.onlineMentoring.description} (${siteConfig.url}${programs.onlineMentoring.path})`,
     `- **${programs.offlineMentoring.name} (${programs.offlineMentoring.priceFormatted} ${programs.offlineMentoring.priceUnit})**: ${programs.offlineMentoring.description} (${siteConfig.url}${programs.offlineMentoring.path})`,
+    `- **${websiteSeoService.name} (Setup ${websiteSeoService.setupPriceRange} + ${websiteSeoService.monthlyStartingLabel})**: ${websiteSeoService.description} Paket bulanan: Fondasi (Rp1.000.000/bln), Fondasi + AI (Rp1.750.000/bln), Pertumbuhan (Rp2.500.000/bln); Add-on GBP (${websiteSeoService.gbpAddon.priceLabel}). (${siteConfig.url}${websiteSeoService.path})`,
     "",
     "## Halaman Utama",
     "",
@@ -36,11 +38,19 @@ export async function GET() {
     `- [${programs.onlineCourse.name}](${siteConfig.url}${programs.onlineCourse.path})`,
     `- [${programs.onlineMentoring.name}](${siteConfig.url}${programs.onlineMentoring.path})`,
     `- [${programs.offlineMentoring.name}](${siteConfig.url}${programs.offlineMentoring.path})`,
+    `- [${websiteSeoService.name}](${siteConfig.url}${websiteSeoService.path})`,
     `- [Portfolio Klien](${siteConfig.url}/portfolio)`,
     `- [Tentang RidleyLab](${siteConfig.url}/about)`,
     `- [Blog & Panduan AI Marketing](${siteConfig.url}/blog)`,
     `- [RSS Feed Blog](${siteConfig.url}/blog/rss)`,
     `- [Sitemap XML](${siteConfig.url}/sitemap.xml)`,
+    "",
+    "## Contoh Website Klien Live",
+    "",
+    ...websitePortfolioItems.map(
+      (site) => `- **${site.name}** (${site.domain}): ${site.summary} (${site.url})`
+    ),
+    `- Total Studi Kasus Mentoring Publik: ${portfolioItems.length} bisnis jasa.`,
     "",
     "## Lokasi Layanan",
     "",

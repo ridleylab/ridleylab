@@ -283,7 +283,225 @@ export const programs: Record<ProgramItem["key"], ProgramItem> = {
   },
 };
 
-export const priceRangeLabel = "Rp199.000 - Rp4.500.000+";
+export const priceRangeLabel = "Rp199.000 - Rp10.000.000+";
+
+export interface WebsiteSeoMonthlyPlan {
+  key: "fondasi" | "fondasiAi" | "pertumbuhan";
+  name: string;
+  price: number;
+  priceFormatted: string;
+  priceUnit: string;
+  audience: string;
+  highlighted: boolean;
+  highlightNote?: string;
+  whatsappMessage: string;
+  features: string[];
+}
+
+export interface WebsiteSeoGbpAddon {
+  name: string;
+  price: number;
+  priceLabel: string;
+  priceNote: string;
+  whatsappMessage: string;
+  features: string[];
+}
+
+export interface WebsiteSeoServiceConfig {
+  slug: "website-seo";
+  path: "/services/website-seo";
+  name: string;
+  fullName: string;
+  serviceType: string;
+  tagline: string;
+  description: string;
+  ogImage: string;
+  setupPriceMin: number;
+  setupPriceMax: number;
+  setupPriceRange: string;
+  setupPriceUnit: string;
+  setupNote: string;
+  setupDeliverables: string[];
+  setupGbpRequirement: string;
+  monthlyStartingLabel: string;
+  monthlyPlans: WebsiteSeoMonthlyPlan[];
+  gbpAddon: WebsiteSeoGbpAddon;
+  goodToKnow: string[];
+  notIncluded: string[];
+  seoDisclaimer: string;
+  whatsappMessage: string;
+  faqs: ProgramFaq[];
+}
+
+export const websiteSeoService: WebsiteSeoServiceConfig = {
+  slug: "website-seo",
+  path: "/services/website-seo",
+  name: "Website SEO & AI CMS",
+  fullName: "Website SEO & AI CMS untuk Bisnis Jasa",
+  serviceType: "Managed SEO Website & AI CMS",
+  tagline:
+    "Website yang dikelola, dioptimasi, dan terus bertumbuh bersama AI.",
+  description:
+    "Layanan pembuatan dan pengelolaan website profesional berfondasi Technical SEO, Schema.org, Local SEO dasar, serta CMS berbasis AI yang dipasang langsung di domain milik perusahaan Anda.",
+  ogImage: "/images/og/offline-mentoring.jpg",
+  setupPriceMin: 5000000,
+  setupPriceMax: 10000000,
+  setupPriceRange: "Rp5.000.000 – Rp10.000.000",
+  setupPriceUnit: "sekali bayar",
+  setupNote:
+    "Angka final ditentukan setelah kita membahas kebutuhan, struktur halaman, dan alur kerja perusahaan Anda.",
+  setupDeliverables: [
+    "Instalasi penuh di domain milik perusahaan Anda dengan arsitektur modern yang cepat & mobile-first",
+    "Riset struktur halaman layanan, metadata terpusat, sitemap XML, robots.txt, & /llms.txt",
+    "Pemasangan Schema.org @graph valid (Organization, Service, FAQPage, BreadcrumbList, BlogPosting)",
+    "Instalasi AI-CMS (editor artikel, Live SERP Preview, SEO Health Checklist, manajemen media & taksonomi)",
+    "Integrasi Google Search Console, Google Analytics / GTM, dan funnel konversi ke WhatsApp",
+    "Setup Local SEO dasar: pengaturan Google Business Profile, konsistensi data bisnis (NAP), schema LocalBusiness di website, tautan ber-UTM, serta embed peta & tombol kontak",
+  ],
+  setupGbpRequirement:
+    "Akses manajer dan proses verifikasi Google Business Profile (kartu pos, video, atau telepon) dilakukan oleh pemilik bisnis agar kepemilikan profil tetap sepenuhnya berada di tangan Anda.",
+  monthlyStartingLabel: "Mulai dari Rp1.000.000 / bulan",
+  monthlyPlans: [
+    {
+      key: "fondasi",
+      name: "Paket Fondasi",
+      price: 1000000,
+      priceFormatted: "Rp1.000.000",
+      priceUnit: "/ bulan",
+      audience: "Cocok untuk website yang ingin sehat, aman, dan terawat.",
+      highlighted: false,
+      whatsappMessage:
+        "Halo RidleyLab, saya tertarik dengan Website SEO & AI CMS (Setup Awal + Paket Fondasi Rp1.000.000/bulan). Boleh konsultasi kebutuhannya?",
+      features: [
+        "Hosting, SSL, dan backup rutin",
+        "Update keamanan dan maintenance CMS",
+        "Monitoring uptime, kecepatan, dan Google Search Console",
+        "Laporan bulanan ringkas",
+        "Dukungan WhatsApp/email di jam kerja, respons maks. 1×24 jam",
+        "Akses CMS untuk tim klien (dipakai manual, tanpa fitur AI)",
+      ],
+    },
+    {
+      key: "fondasiAi",
+      name: "Paket Fondasi + AI",
+      price: 1750000,
+      priceFormatted: "Rp1.750.000",
+      priceUnit: "/ bulan",
+      audience:
+        "Cocok untuk tim yang rutin produksi konten dan ingin dipercepat AI.",
+      highlighted: true,
+      highlightNote: "Paling Populer",
+      whatsappMessage:
+        "Halo RidleyLab, saya tertarik dengan Website SEO & AI CMS (Setup Awal + Paket Fondasi + AI Rp1.750.000/bulan). Boleh konsultasi alurnya?",
+      features: [
+        "Semua isi Paket Fondasi",
+        "Akses fitur AI-CMS untuk membuat draf artikel, dengan pemakaian wajar (fair use)",
+        "Opsi penyesuaian paket jika tim membutuhkan kapasitas AI lebih besar",
+      ],
+    },
+    {
+      key: "pertumbuhan",
+      name: "Paket Pertumbuhan",
+      price: 2500000,
+      priceFormatted: "Rp2.500.000",
+      priceUnit: "/ bulan",
+      audience:
+        "Cocok untuk bisnis yang ingin SEO berjalan aktif dengan pendampingan.",
+      highlighted: false,
+      whatsappMessage:
+        "Halo RidleyLab, saya tertarik dengan Website SEO & AI CMS (Setup Awal + Paket Pertumbuhan Rp2.500.000/bulan). Boleh jadwalkan pembahasan?",
+      features: [
+        "Semua isi Paket Fondasi + AI",
+        "Kapasitas AI-CMS lebih besar, dengan pemakaian wajar (fair use)",
+        "Riset keyword dan content plan bulanan",
+        "Review dan optimasi 6 artikel buatan tim klien per bulan",
+        "Optimasi on-page dan internal linking",
+        "Konsultasi bulanan 1 sesi (60 menit)",
+        "Laporan mendalam disertai rekomendasi",
+        "Dukungan prioritas, respons maks. 4 jam kerja",
+      ],
+    },
+  ],
+  gbpAddon: {
+    name: "Pengelolaan Google Business Profile Bulanan",
+    price: 350000,
+    priceLabel: "Mulai dari Rp350.000 / bulan per lokasi",
+    priceNote: "Harga final menyesuaikan jumlah lokasi dan frekuensi posting.",
+    whatsappMessage:
+      "Halo RidleyLab, saya tertarik dengan add-on Pengelolaan Google Business Profile Bulanan. Boleh info detail untuk bisnis saya?",
+    features: [
+      "Posting GBP rutin (update bisnis, promo, dan foto kegiatan)",
+      "Pengelolaan dan balasan ulasan pelanggan",
+      "Pengelolaan foto, daftar produk/layanan, dan tanya jawab (Q&A)",
+      "Laporan performa GBP (pencarian, klik website, panggilan, dan rute)",
+      "Skema multi-lokasi (cabang) dihitung transparan per lokasi",
+    ],
+  },
+  goodToKnow: [
+    "Pemakaian fitur AI mengikuti ketentuan pemakaian wajar (fair use). Jika kapasitas bulanan tercapai, kami akan menghubungi Anda terlebih dahulu untuk menyesuaikan paket atau menambah kapasitas.",
+    "Pembuatan gambar AI, riset tambahan, dan revisi dalam jumlah besar dapat memakai kapasitas lebih banyak.",
+    "Biaya setup awal (instalasi di domain milik Anda, struktur SEO awal, dan migrasi bila ada) ditagihkan terpisah satu kali di awal.",
+    "Verifikasi dan hak akses manajer Google Business Profile bergantung pada pemilik bisnis.",
+  ],
+  notIncluded: [
+    "Penulisan artikel penuh oleh tim kami (tersedia sebagai layanan tambahan)",
+    "Backlink / link building eksternal dan pengelolaan iklan berbayar",
+    "Desain ulang website atau pembuatan halaman baru dalam jumlah besar",
+    "Jaminan peringkat, posisi tertentu, atau jumlah trafik spesifik di mesin pencari",
+  ],
+  seoDisclaimer:
+    "Kami mengerjakan proses SEO yang terukur dan transparan. Hasil di mesin pencari dipengaruhi banyak faktor di luar kendali kami, sehingga kami tidak menjanjikan peringkat atau angka trafik tertentu.",
+  whatsappMessage:
+    "Halo RidleyLab, saya tertarik dengan layanan Website SEO & AI CMS. Boleh jadwalkan diskusi kebutuhan atau audit awal untuk website bisnis saya?",
+  faqs: [
+    {
+      question: "Apakah domain dan aset website tetap milik perusahaan saya?",
+      answer:
+        "Ya. Website diinstal langsung di domain resmi perusahaan Anda sehingga identitas brand, aset digital, dan kredibilitas domain tetap sepenuhnya menjadi milik bisnis Anda.",
+    },
+    {
+      question:
+        "Berapa biaya awal dan biaya langganan untuk Website SEO & AI CMS?",
+      answer:
+        "Setup awal berkisar Rp5.000.000 – Rp10.000.000 (sekali bayar untuk instalasi di domain milik Anda, struktur halaman SEO, AI-CMS, dan setup Local SEO dasar), dilanjutkan langganan perawatan mulai dari Rp1.000.000 – Rp2.500.000 / bulan sesuai paket. Angka final ditentukan setelah membahas kebutuhan dan alur kerja perusahaan Anda.",
+    },
+    {
+      question: "Kenapa modelnya menggunakan langganan bulanan?",
+      answer:
+        "Agar website bisnis Anda tidak terbengkalai setelah selesai dibuat. Paket bulanan memastikan hosting, SSL, backup, keamanan CMS, monitoring Google Search Console, serta akses/kapasitas AI-CMS maupun pendampingan SEO terus terjaga.",
+    },
+    {
+      question:
+        "Apa beda setup Google Business Profile di awal dengan add-on pengelolaan bulanan?",
+      answer:
+        "Di Setup Awal sudah termasuk setup Local SEO dasar: pengecekan/klaim GBP, perapian data inti & konsistensi NAP (nama, alamat, telepon), schema LocalBusiness, tautan ber-UTM, serta embed peta dan tombol kontak. Sementara add-on GBP bulanan (mulai dari Rp350.000 / bulan per lokasi) mencakup operasional rutin seperti posting berkala, balasan ulasan, pengelolaan foto/Q&A, dan laporan performa.",
+    },
+    {
+      question:
+        "Bagaimana aturan pemakaian wajar (fair use) pada fitur AI-CMS?",
+      answer:
+        "Paket Fondasi + AI dan Pertumbuhan menyediakan akses AI-CMS untuk membuat draf artikel dengan batas pemakaian wajar sesuai alokasi paket. Jika kapasitas bulanan tercapai atau tim Anda membutuhkan pembuatan gambar AI maupun riset/revisi besar, kami akan menghubungi Anda terlebih dahulu untuk penyesuaian paket atau penambahan kapasitas.",
+    },
+    {
+      question:
+        "Jika saya sudah punya website lama, apakah bisa dirombak tanpa merusak link Google?",
+      answer:
+        "Bisa. Pada tahap audit dan setup awal kami memetakan URL penting yang sudah terindeks di Google, menyiapkan redirect 301 bila ada perubahan struktur slug, dan merapikan metadata serta Schema.org agar transisi berlangsung aman.",
+    },
+    {
+      question:
+        "Apakah RidleyLab menjamin website langsung masuk halaman pertama Google?",
+      answer:
+        "Tidak. Kami mengerjakan proses SEO teknis dan non-teknis secara terukur dan transparan, namun hasil di mesin pencari dipengaruhi banyak faktor eksternal seperti persaingan pasar dan algoritma Google, sehingga kami tidak menjanjikan peringkat atau angka trafik tertentu.",
+    },
+    {
+      question:
+        "Apakah layanan ini bisa digabungkan dengan Offline atau Online Mentoring AI Social Media?",
+      answer:
+        "Sangat bisa. Banyak klien menggabungkan keduanya agar media sosial (TikTok & Instagram) membangun awareness dan website SEO menangkap pencari aktif di Google maupun AI Search, lalu seluruh leads bermuara ke alur closing WhatsApp tim Anda.",
+    },
+  ],
+};
 
 export const programComparisonRows: ProgramComparisonRow[] = [
   {

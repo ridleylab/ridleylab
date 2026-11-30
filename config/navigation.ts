@@ -1,10 +1,11 @@
-import { programs } from "./programs";
+import { programs, websiteSeoService } from "./programs";
 import { locations } from "./locations";
 
 export interface NavDropdownItem {
   name: string;
   path: string;
   description?: string;
+  dividerBefore?: boolean;
 }
 
 export interface NavLinkItem {
@@ -24,7 +25,7 @@ export const headerNavLinks: NavLinkItem[] = [
       {
         name: "Semua Layanan",
         path: "/services",
-        description: "Bandingkan 3 program pelatihan AI",
+        description: "Pelatihan AI & Website SEO",
       },
       {
         name: programs.onlineCourse.name,
@@ -40,6 +41,12 @@ export const headerNavLinks: NavLinkItem[] = [
         name: programs.offlineMentoring.name,
         path: programs.offlineMentoring.path,
         description: `${programs.offlineMentoring.priceFormatted}/tim · 8x tatap muka`,
+      },
+      {
+        name: websiteSeoService.name,
+        path: websiteSeoService.path,
+        description: "Setup Rp5–10jt · Mulai Rp1jt/bln",
+        dividerBefore: true,
       },
     ],
   },
@@ -62,6 +69,10 @@ export const footerLinks = {
     {
       name: programs.offlineMentoring.name,
       path: programs.offlineMentoring.path,
+    },
+    {
+      name: websiteSeoService.name,
+      path: websiteSeoService.path,
     },
   ],
   locations: locations.map((loc) => ({

@@ -1,0 +1,40 @@
+import type { Metadata } from "next";
+import WebsiteSeoHero from "@/components/sections/website-seo/hero";
+import WebsiteSeoProblems from "@/components/sections/website-seo/problems";
+import WebsiteSeoLiveShowcase from "@/components/sections/website-seo/live-showcase";
+import WebsiteSeoSetupAndPricing from "@/components/sections/website-seo/setup-and-pricing";
+import WebsiteSeoWorkflow from "@/components/sections/website-seo/workflow";
+import WebsiteSeoCTA from "@/components/sections/website-seo/cta";
+import ProgramFaqSection from "@/components/sections/shared/program-faq";
+import JsonLd from "@/components/seo/json-ld";
+import { websiteSeoService } from "@/config/programs";
+import { buildMetadata } from "@/lib/seo/metadata";
+import { getWebsiteSeoSchemaGraph } from "@/lib/seo/schema";
+
+export const metadata: Metadata = buildMetadata({
+  title: "Website SEO & AI CMS untuk Bisnis Jasa",
+  description:
+    "Jasa pembuatan dan pengelolaan website SEO dengan CMS berbasis AI di domain milik perusahaan Anda. Setup awal Rp5–10 juta dan perawatan bulanan mulai Rp1 juta/bulan.",
+  path: websiteSeoService.path,
+  image: websiteSeoService.ogImage,
+});
+
+export default function WebsiteSeoPage() {
+  return (
+    <>
+      <JsonLd data={getWebsiteSeoSchemaGraph()} />
+      <WebsiteSeoHero />
+      <WebsiteSeoProblems />
+      <WebsiteSeoLiveShowcase variant="default" borderTop />
+      <WebsiteSeoSetupAndPricing />
+      <WebsiteSeoWorkflow />
+      <ProgramFaqSection
+        title="Pertanyaan Seputar Website SEO & AI CMS"
+        subtitle="Jawaban transparan mengenai kepemilikan domain, setup awal, paket perawatan bulanan, Google Business Profile, dan batasan layanan."
+        faqs={websiteSeoService.faqs}
+        variant="default"
+      />
+      <WebsiteSeoCTA />
+    </>
+  );
+}

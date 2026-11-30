@@ -13,11 +13,12 @@ import { WhatsAppIcon } from "@/components/ui/social-icons";
 import { Card } from "@/components/ui/card";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
+import WebsiteSeoBanner from "@/components/sections/shared/website-seo-banner";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Program Pelatihan AI Social Media Marketing",
+  title: "Program Pelatihan AI Marketing & Layanan Website SEO",
   description:
-    "Bandingkan 3 program pelatihan AI Social Media Marketing RidleyLab: Online Course Rp199.000, Online Mentoring via Google Meet Rp4.000.000/tim, dan Offline Mentoring Rp4.500.000/tim.",
+    "Bandingkan 3 program pelatihan AI Social Media Marketing RidleyLab (Online Course Rp199rb, Online Mentoring Rp4jt/tim, Offline Mentoring Rp4,5jt/tim) serta layanan Website SEO & AI CMS.",
   path: "/services",
 });
 
@@ -219,8 +220,11 @@ export default function ServicesHubPage() {
         </Container>
       </Section>
 
+      {/* MANAGED WEBSITE SEO & AI CMS */}
+      <WebsiteSeoBanner standaloneSection variant="subtle" borderTop />
+
       {/* PANDUAN MEMILIH & LOKASI */}
-      <Section variant="subtle" borderTop>
+      <Section variant="default" borderTop>
         <Container size="xl">
           <div className="grid md:grid-cols-3 gap-5 mb-14">
             <Card variant="default" padding="lg">

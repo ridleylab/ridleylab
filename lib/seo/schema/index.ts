@@ -1,6 +1,12 @@
 import { siteConfig } from "@/config/site";
-import { programs, priceRangeLabel, type ProgramFaq, type ProgramItem } from "@/config/programs";
-import type { PortfolioItem } from "@/config/portfolio";
+import {
+  programs,
+  priceRangeLabel,
+  websiteSeoService,
+  type ProgramFaq,
+  type ProgramItem,
+} from "@/config/programs";
+import { websitePortfolioItems, type PortfolioItem } from "@/config/portfolio";
 import type { LocationItem } from "@/config/locations";
 import type { PostMetadata } from "@/lib/posts";
 
@@ -384,23 +390,111 @@ export function getServicesHubSchemaGraph() {
     buildWebsiteNode(),
     buildWebPageNode({
       path: "/services",
-      name: `Program Pelatihan AI Social Media Marketing | ${siteConfig.name}`,
+      name: `Program Pelatihan AI Marketing & Layanan Website SEO | ${siteConfig.name}`,
       description:
-        "Bandingkan 3 program pelatihan AI Social Media Marketing RidleyLab: Online Course mandiri Rp199.000, Online Mentoring Google Meet Rp4.000.000/tim, dan Offline Mentoring tatap muka Rp4.500.000/tim.",
+        "Bandingkan 3 program pelatihan AI Social Media Marketing RidleyLab (Online Course Rp199rb, Online Mentoring Rp4jt/tim, Offline Mentoring Rp4,5jt/tim) serta layanan Website SEO & AI CMS.",
       pageType: "CollectionPage",
     }),
     buildBreadcrumbNode("/services", [
       { name: "Home", path: "/" },
       { name: "Services", path: "/services" },
     ]),
-    buildItemListNode(
-      "/services",
-      `Program Pelatihan ${siteConfig.name}`,
-      allPrograms.map((prog) => ({
+    buildItemListNode("/services", `Layanan ${siteConfig.name}`, [
+      ...allPrograms.map((prog) => ({
         name: `${prog.name} (${[prog.priceFormatted, prog.priceUnit].filter(Boolean).join(" ")})`,
         url: prog.path,
-      }))
-    ),
+      })),
+      {
+        name: `${websiteSeoService.name} (Setup ${websiteSeoService.setupPriceRange} · ${websiteSeoService.monthlyStartingLabel})`,
+        url: websiteSeoService.path,
+      },
+    ]),
+  ]);
+}
+
+export function getWebsiteSeoSchemaGraph() {
+  const pageUrl = toAbsoluteUrl(websiteSeoService.path);
+
+  const serviceNode: SchemaNode = {
+    "@type": "Service",
+    "@id": `${pageUrl}#service`,
+    name: websiteSeoService.fullName,
+    serviceType: websiteSeoService.serviceType,
+    description: websiteSeoService.description,
+    image: toAbsoluteUrl(websiteSeoService.ogImage),
+    url: pageUrl,
+    provider: {
+      "@id": SCHEMA_IDS.organization,
+    },
+    areaServed: {
+      "@type": "Country",
+      name: siteConfig.address.countryName,
+    },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: `Paket ${websiteSeoService.name}`,
+      itemListElement: [
+        {
+          "@type": "Offer",
+          name: "Setup Awal (Instalasi di Domain Perusahaan)",
+          url: pageUrl,
+          availability: "https://schema.org/InStock",
+          priceSpecification: {
+            "@type": "PriceSpecification",
+            minPrice: websiteSeoService.setupPriceMin,
+            maxPrice: websiteSeoService.setupPriceMax,
+            priceCurrency: "IDR",
+          },
+        },
+        ...websiteSeoService.monthlyPlans.map((plan) => ({
+          "@type": "Offer",
+          name: plan.name,
+          description: plan.audience,
+          url: pageUrl,
+          availability: "https://schema.org/InStock",
+          priceSpecification: {
+            "@type": "UnitPriceSpecification",
+            price: plan.price,
+            priceCurrency: "IDR",
+            unitCode: "MON",
+            billingDuration: 1,
+          },
+        })),
+        {
+          "@type": "Offer",
+          name: websiteSeoService.gbpAddon.name,
+          description: websiteSeoService.gbpAddon.priceNote,
+          url: pageUrl,
+          availability: "https://schema.org/InStock",
+          priceSpecification: {
+            "@type": "UnitPriceSpecification",
+            minPrice: websiteSeoService.gbpAddon.price,
+            priceCurrency: "IDR",
+            unitCode: "MON",
+            billingDuration: 1,
+          },
+        },
+      ],
+    },
+  };
+
+  return createSchemaGraph([
+    buildOrganizationNode(),
+    buildWebsiteNode(),
+    buildWebPageNode({
+      path: websiteSeoService.path,
+      name: `${websiteSeoService.fullName} | ${siteConfig.name}`,
+      description: websiteSeoService.description,
+    }),
+    buildBreadcrumbNode(websiteSeoService.path, [
+      { name: "Home", path: "/" },
+      { name: "Services", path: "/services" },
+      { name: websiteSeoService.name, path: websiteSeoService.path },
+    ]),
+    serviceNode,
+    ...(websiteSeoService.faqs.length > 0
+      ? [buildFaqNode(websiteSeoService.path, websiteSeoService.faqs)]
+      : []),
   ]);
 }
 
@@ -476,6 +570,26 @@ export function getPortfolioSchemaGraph(items: PortfolioItem[]) {
             "@type": "Place",
             name: item.location,
           },
+          creator: {
+            "@id": SCHEMA_IDS.organization,
+          },
+        },
+      })),
+    },
+    {
+      "@type": "ItemList",
+      "@id": `${pageUrl}#websites`,
+      name: `Portfolio Website SEO Klien ${siteConfig.name}`,
+      numberOfItems: websitePortfolioItems.length,
+      itemListElement: websitePortfolioItems.map((site, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        item: {
+          "@type": "WebSite",
+          "@id": `${pageUrl}#${site.slug}`,
+          name: site.name,
+          description: site.summary,
+          url: site.url,
           creator: {
             "@id": SCHEMA_IDS.organization,
           },

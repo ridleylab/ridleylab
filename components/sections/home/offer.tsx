@@ -4,6 +4,7 @@ import { programs } from "@/config/programs";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { ButtonLink } from "@/components/ui/button";
+import WebsiteSeoBanner from "@/components/sections/shared/website-seo-banner";
 
 export default function HomeOffer() {
   const orderedPrograms = [
@@ -137,12 +138,16 @@ export default function HomeOffer() {
           ))}
         </div>
 
+        <div className="mt-10">
+          <WebsiteSeoBanner />
+        </div>
+
         <div className="mt-10 text-center">
           <Link
             href="/services"
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-zinc-950 dark:text-zinc-100 hover:underline"
           >
-            <span>Bandingkan tabel lengkap 3 program layanan</span>
+            <span>Lihat perbandingan program &amp; semua layanan</span>
             <ArrowRight size={15} />
           </Link>
         </div>

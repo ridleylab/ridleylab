@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
 import PortfolioContent from "@/components/portfolio/portfolio-content";
+import WebsiteSeoLiveShowcase from "@/components/sections/website-seo/live-showcase";
 import JsonLd from "@/components/seo/json-ld";
 import { portfolioItems } from "@/config/portfolio";
 import { getWhatsAppUrl, siteConfig } from "@/config/site";
@@ -30,7 +31,7 @@ export default function PortfolioPage() {
       <Section
         variant="default"
         spacing="none"
-        className="pt-8 pb-20 md:pt-12 md:pb-24"
+        className="pt-8 pb-16 md:pt-12 md:pb-20"
       >
         <Container size="xl">
           <Breadcrumb
@@ -46,22 +47,34 @@ export default function PortfolioPage() {
               Portfolio &amp; Studi Kasus {siteConfig.name}
             </h1>
             <p className="text-zinc-600 dark:text-zinc-400 text-base sm:text-lg leading-relaxed">
-              Dokumentasi program pendampingan 8x pertemuan serta bukti hasil
-              implementasi sistem konten AI di berbagai bisnis jasa di Indonesia.
+              Dokumentasi program pendampingan AI Social Media serta contoh
+              website bisnis jasa &amp; B2B yang dibangun dengan fondasi SEO
+              organik.
             </p>
           </div>
 
           <PortfolioContent items={portfolioItems} />
+        </Container>
+      </Section>
 
-          {/* Closing CTA Strip */}
-          <div className="mt-16 rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/70 p-7 sm:p-10 text-center">
+      <WebsiteSeoLiveShowcase
+        variant="subtle"
+        borderTop
+        title="Portfolio Website SEO & AI CMS"
+        subtitle="Website klien bisnis jasa & B2B yang sudah live dan terindeks organik di mesin pencari."
+      />
+
+      {/* Closing CTA Strip */}
+      <Section variant="default" borderTop spacing="md">
+        <Container size="xl">
+          <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/70 p-7 sm:p-10 text-center">
             <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 mb-3">
               Ingin Hasil yang Terukur Seperti Studi Kasus di Atas?
             </h2>
             <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto mb-7 leading-relaxed">
-              Diskusikan kondisi tim dan target bisnis Anda sekarang — pilih
-              Offline Mentoring tatap muka, Online Mentoring live Google Meet,
-              atau Online Course mandiri.
+              Diskusikan kebutuhan tim Anda sekarang — mulai dari Offline atau
+              Online Mentoring AI Social Media hingga pembangunan Website SEO &amp;
+              AI CMS di domain bisnis Anda.
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-3.5">
               <ButtonLink href={whatsappUrl} external variant="primary" size="lg">

@@ -5,6 +5,7 @@ import OnlineMentoringWhatYouGet from "@/components/sections/online-mentoring/wh
 import OnlineMentoringResults from "@/components/sections/online-mentoring/results";
 import OnlineMentoringCTA from "@/components/sections/online-mentoring/cta";
 import ProgramFaqSection from "@/components/sections/shared/program-faq";
+import WebsiteSeoBanner from "@/components/sections/shared/website-seo-banner";
 import JsonLd from "@/components/seo/json-ld";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { getProgramSchemaGraph } from "@/lib/seo/schema";
@@ -29,6 +30,7 @@ export default function OnlineMentoringPage() {
       <OnlineMentoringFlow />
       <OnlineMentoringWhatYouGet />
       <OnlineMentoringResults />
+      <WebsiteSeoBanner compact standaloneSection variant="default" borderTop />
       <ProgramFaqSection
         title="Pertanyaan Seputar Online Mentoring"
         faqs={program.faqs}

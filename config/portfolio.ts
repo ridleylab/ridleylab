@@ -142,3 +142,67 @@ export const portfolioItems: PortfolioItem[] = [
     ],
   },
 ];
+
+export interface WebsitePortfolioItem {
+  id: string;
+  slug: string;
+  name: string;
+  domain: string;
+  url: string;
+  industry: string;
+  location: string;
+  summary: string;
+  highlights: string[];
+  screenshot?: string;
+}
+
+export const websitePortfolioItems: WebsitePortfolioItem[] = [
+  {
+    id: "web-1",
+    slug: "architextrue",
+    name: "ARCHITEXTRUE",
+    domain: "architextrue.com",
+    url: "https://architextrue.com/",
+    industry: "Kontraktor Arsitektur & Bangun Rumah",
+    location: "Yogyakarta",
+    summary:
+      "Website showcase proyek dan layanan kontraktor bangun rumah mewah dengan struktur halaman layanan terindeks SEO lokal serta funnel konsultasi WhatsApp yang jelas.",
+    highlights: [
+      "Arsitektur halaman layanan & portofolio berfokus pencarian lokal",
+      "Metadata, heading, dan struktur konten rapi untuk prospek high-ticket",
+      "Alur konversi langsung ke konsultasi survei via WhatsApp",
+    ],
+  },
+  {
+    id: "web-2",
+    slug: "citilex-asia",
+    name: "CITILEX ASIA",
+    domain: "citilex.asia",
+    url: "https://citilex.asia/",
+    industry: "Vendor Kaos & Polo Custom B2B",
+    location: "Indonesia",
+    summary:
+      "Website katalog penawaran produksi kaos dan polo custom korporat, seminar, serta event yang dirancang menangkap pencarian B2B di mesin pencari secara organik.",
+    highlights: [
+      "Penataan halaman produk & paket harga yang ramah pencari B2B",
+      "Struktur informasi spesifikasi bahan & QC untuk meyakinkan buyer",
+      "Integrasi tombol penawaran & estimasi order langsung ke WhatsApp",
+    ],
+  },
+  {
+    id: "web-3",
+    slug: "garmento",
+    name: "Garmento (PT Nusa Garment Indonesia)",
+    domain: "garmento.id",
+    url: "https://garmento.id/",
+    industry: "Produksi Apparel Skala Besar",
+    location: "Jakarta & Yogyakarta",
+    summary:
+      "Website perusahaan manufaktur apparel skala besar yang menampilkan kapasitas pabrik, layanan kustomisasi massal, dan informasi dua lokasi operasional secara kredibel.",
+    highlights: [
+      "Struktur halaman jasa produksi skala korporat & instansi",
+      "Kejelasan entitas bisnis & informasi dua lokasi (Jakarta & Yogyakarta)",
+      "Fondasi SEO organik untuk mendatangkan inquiry pengadaan langsung",
+    ],
+  },
+];
