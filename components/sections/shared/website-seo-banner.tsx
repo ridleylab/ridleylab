@@ -66,7 +66,7 @@ export default function WebsiteSeoBanner({
               <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
                 Setup Awal (Sekali Bayar)
               </p>
-              <p className="text-xl sm:text-2xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 mt-1">
+              <p className="text-base sm:text-xl lg:text-[1.15rem] xl:text-2xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 mt-1 whitespace-nowrap">
                 {websiteSeoService.setupPriceRange}
               </p>
               <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
@@ -77,7 +77,7 @@ export default function WebsiteSeoBanner({
               <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
                 Perawatan &amp; Layanan Bulanan
               </p>
-              <p className="text-lg sm:text-xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 mt-1">
+              <p className="text-sm sm:text-lg lg:text-[1.05rem] xl:text-xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 mt-1 whitespace-nowrap">
                 {websiteSeoService.monthlyStartingLabel}
               </p>
               <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">

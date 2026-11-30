@@ -30,7 +30,7 @@ export default function WebsiteSeoSetupAndPricing() {
         {/* 1. SETUP AWAL CARD */}
         <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/60 p-5 sm:p-9 lg:p-10 mb-14">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-5 min-w-0">
+            <div className="lg:col-span-6 min-w-0">
               <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500 dark:text-zinc-400 mb-2">
                 TAHAP 1 · SETUP AWAL (SEKALI BAYAR)
               </p>
@@ -39,7 +39,7 @@ export default function WebsiteSeoSetupAndPricing() {
               </h3>
 
               <div className="mb-4 pb-4 border-b border-zinc-200 dark:border-zinc-800">
-                <div className="text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
+                <div className="text-xl sm:text-2xl xl:text-[1.75rem] font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 whitespace-nowrap">
                   {websiteSeoService.setupPriceRange}
                 </div>
                 <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400 mt-1">
@@ -62,7 +62,7 @@ export default function WebsiteSeoSetupAndPricing() {
               </ButtonLink>
             </div>
 
-            <div className="lg:col-span-7 min-w-0 space-y-5">
+            <div className="lg:col-span-6 min-w-0 space-y-5">
               <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-6">
                 <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-4">
                   Cakupan Setup Awal &amp; Local SEO Dasar
