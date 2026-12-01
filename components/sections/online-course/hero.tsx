@@ -12,7 +12,7 @@ const previewModules = [
   { num: "01", title: "Fondasi Funnel TikTok & Instagram Jasa", meta: "Video · 18m" },
   { num: "02", title: "Riset Angle & Hook Kompetitor Pakai AI", meta: "Video + Prompt" },
   { num: "03", title: "Scripting Video Pendek 30–60 Detik", meta: "Template Siap Pakai" },
-  { num: "04", title: "SOP Produksi Tim & Alur Closing WA", meta: "Dokumen SOP" },
+  { num: "04", title: "SOP Produksi Tim & Funnel CTA", meta: "Dokumen SOP" },
 ];
 
 export default function CourseHero() {

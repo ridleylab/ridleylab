@@ -8,7 +8,7 @@ const fitList = [
   "Ingin tim kerja lebih cepat dengan integrasi AI",
   "Ingin sistem konten TikTok & Instagram yang repeatable",
   "Workflow konten ingin lebih cepat dan terdelegasi",
-  "Alur closing DM & WhatsApp ingin lebih terstruktur",
+  "Ingin profil & CTA konten lebih efektif mendatangkan leads",
 ];
 
 const notFitList = [

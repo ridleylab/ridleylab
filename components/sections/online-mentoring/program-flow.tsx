@@ -16,9 +16,9 @@ const phases = [
   },
   {
     step: "Sesi 05 – 06",
-    title: "SOP Tim Konten & Training Admin Closing",
+    title: "SOP Tim Konten & Optimasi Funnel CTA",
     description:
-      "Menyusun SOP delegasi dari riset hingga upload agar tidak bergantung pada owner, dilanjutkan simulasi respon DM dan skrip follow-up WhatsApp admin.",
+      "Menyusun SOP delegasi dari riset hingga upload agar tidak bergantung pada owner, dilanjutkan optimasi bio, pinned content, dan pola CTA penarik leads.",
   },
   {
     step: "Sesi 07 – 08",
@@ -38,7 +38,7 @@ export default function OnlineMentoringFlow() {
           </h2>
           <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
             Bukan kelas webinar ramai-ramai. Seluruh 8 pertemuan berjalan fokus
-            membangun mesin konten dan closing untuk bisnis Anda.
+            membangun mesin konten dan funnel leads untuk bisnis Anda.
           </p>
         </div>
 

@@ -15,7 +15,7 @@ const audienceTypes = [
 const outcomes = [
   "Chat WhatsApp & DM masuk lebih stabil",
   "Pipeline leads organik lebih terukur",
-  "Skrip closing admin lebih rapi",
+  "Funnel konten & CTA lebih terarah",
   "Pertumbuhan audiens yang relevan",
 ];
 

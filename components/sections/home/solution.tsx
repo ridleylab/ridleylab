@@ -24,9 +24,9 @@ const solutions = [
   },
   {
     icon: MessageSquareCheck,
-    title: "SOP Konversi & Closing",
+    title: "Optimasi Funnel & CTA",
     description:
-      "Standar respon DM Instagram dan WhatsApp agar chat yang masuk lebih cepat ditangani hingga closing.",
+      "Menata profil, bio, penawaran, dan pola CTA di setiap konten agar views berubah menjadi leads berkualitas.",
   },
 ];
 

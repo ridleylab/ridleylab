@@ -19,7 +19,7 @@ const checklist = [
   "Kurikulum custom sesuai bisnis",
   "SOP produksi konten & delegasi",
   "Template prompt AI siap pakai",
-  "Training admin closing DM & WA",
+  "Optimasi profil, bio & funnel CTA",
   "Evaluasi eksekusi + rekaman sesi",
 ];
 
@@ -52,7 +52,7 @@ export default function OnlineMentoringHero() {
                 {program.priceFormatted} {program.priceUnit}
               </span>
               ) untuk tim bisnis jasa di seluruh Indonesia. Bab materi, setup
-              SOP, prompt AI, hingga training admin closing sama persis dengan
+              SOP, prompt AI, hingga optimasi profil &amp; funnel konten sama persis dengan
               Offline Mentoring — tanpa biaya akomodasi ke luar kota.
             </p>
 
@@ -145,7 +145,7 @@ export default function OnlineMentoringHero() {
                       Tahap 3
                     </p>
                     <p className="text-xs font-semibold text-white mt-1">
-                      Skrip Closing WA
+                      Funnel Bio &amp; CTA Leads
                     </p>
                   </div>
                 </div>
@@ -153,7 +153,7 @@ export default function OnlineMentoringHero() {
 
               {/* Participants Strip */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-5">
-                {["Mentor RidleyLab", "Owner Bisnis", "Tim Konten", "Admin CS / WA"].map(
+                {["Mentor RidleyLab", "Owner Bisnis", "Tim Konten", "Editor / Kreator"].map(
                   (role) => (
                     <div
                       key={role}

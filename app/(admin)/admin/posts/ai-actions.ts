@@ -58,7 +58,7 @@ function getCtaInstruction(ctaTarget: ArticleCtaTarget): string {
       return `7. Tutup "content" dengan ajakan bertindak (CTA) relevan dan sertakan persis 1 tombol CTA HTML semantik yang paling cocok dengan topik artikel:
    - Jika topik membahas SEO website, Google Search, Schema.org, Google Business Profile (GBP), PageSpeed, atau AI-CMS, gunakan:
      <p><a data-type="cta-button" class="article-cta-btn" href="/services/website-seo" target="_blank" rel="noopener noreferrer">Pelajari Website SEO &amp; AI CMS</a></p>
-   - Jika topik membahas social media, TikTok/Instagram, sistem konten tim, SOP admin closing, atau AI marketing umum, gunakan:
+   - Jika topik membahas social media, TikTok/Instagram, sistem konten tim, SOP produksi konten, atau AI marketing umum, gunakan:
      <p><a data-type="cta-button" class="article-cta-btn" href="/services/online-mentoring" target="_blank" rel="noopener noreferrer">Konsultasi Online Mentoring RidleyLab</a></p>`;
   }
 }

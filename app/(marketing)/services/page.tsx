@@ -278,7 +278,8 @@ export default function ServicesHubPage() {
               </h3>
               <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-4">
                 Cocok untuk tim yang membutuhkan mentor hadir langsung di kantor
-                atau studio guna praktek produksi, setup SOP, dan audit admin.
+                atau studio guna praktek produksi, setup SOP, dan audit akun
+                secara langsung.
               </p>
               <Link
                 href={programs.offlineMentoring.path}

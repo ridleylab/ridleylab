@@ -50,11 +50,11 @@ export const portfolioItems: PortfolioItem[] = [
       "Sesi pendampingan sistem konten AI dan SOP tim bersama klien konveksi Zipzap Garment Jakarta",
     resultMetric: "Pipeline konten B2B konveksi lebih rapi",
     mentoringDetails:
-      "Pendampingan 8x pertemuan untuk menata kalender konten penawaran konveksi B2B/korporat, template prompt AI untuk variasi skrip iklan organik, serta skrip closing admin WhatsApp.",
+      "Pendampingan 8x pertemuan untuk menata kalender konten penawaran konveksi B2B/korporat, template prompt AI untuk variasi skrip iklan organik, serta optimasi CTA konten penarik inquiry order B2B.",
     highlights: [
       "Bank ide konten showcase produksi konveksi B2B & retail",
       "Template prompt AI khusus penulisan skrip 30–60 detik",
-      "Standarisasi skrip respon cepat admin saat menerima inquiry order",
+      "Optimasi struktur CTA & penawaran B2B pada konten untuk memancing inquiry",
     ],
   },
   {
@@ -85,7 +85,7 @@ export const portfolioItems: PortfolioItem[] = [
     category: "Konveksi & Fashion",
     businessType: "UMKM Fashion & Apparel",
     location: "Indonesia",
-    program: "Sistem Konten & Closing AI",
+    program: "Sistem Konten & Funnel AI",
     period: "50 Hari Implementasi",
     image: "/images/home/proof-2.png",
     imageAlt:

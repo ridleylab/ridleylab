@@ -37,8 +37,8 @@ const items = [
   },
   {
     icon: MessageSquare,
-    title: "Training Admin Closing",
-    desc: "SOP komunikasi untuk DM & WhatsApp agar leads berujung transaksi.",
+    title: "Optimasi Profil & Funnel CTA",
+    desc: "Penataan bio, highlight, dan pola CTA video agar audiens terdorong menghubungi bisnis Anda.",
   },
   {
     icon: LineChart,

@@ -18,7 +18,7 @@ const steps = [
     num: "03",
     title: "Implementasi AI Tools",
     description:
-      "Melatih tim menerapkan AI dalam riset konten, scripting harian, hingga SOP balasan admin closing.",
+      "Melatih tim menerapkan AI dalam riset konten, scripting harian, hingga optimasi profil, bio, dan struktur CTA konten.",
   },
   {
     num: "04",

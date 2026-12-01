@@ -40,9 +40,9 @@ const deliverables = [
   },
   {
     icon: MessageSquare,
-    title: "Training Admin Closing",
+    title: "Optimasi Profil & Funnel CTA",
     description:
-      "SOP serta latihan skrip balasan DM dan WhatsApp agar leads yang masuk terkonversi lebih rapi.",
+      "Penataan bio, highlight, pinned video, serta struktur CTA konten agar audiens terdorong mengirim inquiry.",
   },
   {
     icon: LineChart,

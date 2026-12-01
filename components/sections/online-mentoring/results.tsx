@@ -12,7 +12,7 @@ const resultCards = [
     src: "/images/services/offline-mentoring-result-1.png",
     title: "Bisnis Jasa Interior",
     metric: "Leads naik 3x lipat",
-    points: ["Leads meningkat signifikan", "Closing lebih terstruktur", "Alur konten stabil"],
+    points: ["Leads meningkat signifikan", "Funnel leads lebih terstruktur", "Alur konten stabil"],
   },
   {
     src: "/images/services/offline-mentoring-result-2.png",

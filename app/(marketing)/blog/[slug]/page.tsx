@@ -414,7 +414,7 @@ export default async function PostPage({ params }: PostPageProps) {
                       Online Mentoring via Google Meet
                     </h4>
                     <p className="text-xs text-zinc-400 leading-relaxed mb-4">
-                      8x sesi privat melatih tim konten &amp; admin CS Anda
+                      8x sesi privat melatih tim konten &amp; social media Anda
                       memakai AI hingga siap jalan.
                     </p>
                     <ButtonLink

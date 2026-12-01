@@ -26,7 +26,7 @@ export const locations: LocationItem[] = [
       "Pelatihan AI Social Media Marketing & Offline Mentoring langsung di Yogyakarta untuk bisnis jasa, konstruksi, klinik, dan UMKM bersama RidleyLab.",
     heroHeadline: "Pelatihan AI Social Media Marketing Bisnis Jasa di Yogyakarta",
     heroSubheadline:
-      "Pendampingan tatap muka langsung dari basecamp RidleyLab di Sleman, DIY — bangun sistem konten AI dan alur closing bersama tim Anda tanpa biaya akomodasi.",
+      "Pendampingan tatap muka langsung dari basecamp RidleyLab di Sleman, DIY — bangun sistem konten AI dan funnel konten penarik leads bersama tim Anda tanpa biaya akomodasi.",
     localContext:
       "Ekosistem bisnis jasa di Yogyakarta—mulai dari jasa bangun rumah/interior, klinik kecantikan, hospitality, hingga brand lokal—punya persaingan konten organik yang makin ketat sementara biaya SDM kreatif terus naik. Tim kecil di Jogja membutuhkan workflow AI yang ringan tapi konsisten mengubah views menjadi chat WhatsApp.",
     targetIndustries: [
@@ -93,7 +93,7 @@ export const locations: LocationItem[] = [
       {
         question: "Apakah Online Mentoring efektif untuk tim konveksi atau B2B Jakarta?",
         answer:
-          "Sangat efektif. Seluruh 8 bab materi—mulai dari riset angle, prompt scripting, SOP produksi, hingga pelatihan admin closing WA—dipraktekkan langsung lewat share screen dan evaluasi mingguan.",
+          "Sangat efektif. Seluruh 8 bab materi—mulai dari riset angle, prompt scripting, SOP produksi, hingga optimasi profil & funnel CTA konten—dipraktekkan langsung lewat share screen dan evaluasi mingguan.",
       },
       {
         question: "Apakah sudah ada studi kasus klien dari Jakarta?",
@@ -103,7 +103,7 @@ export const locations: LocationItem[] = [
       {
         question: "Berapa orang dalam satu tim yang bisa ikut sesi mentoring Jakarta?",
         answer:
-          "Investasi dihitung per tim bisnis (owner, tim konten/sosmed, dan admin closing dapat bergabung bersamaan dalam satu kelas khusus bisnis Anda).",
+          "Investasi dihitung per tim bisnis (owner, tim konten, editor, dan social media specialist dapat bergabung bersamaan dalam satu kelas khusus bisnis Anda).",
       },
     ],
   },
@@ -116,7 +116,7 @@ export const locations: LocationItem[] = [
       "Pelatihan AI Social Media Marketing untuk brand kreatif, fashion, F&B, dan bisnis jasa di Bandung bersama RidleyLab via Google Meet & In-House.",
     heroHeadline: "Pelatihan AI Social Media Marketing Bisnis Jasa di Bandung",
     heroSubheadline:
-      "Percepat riset visual, skrip video pendek, dan SOP admin closing agar bisnis jasa dan brand kreatif Bandung tetap unggul di tengah ketatnya persaingan konten.",
+      "Percepat riset visual, skrip video pendek, dan SOP produksi serta distribusi konten agar bisnis jasa dan brand kreatif Bandung tetap unggul di tengah ketatnya persaingan konten.",
     localContext:
       "Bandung dikenal sebagai kota kreatif dengan standar selera visual dan storytelling yang tinggi—mulai dari brand fashion, studio jasa kreatif, wedding/event, hingga kuliner. Tantangan terbesar pelaku usaha Bandung bukan kurang ide, melainkan konsistensi produksi di berbagai platform tanpa membuat tim kreatif kelelahan (burnout).",
     targetIndustries: [
@@ -141,9 +141,9 @@ export const locations: LocationItem[] = [
           "Untuk kecepatan mulai tanpa biaya perjalanan, Online Mentoring via Google Meet (Rp4.000.000/tim) paling direkomendasikan karena membahas 8 bab implementasi lengkap yang sama dengan program tatap muka.",
       },
       {
-        question: "Apakah admin DM Instagram dan WhatsApp ikut dilatih?",
+        question: "Apakah akun TikTok dan Instagram bisnis kami ikut diaudit langsung?",
         answer:
-          "Ya. Salah satu pilar inti mentoring adalah menyusun SOP respon admin closing agar traffic yang masuk dari Reels dan TikTok tidak terbuang sia-sia.",
+          "Ya. Salah satu pilar inti mentoring adalah mengaudit profil, bio, hook, dan alur CTA konten agar traffic dari Reels dan TikTok terarah menjadi inquiry berkualitas.",
       },
       {
         question: "Bisakah mulai dari Online Course dulu sebelum mentoring tim Bandung?",
@@ -188,7 +188,7 @@ export const locations: LocationItem[] = [
       {
         question: "Apakah materi hanya seputar bikin video TikTok?",
         answer:
-          "Tidak. Fokusnya adalah keseluruhan alur akuisisi bisnis jasa: riset topik bernilai komersial, produksi konten TikTok/IG yang terarah, hingga skrip closing di WhatsApp.",
+          "Tidak. Fokusnya adalah keseluruhan alur akuisisi bisnis jasa: riset topik bernilai komersial, produksi konten TikTok/IG yang terarah, hingga optimasi profil, bio, dan struktur CTA penarik leads.",
       },
       {
         question: "Berapa lama seluruh rangkaian 8x sesi diselesaikan?",
@@ -228,12 +228,12 @@ export const locations: LocationItem[] = [
       {
         question: "Apakah KPI dan evaluasi performa dibahas selama mentoring?",
         answer:
-          "Ya. Di sesi evaluasi, kami membedah metrik yang berdampak ke bisnis seperti kualitas reach, chat masuk, rasio leads, dan efektivitas skrip follow-up admin.",
+          "Ya. Di sesi evaluasi, kami membedah metrik yang berdampak ke bisnis seperti kualitas reach, chat masuk, rasio leads, dan efektivitas hook serta CTA konten.",
       },
       {
         question: "Apakah owner harus ikut di semua sesi Google Meet?",
         answer:
-          "Owner sangat disarankan hadir pada sesi awal (strategi & diagnosa) serta sesi evaluasi kunci, sementara sesi teknis harian dapat diikuti penuh oleh tim operasional dan admin.",
+          "Owner sangat disarankan hadir pada sesi awal (strategi & diagnosa) serta sesi evaluasi kunci, sementara sesi teknis harian dapat diikuti penuh oleh tim konten dan social media.",
       },
       {
         question: "Berapa investasi Online Mentoring untuk tim di Surabaya?",
@@ -251,9 +251,9 @@ export const locations: LocationItem[] = [
       "Pelatihan AI Social Media Marketing untuk UMKM jasa, hospitality, edukasi, dan brand lokal Malang via Online Mentoring & Course RidleyLab.",
     heroHeadline: "Pelatihan AI Social Media Marketing Bisnis Jasa di Malang",
     heroSubheadline:
-      "Optimalkan tim kecil di Malang agar mampu memproduksi konten konsisten dan melayani chat calon pelanggan lebih cepat dengan bantuan AI.",
+      "Optimalkan tim kecil di Malang agar mampu memproduksi konten konsisten dan membangun funnel konten penarik leads lebih rapi dengan bantuan AI.",
     localContext:
-      "Di Malang dan Batu, pertumbuhan bisnis jasa edukasi, villa/hospitality, klinik, serta UMKM jasa lokal bergerak cepat dengan komposisi tim yang umumnya masih ramping. Dengan melatih tim kecil memakai AI untuk riset, penulisan skrip, dan template respon admin, bisnis di Malang bisa bersaing setara dengan tim agensi besar.",
+      "Di Malang dan Batu, pertumbuhan bisnis jasa edukasi, villa/hospitality, klinik, serta UMKM jasa lokal bergerak cepat dengan komposisi tim yang umumnya masih ramping. Dengan melatih tim kecil memakai AI untuk riset, penulisan skrip, dan kalender distribusi konten, bisnis di Malang bisa bersaing setara dengan tim agensi besar.",
     targetIndustries: [
       "Hospitality, Villa & Jasa Pariwisata",
       "Lembaga Kursus, Edukasi & Coaching",
@@ -268,7 +268,7 @@ export const locations: LocationItem[] = [
       {
         question: "Apakah tim kecil (1–3 orang) di Malang bisa ikut Online Mentoring?",
         answer:
-          "Sangat bisa. Bahkan banyak klien RidleyLab memulai dari tim kecil atau owner bersama 1–2 admin/staf konten agar sejak awal sudah punya SOP yang benar.",
+          "Sangat bisa. Bahkan banyak klien RidleyLab memulai dari tim kecil atau owner bersama 1–2 staf konten/social media agar sejak awal sudah punya SOP yang benar.",
       },
       {
         question: "Apakah tools AI yang diajarkan harus berbayar mahal?",

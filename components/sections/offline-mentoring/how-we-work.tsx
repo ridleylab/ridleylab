@@ -25,7 +25,7 @@ const pillars = [
     icon: TrendingUp,
     title: "Evaluasi & Scale-up Rutin",
     description:
-      "Audit performa berkala untuk memastikan sistem konten menghasilkan leads dan closing yang terukur.",
+      "Audit performa berkala untuk memastikan sistem konten menghasilkan leads organik yang terukur.",
   },
 ];
 
@@ -39,7 +39,8 @@ export default function MentoringHowWeWork() {
           </h2>
           <p className="text-zinc-400 text-sm sm:text-base leading-relaxed">
             Kami turun mendampingi bisnis Anda membangun workflow AI yang
-            mempercepat seluruh proses dari ide konten hingga closing admin.
+            mempercepat seluruh proses dari ide konten hingga distribusi &amp;
+            evaluasi konten.
           </p>
         </div>
 

@@ -26,7 +26,7 @@ export default function Footer() {
             </Link>
             <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 mb-6 max-w-xs">
               Platform Pelatihan AI Social Media Marketing untuk bisnis jasa.
-              Bangun sistem konten, SOP tim, dan alur closing terukur.
+              Bangun sistem konten, SOP tim, dan funnel konten penarik leads.
             </p>
             <div className="flex items-center gap-3">
               <a

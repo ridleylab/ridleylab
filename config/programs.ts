@@ -144,7 +144,7 @@ export const programs: Record<ProgramItem["key"], ProgramItem> = {
     fullName: "Online Mentoring Pelatihan AI Social Media Marketing (Google Meet)",
     serviceType: "AI Social Media Marketing Online Mentoring",
     description:
-      "Program pendampingan live 8x sesi via Google Meet dengan kurikulum custom, instalasi workflow AI, SOP konten, dan training admin closing untuk bisnis jasa di seluruh Indonesia.",
+      "Program pendampingan live 8x sesi via Google Meet dengan kurikulum custom, instalasi workflow AI, SOP konten, dan optimasi funnel konten (bio & CTA) untuk bisnis jasa di seluruh Indonesia.",
     price: 4000000,
     priceFormatted: "Rp4.000.000",
     priceDisplayNumber: "4.000.000",
@@ -160,7 +160,7 @@ export const programs: Record<ProgramItem["key"], ProgramItem> = {
       "Kurikulum custom sesuai bisnis",
       "8x sesi live Google Meet bersama tim",
       "SOP + AI system setup",
-      "Training admin closing DM & WA",
+      "Optimasi profil, bio & funnel CTA",
       "Evaluasi eksekusi real & rekaman sesi",
     ],
     faqs: [
@@ -171,7 +171,7 @@ export const programs: Record<ProgramItem["key"], ProgramItem> = {
       {
         question: "Apa bedanya Online Mentoring dan Offline Mentoring?",
         answer:
-          "Bab materi, kurikulum custom, instalasi workflow AI, SOP konten, hingga training admin closing sama persis. Bedanya hanya pada medium pelaksanaan: Online Mentoring dilakukan live interaktif melalui Google Meet tanpa biaya transport/akomodasi mentor ke luar kota.",
+          "Bab materi, kurikulum custom, instalasi workflow AI, SOP konten, hingga optimasi profil dan funnel CTA konten sama persis. Bedanya hanya pada medium pelaksanaan: Online Mentoring dilakukan live interaktif melalui Google Meet tanpa biaya transport/akomodasi mentor ke luar kota.",
       },
       {
         question: "Apakah tim dari luar Yogyakarta bisa ikut Online Mentoring?",
@@ -197,7 +197,7 @@ export const programs: Record<ProgramItem["key"], ProgramItem> = {
     fullName: "Offline Mentoring Pelatihan AI Social Media Marketing",
     serviceType: "AI Social Media Marketing Offline Mentoring",
     description:
-      "Workshop tatap muka intensif. Latih tim Anda menggunakan AI untuk produksi konten dan closing agar bisnis jasa Anda dapat scale up dengan cepat.",
+      "Workshop tatap muka intensif. Latih tim Anda menggunakan AI untuk produksi konten dan akuisisi leads agar bisnis jasa Anda dapat scale up dengan cepat.",
     price: 4500000,
     priceFormatted: "Rp4.500.000",
     priceDisplayNumber: "4.500.000",
@@ -213,7 +213,7 @@ export const programs: Record<ProgramItem["key"], ProgramItem> = {
       "Kurikulum custom sesuai bisnis",
       "8x tatap muka, implementasi langsung",
       "SOP + AI system setup",
-      "Training admin closing",
+      "Optimasi profil, bio & funnel CTA",
       "Evaluasi eksekusi real",
     ],
     faqs: [
@@ -224,7 +224,7 @@ export const programs: Record<ProgramItem["key"], ProgramItem> = {
       {
         question: "Apa yang akan dibahas dalam offline mentoring?",
         answer:
-          "Materi mencakup strategi penggunaan AI untuk riset konten, pembuatan skrip, closing otomatis, workflow tim, SOP operasional, dan strategi scale up bisnis jasa.",
+          "Materi mencakup strategi penggunaan AI untuk riset konten, pembuatan skrip, optimasi funnel konten, workflow tim, SOP operasional, dan strategi scale up bisnis jasa.",
       },
       {
         question: "Apakah mentoring dilakukan secara tatap muka?",
@@ -498,7 +498,7 @@ export const websiteSeoService: WebsiteSeoServiceConfig = {
       question:
         "Apakah layanan ini bisa digabungkan dengan Offline atau Online Mentoring AI Social Media?",
       answer:
-        "Sangat bisa. Banyak klien menggabungkan keduanya agar media sosial (TikTok & Instagram) membangun awareness dan website SEO menangkap pencari aktif di Google maupun AI Search, lalu seluruh leads bermuara ke alur closing WhatsApp tim Anda.",
+        "Sangat bisa. Banyak klien menggabungkan keduanya agar media sosial (TikTok & Instagram) membangun awareness dan website SEO menangkap pencari aktif di Google maupun AI Search, lalu seluruh leads bermuara ke saluran WhatsApp bisnis Anda.",
     },
   ],
 };
@@ -523,10 +523,10 @@ export const programComparisonRows: ProgramComparisonRow[] = [
     offlineMentoring: "Custom disesuaikan bisnis Anda",
   },
   {
-    aspect: "Training Admin Closing",
-    onlineCourse: "Materi modul video",
-    onlineMentoring: "Simulasi & audit chat langsung",
-    offlineMentoring: "Simulasi & audit chat langsung",
+    aspect: "Audit Akun & Evaluasi Konten",
+    onlineCourse: "Panduan audit mandiri di modul",
+    onlineMentoring: "Audit akun & bedah performa langsung",
+    offlineMentoring: "Audit akun & bedah performa langsung",
   },
   {
     aspect: "Jangkauan Lokasi",

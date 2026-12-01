@@ -13,7 +13,7 @@ const results = [
     alt: "Hasil peningkatan leads 3x lipat pada bisnis jasa interior klien RidleyLab",
     points: [
       "Leads meningkat signifikan",
-      "Closing lebih terstruktur",
+      "Funnel konten lebih terstruktur",
       "Alur konten lebih stabil",
     ],
   },

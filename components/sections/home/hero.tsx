@@ -22,7 +22,7 @@ export default function HomeHero() {
 
             <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-xl mb-8">
               Mengajarkan tim Anda cara pakai AI untuk riset konten, menulis skrip,
-              dan merapikan closing WhatsApp secara efektif. Kurikulum khusus,
+              dan membangun funnel konten penarik leads secara efektif. Kurikulum khusus,
               latihan kasus nyata, dan hasil terukur.
             </p>
 

@@ -24,9 +24,9 @@ const modules = [
   },
   {
     icon: Target,
-    title: "Landing Page & Closing",
+    title: "Optimasi Profil & Funnel CTA",
     description:
-      "Menata penawaran serta respons admin agar audiens lebih yakin untuk berkonsultasi hingga transaksi.",
+      "Menata bio, penawaran, dan pola CTA di setiap video agar audiens lebih yakin untuk menghubungi bisnis Anda.",
   },
 ];
 

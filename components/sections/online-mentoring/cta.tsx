@@ -62,7 +62,7 @@ export default function OnlineMentoringCTA() {
               </div>
               <p className="text-sm text-zinc-400 leading-relaxed border-t border-zinc-800 pt-4 mt-4">
                 Sudah termasuk keikutsertaan owner, tim konten/kreator, serta
-                admin CS dalam satu kelas khusus bisnis Anda. Tanpa biaya
+                staf social media dalam satu kelas khusus bisnis Anda. Tanpa biaya
                 perjalanan mentor.
               </p>
             </div>

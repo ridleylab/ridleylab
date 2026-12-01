@@ -100,8 +100,8 @@ export default function AboutPage() {
               <p className="text-zinc-600 dark:text-zinc-400 mb-8 leading-relaxed text-sm sm:text-base">
                 {siteConfig.name} hadir mengajarkan tim Anda cara memakai AI
                 secara taktis — mulai dari riset angle konten, penulisan skrip,
-                hingga teknik <em>closing</em> di DM dan WhatsApp dengan latihan
-                berbasis kasus nyata.
+                hingga optimasi profil, bio, dan struktur CTA penarik leads
+                dengan latihan berbasis kasus nyata.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-3.5">

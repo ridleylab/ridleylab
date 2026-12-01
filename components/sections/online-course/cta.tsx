@@ -24,8 +24,8 @@ export default function CourseCTA() {
             </h2>
             <p className="text-zinc-600 dark:text-zinc-400 text-base sm:text-lg leading-relaxed max-w-2xl mb-8">
               Berhenti menghabiskan jam kerja dengan produksi konten manual.
-              Mulai bangun workflow AI yang lebih rapi dan menghasilkan closing
-              secara terukur.
+              Mulai bangun workflow AI yang lebih rapi dan konsisten
+              mendatangkan leads secara terukur.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3.5 mb-8">

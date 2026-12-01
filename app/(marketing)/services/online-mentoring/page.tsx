@@ -16,7 +16,7 @@ const program = programs.onlineMentoring;
 export const metadata = buildMetadata({
   title: "Online Mentoring AI Social Media Marketing (Google Meet)",
   description:
-    "Program pendampingan live 8x sesi via Google Meet bersama RidleyLab. Kurikulum custom, SOP konten AI, dan training admin closing Rp4.000.000/tim untuk seluruh Indonesia.",
+    "Program pendampingan live 8x sesi via Google Meet bersama RidleyLab. Kurikulum custom, SOP konten AI, dan optimasi funnel konten Rp4.000.000/tim untuk seluruh Indonesia.",
   path: program.path,
   image: program.ogImage,
 });

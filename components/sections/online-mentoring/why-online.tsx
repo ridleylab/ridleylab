@@ -14,7 +14,7 @@ const reasons = [
     icon: CheckCircle2,
     title: "100% Kurikulum & Output Sama",
     description:
-      "Seluruh 8 bab, audit akun, instalasi prompt AI, SOP produksi tim, hingga simulasi skrip closing sama persis dengan versi Offline Mentoring.",
+      "Seluruh 8 bab, audit akun, instalasi prompt AI, SOP produksi tim, hingga optimasi profil dan funnel CTA sama persis dengan versi Offline Mentoring.",
   },
   {
     icon: Clock,

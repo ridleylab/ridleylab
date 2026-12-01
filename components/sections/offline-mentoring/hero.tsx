@@ -14,7 +14,7 @@ const checklist = [
   "SOP Produksi Konten",
   "Workflow Tim Terstruktur",
   "Template Prompt AI",
-  "SOP Closing Admin",
+  "Optimasi Profil & CTA",
   "Evaluasi & Scale-up",
 ];
 
@@ -47,7 +47,7 @@ export default function MentoringHero() {
                 {program.priceFormatted} {program.priceUnit}
               </span>
               ) yang melatih tim Anda menggunakan AI untuk produksi konten dan
-              closing secara efektif. Kurikulum khusus, latihan kasus nyata,
+              akuisisi leads secara efektif. Kurikulum khusus, latihan kasus nyata,
               dan hasil terukur.
             </p>
 
