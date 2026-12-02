@@ -1,11 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Check, ExternalLink, Globe, Lock } from "lucide-react";
-import { websitePortfolioItems } from "@/config/portfolio";
+import {
+  websitePortfolioItems,
+  type WebsitePortfolioItem,
+} from "@/config/portfolio";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 
 interface WebsiteSeoLiveShowcaseProps {
+  items?: WebsitePortfolioItem[];
   variant?: "default" | "subtle";
   borderTop?: boolean;
   title?: string;
@@ -15,6 +19,7 @@ interface WebsiteSeoLiveShowcaseProps {
 }
 
 export default function WebsiteSeoLiveShowcase({
+  items = websitePortfolioItems,
   variant = "subtle",
   borderTop = true,
   title = "Website Klien yang Sudah Live & Terindeks Organik",
@@ -35,7 +40,7 @@ export default function WebsiteSeoLiveShowcase({
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-          {websitePortfolioItems.map((item) => (
+          {items.map((item) => (
             <article
               key={item.id}
               className="min-w-0 rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 overflow-hidden flex flex-col transition-all duration-200 hover:border-zinc-400 dark:hover:border-zinc-600 hover:shadow-lg"
@@ -60,6 +65,7 @@ export default function WebsiteSeoLiveShowcase({
                       src={item.screenshot}
                       alt={`Tampilan website ${item.name} (${item.domain})`}
                       fill
+                      unoptimized={item.screenshot.startsWith("http")}
                       className="object-cover object-top"
                       sizes="(max-width: 768px) 100vw, 400px"
                     />

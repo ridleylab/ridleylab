@@ -1,6 +1,7 @@
 import Link from "next/link";
 import {
   ArrowRight,
+  Briefcase,
   CheckCircle2,
   Edit3,
   ExternalLink,
@@ -15,6 +16,7 @@ import {
 } from "lucide-react";
 import { prisma } from "@/lib/db/prisma";
 import { siteConfig } from "@/config/site";
+import { TOTAL_TOPIC_IDEAS } from "@/config/admin-topics";
 
 export const metadata = {
   title: `Dashboard Overview - ${siteConfig.name} Admin`,
@@ -24,6 +26,7 @@ export default async function AdminDashboardPage() {
   let totalPosts = 0;
   let publishedPosts = 0;
   let draftPosts = 0;
+  let portfolioCount = 0;
   let categoriesCount = 0;
   let tagsCount = 0;
   let mediaCount = 0;
@@ -42,6 +45,7 @@ export default async function AdminDashboardPage() {
       allCount,
       pubCount,
       dftCount,
+      pfCount,
       catCount,
       tagCount,
       medCount,
@@ -50,6 +54,7 @@ export default async function AdminDashboardPage() {
       prisma.post.count(),
       prisma.post.count({ where: { draft: false } }),
       prisma.post.count({ where: { draft: true } }),
+      prisma.portfolio.count(),
       prisma.category.count(),
       prisma.tag.count(),
       prisma.media.count(),
@@ -71,6 +76,7 @@ export default async function AdminDashboardPage() {
     totalPosts = allCount;
     publishedPosts = pubCount;
     draftPosts = dftCount;
+    portfolioCount = pfCount;
     categoriesCount = catCount;
     tagsCount = tagCount;
     mediaCount = medCount;
@@ -83,6 +89,7 @@ export default async function AdminDashboardPage() {
     { name: "Total Posts", value: totalPosts, href: "/admin/posts", icon: FileText },
     { name: "Published", value: publishedPosts, href: "/admin/posts?status=published", icon: CheckCircle2 },
     { name: "Drafts", value: draftPosts, href: "/admin/posts?status=draft", icon: FileEdit },
+    { name: "Portfolio", value: portfolioCount, href: "/admin/portfolio", icon: Briefcase },
     { name: "Categories", value: categoriesCount, href: "/admin/categories", icon: Folder },
     { name: "Tags", value: tagsCount, href: "/admin/tags", icon: Tag },
     { name: "Media Assets", value: mediaCount, href: "/admin/media", icon: ImageIcon },
@@ -96,16 +103,16 @@ export default async function AdminDashboardPage() {
       icon: Plus,
     },
     {
-      title: "99 Ide Topik",
+      title: `${TOTAL_TOPIC_IDEAS} Ide Topik`,
       description: "Pilih ide siap pakai & kirim 1-klik ke editor.",
       href: "/admin/docs/topik",
       icon: Lightbulb,
     },
     {
-      title: "Upload Media",
-      description: "Kelola aset cover dan gambar artikel.",
-      href: "/admin/media",
-      icon: ImageIcon,
+      title: "Kelola Portfolio",
+      description: "Tambah studi kasus kelas atau website klien live.",
+      href: "/admin/portfolio",
+      icon: Briefcase,
     },
     {
       title: "System & SEO",
@@ -138,8 +145,8 @@ export default async function AdminDashboardPage() {
         </Link>
       </div>
 
-      {/* 6 Stats Grid */}
-      <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4">
+      {/* 7 Stats Grid */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7 gap-4">
         {stats.map((stat) => {
           const Icon = stat.icon;
           return (

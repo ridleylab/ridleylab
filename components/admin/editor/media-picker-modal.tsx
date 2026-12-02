@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useMemo, useRef, useState } from "react";
 import { Copy, ImagePlus, Loader2, Search, UploadCloud } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { uploadFiles } from "@/utils/uploadthing";
 import { Modal } from "@/components/ui/modal";
 import { useToast } from "@/components/ui/toast";
@@ -11,13 +12,18 @@ export interface MediaAssetItem {
   id: string;
   filename: string;
   url: string;
+  folder?: string;
 }
+
+type PickerFolder = "all" | "blog" | "portfolio";
 
 interface MediaPickerModalProps {
   open: boolean;
   onClose: () => void;
   media: MediaAssetItem[];
   selectLabel?: string;
+  defaultFolder?: PickerFolder;
+  uploadEndpoint?: "imageUploader" | "portfolioUploader";
   onSelectCover?: (url: string) => void;
   onInsertToEditor?: (url: string, alt: string) => void;
   onMediaUploaded?: (item: MediaAssetItem) => void;
@@ -30,6 +36,8 @@ export default function MediaPickerModal({
   onClose,
   media,
   selectLabel = "Cover",
+  defaultFolder = "all",
+  uploadEndpoint = "imageUploader",
   onSelectCover,
   onInsertToEditor,
   onMediaUploaded,
@@ -37,13 +45,22 @@ export default function MediaPickerModal({
   const { toast } = useToast();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
+  const [activeFolder, setActiveFolder] = useState<PickerFolder>(defaultFolder);
   const [isUploading, setIsUploading] = useState(false);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return media;
-    return media.filter((item) => item.filename.toLowerCase().includes(q));
-  }, [media, query]);
+    return media.filter((item) => {
+      const folder = item.folder || "blog";
+      const matchFolder =
+        activeFolder === "all" ||
+        (activeFolder === "portfolio"
+          ? folder === "portfolio"
+          : folder !== "portfolio");
+      const matchQuery = !q || item.filename.toLowerCase().includes(q);
+      return matchFolder && matchQuery;
+    });
+  }, [media, query, activeFolder]);
 
   const handleCopyUrl = async (url: string) => {
     try {
@@ -74,9 +91,18 @@ export default function MediaPickerModal({
       return;
     }
 
+    const targetEndpoint =
+      activeFolder === "portfolio"
+        ? "portfolioUploader"
+        : activeFolder === "blog"
+          ? "imageUploader"
+          : uploadEndpoint;
+    const resolvedFolder =
+      targetEndpoint === "portfolioUploader" ? "portfolio" : "blog";
+
     setIsUploading(true);
     try {
-      const res = await uploadFiles("imageUploader", {
+      const res = await uploadFiles(targetEndpoint, {
         files: [file],
       });
 
@@ -86,11 +112,14 @@ export default function MediaPickerModal({
           id: uploaded.key || String(Date.now()),
           filename: uploaded.name || file.name,
           url: uploaded.url,
+          folder: resolvedFolder,
         };
         onMediaUploaded?.(newItem);
         setQuery("");
         toast({
-          title: "Gambar berhasil di-upload & siap dipilih",
+          title: `Gambar berhasil di-upload ke folder ${
+            resolvedFolder === "portfolio" ? "Portfolio" : "Blog"
+          }`,
           variant: "success",
         });
       } else {
@@ -123,7 +152,7 @@ export default function MediaPickerModal({
       size="lg"
     >
       <div className="space-y-4">
-        <div className="flex flex-col sm:flex-row gap-2.5">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2.5">
           <div className="relative flex-1">
             <Search
               size={15}
@@ -136,6 +165,34 @@ export default function MediaPickerModal({
               placeholder="Cari nama file media..."
               className="w-full pl-9 pr-4 py-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-sm text-zinc-950 dark:text-zinc-50 placeholder-zinc-400 outline-none focus:border-zinc-950 dark:focus:border-zinc-400"
             />
+          </div>
+
+          <div
+            role="group"
+            aria-label="Filter folder media"
+            className="inline-flex items-center gap-1 p-1 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 shrink-0 w-fit"
+          >
+            {(
+              [
+                { key: "all", label: "Semua" },
+                { key: "blog", label: "Blog" },
+                { key: "portfolio", label: "Portfolio" },
+              ] as const
+            ).map((tab) => (
+              <button
+                key={tab.key}
+                type="button"
+                onClick={() => setActiveFolder(tab.key)}
+                className={cn(
+                  "px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer whitespace-nowrap",
+                  activeFolder === tab.key
+                    ? "bg-zinc-950 text-white dark:bg-zinc-100 dark:text-zinc-950"
+                    : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100"
+                )}
+              >
+                {tab.label}
+              </button>
+            ))}
           </div>
 
           <input

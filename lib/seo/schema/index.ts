@@ -6,7 +6,11 @@ import {
   type ProgramFaq,
   type ProgramItem,
 } from "@/config/programs";
-import { websitePortfolioItems, type PortfolioItem } from "@/config/portfolio";
+import {
+  websitePortfolioItems,
+  type PortfolioItem,
+  type WebsitePortfolioItem,
+} from "@/config/portfolio";
 import type { LocationItem } from "@/config/locations";
 import type { PostMetadata } from "@/lib/posts";
 
@@ -535,7 +539,10 @@ export function getAboutSchemaGraph() {
   ]);
 }
 
-export function getPortfolioSchemaGraph(items: PortfolioItem[]) {
+export function getPortfolioSchemaGraph(
+  items: PortfolioItem[],
+  websiteItems: WebsitePortfolioItem[] = websitePortfolioItems
+) {
   const pageUrl = toAbsoluteUrl("/portfolio");
   return createSchemaGraph([
     buildOrganizationNode(),
@@ -561,7 +568,9 @@ export function getPortfolioSchemaGraph(items: PortfolioItem[]) {
         item: {
           "@type": "CreativeWork",
           "@id": `${pageUrl}#${item.slug}`,
-          name: `${item.name} — ${item.resultMetric}`,
+          name: item.resultMetric
+            ? `${item.name} — ${item.resultMetric}`
+            : item.name,
           description: item.mentoringDetails,
           image: toAbsoluteUrl(item.image),
           url: `${pageUrl}#${item.slug}`,
@@ -580,8 +589,8 @@ export function getPortfolioSchemaGraph(items: PortfolioItem[]) {
       "@type": "ItemList",
       "@id": `${pageUrl}#websites`,
       name: `Portfolio Website SEO Klien ${siteConfig.name}`,
-      numberOfItems: websitePortfolioItems.length,
-      itemListElement: websitePortfolioItems.map((site, index) => ({
+      numberOfItems: websiteItems.length,
+      itemListElement: websiteItems.map((site, index) => ({
         "@type": "ListItem",
         position: index + 1,
         item: {

@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import {
+  ArrowLeftRight,
   Copy,
   Expand,
   ExternalLink,
@@ -12,10 +13,14 @@ import {
   Search,
   Trash2,
 } from "lucide-react";
-import { deleteMediaAction } from "@/app/(admin)/admin/media/actions";
+import {
+  deleteMediaAction,
+  updateMediaFolderAction,
+} from "@/app/(admin)/admin/media/actions";
 import { Button } from "@/components/ui/button";
 import { Modal } from "@/components/ui/modal";
 import { useToast } from "@/components/ui/toast";
+import { cn } from "@/lib/utils";
 
 export interface AdminMediaItem {
   id: string;
@@ -23,8 +28,11 @@ export interface AdminMediaItem {
   url: string;
   mimeType: string;
   size: number;
+  folder: string;
   createdAt: string;
 }
+
+type FolderFilter = "all" | "blog" | "portfolio";
 
 interface MediaGalleryManagerProps {
   initialMedia: AdminMediaItem[];
@@ -38,6 +46,12 @@ function formatBytes(bytes: number): string {
   return `${parseFloat((bytes / Math.pow(k, i)).toFixed(2))} ${sizes[i]}`;
 }
 
+function getFolderLabel(folder: string): string {
+  if (folder === "portfolio") return "Portfolio";
+  if (folder === "general") return "General";
+  return "Blog";
+}
+
 export default function MediaGalleryManager({
   initialMedia,
 }: MediaGalleryManagerProps) {
@@ -45,6 +59,8 @@ export default function MediaGalleryManager({
   const { toast } = useToast();
 
   const [search, setSearch] = useState("");
+  const [folderFilter, setFolderFilter] = useState<FolderFilter>("all");
+  const [movingId, setMovingId] = useState<string | null>(null);
   const [previewTarget, setPreviewTarget] = useState<AdminMediaItem | null>(
     null
   );
@@ -53,11 +69,50 @@ export default function MediaGalleryManager({
   );
   const [isDeleting, setIsDeleting] = useState(false);
 
+  const counts = useMemo(() => {
+    let blog = 0;
+    let portfolio = 0;
+    for (const m of initialMedia) {
+      if (m.folder === "portfolio") portfolio += 1;
+      else if (m.folder !== "general") blog += 1;
+    }
+    return { all: initialMedia.length, blog, portfolio };
+  }, [initialMedia]);
+
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
-    if (!q) return initialMedia;
-    return initialMedia.filter((m) => m.filename.toLowerCase().includes(q));
-  }, [initialMedia, search]);
+    return initialMedia.filter((m) => {
+      const matchFolder =
+        folderFilter === "all" ||
+        (folderFilter === "portfolio"
+          ? m.folder === "portfolio"
+          : m.folder !== "portfolio");
+      const matchSearch = !q || m.filename.toLowerCase().includes(q);
+      return matchFolder && matchSearch;
+    });
+  }, [initialMedia, search, folderFilter]);
+
+  const handleToggleFolder = async (media: AdminMediaItem) => {
+    const nextFolder = media.folder === "portfolio" ? "blog" : "portfolio";
+    setMovingId(media.id);
+    const res = await updateMediaFolderAction(media.id, nextFolder);
+    setMovingId(null);
+
+    if (res.success) {
+      toast({
+        title: `Dipindahkan ke folder ${getFolderLabel(nextFolder)}`,
+        description: media.filename,
+        variant: "success",
+      });
+      router.refresh();
+    } else {
+      toast({
+        title: "Gagal memindahkan folder",
+        description: res.error,
+        variant: "error",
+      });
+    }
+  };
 
   const handleCopyUrl = async (url: string) => {
     try {
@@ -100,30 +155,64 @@ export default function MediaGalleryManager({
 
   return (
     <div className="space-y-4">
-      <div className="relative max-w-sm">
-        <Search
-          size={15}
-          className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 pointer-events-none"
-        />
-        <input
-          type="text"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder="Cari nama file media..."
-          className="w-full pl-9 pr-4 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-sm text-zinc-950 dark:text-zinc-50 placeholder-zinc-400 outline-none focus:border-zinc-950 dark:focus:border-zinc-400"
-        />
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="relative flex-1 max-w-sm">
+          <Search
+            size={15}
+            className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 pointer-events-none"
+          />
+          <input
+            type="text"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Cari nama file media..."
+            className="w-full pl-9 pr-4 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-sm text-zinc-950 dark:text-zinc-50 placeholder-zinc-400 outline-none focus:border-zinc-950 dark:focus:border-zinc-400"
+          />
+        </div>
+
+        <div
+          role="group"
+          aria-label="Filter folder media"
+          className="inline-flex items-center gap-1 p-1 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/80 w-fit"
+        >
+          {(
+            [
+              { key: "all", label: `Semua (${counts.all})` },
+              { key: "blog", label: `Blog (${counts.blog})` },
+              { key: "portfolio", label: `Portfolio (${counts.portfolio})` },
+            ] as const
+          ).map((tab) => (
+            <button
+              key={tab.key}
+              type="button"
+              onClick={() => setFolderFilter(tab.key)}
+              className={cn(
+                "px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap",
+                folderFilter === tab.key
+                  ? "bg-zinc-950 text-white dark:bg-zinc-100 dark:text-zinc-950"
+                  : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100"
+              )}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
       </div>
 
       {filtered.length > 0 ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
           {filtered.map((media) => {
             const isImage = media.mimeType.startsWith("image/");
+            const isPortfolioFolder = media.folder === "portfolio";
             return (
               <div
                 key={media.id}
                 className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/80 p-3 flex flex-col"
               >
                 <div className="relative w-full aspect-video rounded-xl overflow-hidden mb-3 border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-950 flex items-center justify-center group">
+                  <span className="absolute top-2 left-2 z-10 px-2 py-0.5 rounded-md bg-zinc-950/75 text-white text-[10px] font-semibold backdrop-blur-xs">
+                    {getFolderLabel(media.folder)}
+                  </span>
                   {isImage ? (
                     <>
                       <Image
@@ -174,6 +263,21 @@ export default function MediaGalleryManager({
                     >
                       <Copy size={11} />
                       <span>Copy URL</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      disabled={movingId === media.id}
+                      onClick={() => handleToggleFolder(media)}
+                      title={
+                        isPortfolioFolder
+                          ? "Pindahkan ke folder Blog"
+                          : "Pindahkan ke folder Portfolio"
+                      }
+                      className="inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-zinc-200 dark:border-zinc-800 text-[11px] font-medium text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer disabled:opacity-50"
+                    >
+                      <ArrowLeftRight size={11} />
+                      <span>{isPortfolioFolder ? "Blog" : "Portfolio"}</span>
                     </button>
 
                     <a

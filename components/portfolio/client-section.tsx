@@ -32,6 +32,7 @@ export default function ClientSection({
             src={item.image}
             alt={item.imageAlt}
             fill
+            unoptimized={item.image.startsWith("http")}
             className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           />

@@ -22,6 +22,7 @@ export default async function AdminMediaPage() {
       url: m.url,
       mimeType: m.mimeType,
       size: m.size,
+      folder: m.folder,
       createdAt: m.createdAt.toISOString(),
     }));
   } catch (error) {

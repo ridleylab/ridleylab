@@ -1,0 +1,1177 @@
+"use client";
+
+import Image from "next/image";
+import { useRouter } from "next/navigation";
+import { useMemo, useRef, useState } from "react";
+import {
+  Briefcase,
+  CheckCircle2,
+  Edit3,
+  EyeOff,
+  Globe,
+  Image as ImageIcon,
+  Loader2,
+  MapPin,
+  Plus,
+  Search,
+  Trash2,
+  UploadCloud,
+} from "lucide-react";
+import {
+  deletePortfolioAction,
+  savePortfolioAction,
+  togglePortfolioPublishAction,
+} from "@/app/(admin)/admin/portfolio/actions";
+import type { AdminPortfolioRecord, PortfolioKind } from "@/lib/portfolio";
+import MediaPickerModal, {
+  type MediaAssetItem,
+} from "@/components/admin/editor/media-picker-modal";
+import { Button } from "@/components/ui/button";
+import { Modal } from "@/components/ui/modal";
+import { useToast } from "@/components/ui/toast";
+import { cn } from "@/lib/utils";
+import { uploadFiles } from "@/utils/uploadthing";
+
+interface PortfolioManagerProps {
+  initialItems: AdminPortfolioRecord[];
+  initialMedia: MediaAssetItem[];
+}
+
+interface PortfolioFormState {
+  id?: string;
+  type: PortfolioKind;
+  name: string;
+  slug: string;
+  category: string;
+  businessType: string;
+  location: string;
+  program: string;
+  period: string;
+  image: string;
+  imageAlt: string;
+  resultMetric: string;
+  details: string;
+  highlightsText: string;
+  domain: string;
+  websiteUrl: string;
+  sortOrder: number;
+  published: boolean;
+}
+
+const MAX_UPLOAD_BYTES = 4 * 1024 * 1024;
+
+function toSlug(value: string): string {
+  return value
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9\s-]/g, "")
+    .replace(/\s+/g, "-")
+    .replace(/-+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+function createEmptyForm(
+  type: PortfolioKind,
+  nextSortOrder: number
+): PortfolioFormState {
+  return {
+    type,
+    name: "",
+    slug: "",
+    category: "",
+    businessType: "",
+    location: "Indonesia",
+    program:
+      type === "mentoring"
+        ? "Offline Mentoring 8x Pertemuan"
+        : "Website SEO & AI CMS",
+    period: type === "mentoring" ? "" : "Live Production",
+    image: "",
+    imageAlt: "",
+    resultMetric: "",
+    details: "",
+    highlightsText: "",
+    domain: "",
+    websiteUrl: "",
+    sortOrder: nextSortOrder,
+    published: true,
+  };
+}
+
+function formFromRecord(record: AdminPortfolioRecord): PortfolioFormState {
+  return {
+    id: record.id,
+    type: record.type,
+    name: record.name,
+    slug: record.slug,
+    category: record.category,
+    businessType: record.businessType,
+    location: record.location,
+    program: record.program,
+    period: record.period,
+    image: record.image,
+    imageAlt: record.imageAlt,
+    resultMetric: record.resultMetric,
+    details: record.details,
+    highlightsText: record.highlights.join("\n"),
+    domain: record.domain,
+    websiteUrl: record.websiteUrl,
+    sortOrder: record.sortOrder,
+    published: record.published,
+  };
+}
+
+export default function PortfolioManager({
+  initialItems,
+  initialMedia,
+}: PortfolioManagerProps) {
+  const router = useRouter();
+  const { toast } = useToast();
+  const directFileInputRef = useRef<HTMLInputElement>(null);
+
+  const [activeTab, setActiveTab] = useState<PortfolioKind>("mentoring");
+  const [search, setSearch] = useState("");
+  const [mediaList, setMediaList] = useState<MediaAssetItem[]>(initialMedia);
+
+  const [isFormOpen, setIsFormOpen] = useState(false);
+  const [formState, setFormState] = useState<PortfolioFormState>(() =>
+    createEmptyForm("mentoring", 0)
+  );
+  const [isSlugManual, setIsSlugManual] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
+  const [isUploadingImage, setIsUploadingImage] = useState(false);
+  const [isPickerOpen, setIsPickerOpen] = useState(false);
+
+  const [togglingId, setTogglingId] = useState<string | null>(null);
+  const [deleteTarget, setDeleteTarget] =
+    useState<AdminPortfolioRecord | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  const mentoringCount = useMemo(
+    () => initialItems.filter((item) => item.type === "mentoring").length,
+    [initialItems]
+  );
+  const websiteCount = useMemo(
+    () => initialItems.filter((item) => item.type === "website").length,
+    [initialItems]
+  );
+
+  const categorySuggestions = useMemo(() => {
+    const cats = new Set<string>();
+    for (const item of initialItems) {
+      if (item.type === formState.type && item.category) {
+        cats.add(item.category);
+      }
+    }
+    return Array.from(cats);
+  }, [initialItems, formState.type]);
+
+  const filteredItems = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return initialItems.filter((item) => {
+      if (item.type !== activeTab) return false;
+      if (!q) return true;
+      return (
+        item.name.toLowerCase().includes(q) ||
+        item.category.toLowerCase().includes(q) ||
+        item.location.toLowerCase().includes(q) ||
+        item.program.toLowerCase().includes(q) ||
+        item.domain.toLowerCase().includes(q) ||
+        item.resultMetric.toLowerCase().includes(q)
+      );
+    });
+  }, [initialItems, activeTab, search]);
+
+  const openCreateModal = () => {
+    const sameTypeCount = initialItems.filter(
+      (item) => item.type === activeTab
+    ).length;
+    setFormState(createEmptyForm(activeTab, sameTypeCount));
+    setIsSlugManual(false);
+    setIsFormOpen(true);
+  };
+
+  const openEditModal = (record: AdminPortfolioRecord) => {
+    setFormState(formFromRecord(record));
+    setIsSlugManual(true);
+    setIsFormOpen(true);
+  };
+
+  const handleDirectUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    if (file.size > MAX_UPLOAD_BYTES) {
+      toast({
+        title: "Ukuran gambar terlalu besar",
+        description: "Maksimal ukuran file adalah 4MB.",
+        variant: "error",
+      });
+      e.target.value = "";
+      return;
+    }
+
+    setIsUploadingImage(true);
+    try {
+      const res = await uploadFiles("portfolioUploader", { files: [file] });
+      if (res && res.length > 0 && res[0].url) {
+        const uploaded = res[0];
+        const newMedia: MediaAssetItem = {
+          id: uploaded.key || String(Date.now()),
+          filename: uploaded.name || file.name,
+          url: uploaded.url,
+          folder: "portfolio",
+        };
+        setMediaList((prev) => [newMedia, ...prev]);
+        setFormState((prev) => ({
+          ...prev,
+          image: uploaded.url,
+          imageAlt:
+            prev.imageAlt ||
+            (prev.name
+              ? `Dokumentasi ${prev.name} - RidleyLab`
+              : file.name.replace(/\.[^/.]+$/, "")),
+        }));
+        toast({
+          title: "Gambar di-upload ke folder Portfolio",
+          variant: "success",
+        });
+      } else {
+        toast({
+          title: "Gagal meng-upload gambar",
+          description: "Respons UploadThing kosong.",
+          variant: "error",
+        });
+      }
+    } catch (error) {
+      toast({
+        title: "Upload gambar gagal",
+        description:
+          error instanceof Error ? error.message : "Terjadi kesalahan upload.",
+        variant: "error",
+      });
+    } finally {
+      setIsUploadingImage(false);
+      e.target.value = "";
+    }
+  };
+
+  const handleSave = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const highlights = formState.highlightsText
+      .split(/\r?\n/)
+      .map((line) => line.trim())
+      .filter((line) => line.length > 0);
+
+    setIsSaving(true);
+    const res = await savePortfolioAction({
+      id: formState.id,
+      type: formState.type,
+      name: formState.name,
+      slug: formState.slug || toSlug(formState.name),
+      category: formState.category,
+      businessType: formState.businessType,
+      location: formState.location,
+      program: formState.program,
+      period: formState.period,
+      image: formState.image,
+      imageAlt: formState.imageAlt,
+      resultMetric: formState.resultMetric,
+      details: formState.details,
+      highlights,
+      domain: formState.domain,
+      websiteUrl: formState.websiteUrl,
+      sortOrder: Number.isFinite(formState.sortOrder)
+        ? Math.max(0, Math.round(formState.sortOrder))
+        : 0,
+      published: formState.published,
+    });
+    setIsSaving(false);
+
+    if (res.success) {
+      toast({
+        title: formState.id
+          ? "Portofolio diperbarui"
+          : "Portofolio baru ditambahkan",
+        description: formState.name,
+        variant: "success",
+      });
+      setActiveTab(formState.type);
+      setIsFormOpen(false);
+      router.refresh();
+    } else {
+      toast({
+        title: "Gagal menyimpan portofolio",
+        description: res.error,
+        variant: "error",
+      });
+    }
+  };
+
+  const handleTogglePublish = async (record: AdminPortfolioRecord) => {
+    setTogglingId(record.id);
+    const res = await togglePortfolioPublishAction(
+      record.id,
+      !record.published
+    );
+    setTogglingId(null);
+
+    if (res.success) {
+      toast({
+        title: !record.published
+          ? "Portofolio dipublikasikan"
+          : "Portofolio dijadikan draft",
+        description: record.name,
+        variant: "success",
+      });
+      router.refresh();
+    } else {
+      toast({
+        title: "Gagal memperbarui status",
+        description: res.error,
+        variant: "error",
+      });
+    }
+  };
+
+  const handleConfirmDelete = async () => {
+    if (!deleteTarget) return;
+    setIsDeleting(true);
+    const res = await deletePortfolioAction(deleteTarget.id);
+    setIsDeleting(false);
+
+    if (res.success) {
+      toast({
+        title: "Portofolio dihapus",
+        description: deleteTarget.name,
+        variant: "success",
+      });
+      setDeleteTarget(null);
+      router.refresh();
+    } else {
+      toast({
+        title: "Gagal menghapus portofolio",
+        description: res.error,
+        variant: "error",
+      });
+    }
+  };
+
+  return (
+    <div className="space-y-6">
+      {/* Controls Bar */}
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div
+          role="tablist"
+          aria-label="Tipe Portfolio"
+          className="inline-flex items-center gap-1 p-1 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/80 w-fit"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === "mentoring"}
+            onClick={() => setActiveTab("mentoring")}
+            className={cn(
+              "inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap",
+              activeTab === "mentoring"
+                ? "bg-zinc-950 text-white dark:bg-zinc-100 dark:text-zinc-950"
+                : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100"
+            )}
+          >
+            <Briefcase size={14} />
+            <span>Studi Kasus Mentoring ({mentoringCount})</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === "website"}
+            onClick={() => setActiveTab("website")}
+            className={cn(
+              "inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap",
+              activeTab === "website"
+                ? "bg-zinc-950 text-white dark:bg-zinc-100 dark:text-zinc-950"
+                : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100"
+            )}
+          >
+            <Globe size={14} />
+            <span>Website Klien Live ({websiteCount})</span>
+          </button>
+        </div>
+
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <div className="relative flex-1 sm:w-64">
+            <Search
+              size={15}
+              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 pointer-events-none"
+            />
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder={
+                activeTab === "mentoring"
+                  ? "Cari klien, kategori, kota..."
+                  : "Cari klien, domain, industri..."
+              }
+              className="w-full pl-9 pr-4 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-sm text-zinc-950 dark:text-zinc-50 placeholder-zinc-400 outline-none focus:border-zinc-950 dark:focus:border-zinc-400"
+            />
+          </div>
+
+          <Button
+            variant="primary"
+            size="md"
+            onClick={openCreateModal}
+            className="whitespace-nowrap shrink-0"
+          >
+            <Plus size={16} />
+            <span>
+              {activeTab === "mentoring"
+                ? "Tambah Studi Kasus"
+                : "Tambah Website Klien"}
+            </span>
+          </Button>
+        </div>
+      </div>
+
+      {/* Portfolio Cards Grid */}
+      {filteredItems.length > 0 ? (
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+          {filteredItems.map((item) => (
+            <div
+              key={item.id}
+              className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/80 overflow-hidden flex flex-col"
+            >
+              {/* Visual Preview */}
+              {item.image ? (
+                <div className="relative w-full aspect-video bg-zinc-100 dark:bg-zinc-950 border-b border-zinc-200 dark:border-zinc-800">
+                  <Image
+                    src={item.image}
+                    alt={item.imageAlt || item.name}
+                    fill
+                    unoptimized
+                    className="object-cover object-top"
+                    sizes="(max-width: 768px) 100vw, 400px"
+                  />
+                  <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-zinc-950/75 text-white text-[11px] font-medium backdrop-blur-xs">
+                    Urutan #{item.sortOrder + 1}
+                  </span>
+                </div>
+              ) : (
+                <div className="relative w-full aspect-video bg-zinc-50 dark:bg-zinc-950 border-b border-zinc-200 dark:border-zinc-800 p-5 flex flex-col justify-between">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="px-2.5 py-0.5 rounded-full bg-zinc-200/80 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 text-[11px] font-medium">
+                      Urutan #{item.sortOrder + 1}
+                    </span>
+                    {item.domain && (
+                      <span className="text-[11px] font-mono text-zinc-500 dark:text-zinc-400 truncate">
+                        {item.domain}
+                      </span>
+                    )}
+                  </div>
+                  <div className="my-auto text-center space-y-1">
+                    <Globe
+                      size={24}
+                      className="mx-auto text-zinc-400 dark:text-zinc-500"
+                    />
+                    <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+                      Preview browser otomatis
+                    </p>
+                  </div>
+                </div>
+              )}
+
+              {/* Body */}
+              <div className="p-5 flex-1 flex flex-col gap-3">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 truncate">
+                      {item.category}
+                    </p>
+                    <h3 className="text-base font-semibold text-zinc-950 dark:text-zinc-50 mt-0.5 truncate">
+                      {item.name}
+                    </h3>
+                  </div>
+
+                  <button
+                    type="button"
+                    disabled={togglingId === item.id}
+                    onClick={() => handleTogglePublish(item)}
+                    title={
+                      item.published
+                        ? "Klik untuk sembunyikan ke Draft"
+                        : "Klik untuk publikasikan"
+                    }
+                    className={cn(
+                      "inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold shrink-0 cursor-pointer transition-opacity disabled:opacity-50",
+                      item.published
+                        ? "bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-900"
+                        : "bg-amber-50 text-amber-700 border border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-900"
+                    )}
+                  >
+                    {item.published ? (
+                      <CheckCircle2 size={11} />
+                    ) : (
+                      <EyeOff size={11} />
+                    )}
+                    <span>{item.published ? "Published" : "Draft"}</span>
+                  </button>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-zinc-500 dark:text-zinc-400">
+                  <span className="inline-flex items-center gap-1">
+                    <MapPin size={12} />
+                    <span>{item.location}</span>
+                  </span>
+                  {item.type === "mentoring" && item.period && (
+                    <>
+                      <span>·</span>
+                      <span>{item.period}</span>
+                    </>
+                  )}
+                  {item.type === "website" && item.domain && (
+                    <>
+                      <span>·</span>
+                      <span className="font-mono text-zinc-700 dark:text-zinc-300">
+                        {item.domain}
+                      </span>
+                    </>
+                  )}
+                </div>
+
+                {item.type === "mentoring" && item.resultMetric && (
+                  <p className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 px-3 py-2">
+                    {item.resultMetric}
+                  </p>
+                )}
+
+                <p className="text-xs text-zinc-600 dark:text-zinc-400 line-clamp-2 leading-relaxed flex-1">
+                  {item.details}
+                </p>
+
+                <div className="pt-3 mt-auto border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-mono text-zinc-400 truncate">
+                    /{item.slug}
+                  </span>
+
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => openEditModal(item)}
+                    >
+                      <Edit3 size={13} />
+                      <span>Edit</span>
+                    </Button>
+                    <button
+                      type="button"
+                      onClick={() => setDeleteTarget(item)}
+                      aria-label={`Hapus ${item.name}`}
+                      className="p-2 rounded-xl border border-zinc-200 dark:border-zinc-800 text-zinc-400 hover:text-red-600 hover:border-red-200 hover:bg-red-50 dark:hover:bg-red-950/40 dark:hover:text-red-400 transition-colors cursor-pointer"
+                    >
+                      <Trash2 size={14} />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div className="rounded-2xl border border-dashed border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 p-14 text-center">
+          <p className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
+            {search.trim()
+              ? "Tidak ada portofolio yang cocok dengan pencarian."
+              : "Belum ada item portofolio pada tab ini."}
+          </p>
+          <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1 mb-4">
+            Klik tombol tambah untuk memasukkan studi kasus klien atau website
+            live terbaru.
+          </p>
+          <Button variant="primary" size="sm" onClick={openCreateModal}>
+            <Plus size={14} />
+            <span>Tambah Portofolio</span>
+          </Button>
+        </div>
+      )}
+
+      {/* Create / Edit Modal */}
+      <Modal
+        open={isFormOpen}
+        onClose={() => !isSaving && setIsFormOpen(false)}
+        title={formState.id ? `Edit: ${formState.name}` : "Tambah Portofolio Baru"}
+        description="Perubahan langsung tersimpan ke Neon DB dan diperbarui di halaman /portfolio serta layanan terkait."
+        size="lg"
+      >
+        <form onSubmit={handleSave} className="space-y-5">
+          {/* Type Switcher */}
+          <div>
+            <label className="block text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1.5">
+              Tipe Portofolio
+            </label>
+            <div className="grid grid-cols-2 gap-2 p-1 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950">
+              {(
+                [
+                  {
+                    value: "mentoring",
+                    label: "Studi Kasus Mentoring / Kelas",
+                    icon: Briefcase,
+                  },
+                  {
+                    value: "website",
+                    label: "Website Klien Live",
+                    icon: Globe,
+                  },
+                ] as const
+              ).map((opt) => {
+                const Icon = opt.icon;
+                const selected = formState.type === opt.value;
+                return (
+                  <button
+                    key={opt.value}
+                    type="button"
+                    onClick={() =>
+                      setFormState((prev) => ({
+                        ...prev,
+                        type: opt.value,
+                        program:
+                          prev.id || prev.program
+                            ? prev.program
+                            : opt.value === "mentoring"
+                              ? "Offline Mentoring 8x Pertemuan"
+                              : "Website SEO & AI CMS",
+                        period:
+                          prev.id || prev.period
+                            ? prev.period
+                            : opt.value === "website"
+                              ? "Live Production"
+                              : "",
+                      }))
+                    }
+                    className={cn(
+                      "inline-flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-semibold transition-colors cursor-pointer",
+                      selected
+                        ? "bg-zinc-950 text-white dark:bg-zinc-100 dark:text-zinc-950"
+                        : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100"
+                    )}
+                  >
+                    <Icon size={14} />
+                    <span>{opt.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label
+                htmlFor="pf-name"
+                className="block text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1.5"
+              >
+                Nama Klien / Bisnis *
+              </label>
+              <input
+                id="pf-name"
+                type="text"
+                required
+                value={formState.name}
+                onChange={(e) => {
+                  const nextName = e.target.value;
+                  setFormState((prev) => ({
+                    ...prev,
+                    name: nextName,
+                    slug: isSlugManual ? prev.slug : toSlug(nextName),
+                  }));
+                }}
+                placeholder="Contoh: PT Maju Jaya Interior"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-sm text-zinc-950 dark:text-zinc-50 outline-none focus:border-zinc-950 dark:focus:border-zinc-400"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="pf-slug"
+                className="block text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1.5"
+              >
+                Slug URL
+              </label>
+              <input
+                id="pf-slug"
+                type="text"
+                value={formState.slug}
+                onChange={(e) => {
+                  setIsSlugManual(true);
+                  setFormState((prev) => ({ ...prev, slug: e.target.value }));
+                }}
+                placeholder="otomatis-dari-nama"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-sm font-mono text-zinc-950 dark:text-zinc-50 outline-none focus:border-zinc-950 dark:focus:border-zinc-400"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="pf-category"
+                className="block text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1.5"
+              >
+                {formState.type === "mentoring"
+                  ? "Kategori Filter *"
+                  : "Industri / Niche *"}
+              </label>
+              <input
+                id="pf-category"
+                type="text"
+                required
+                list="portfolio-category-suggestions"
+                value={formState.category}
+                onChange={(e) =>
+                  setFormState((prev) => ({
+                    ...prev,
+                    category: e.target.value,
+                  }))
+                }
+                placeholder={
+                  formState.type === "mentoring"
+                    ? "Contoh: Jasa Bangun Rumah"
+                    : "Contoh: Kontraktor Arsitektur & Bangun Rumah"
+                }
+                className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-sm text-zinc-950 dark:text-zinc-50 outline-none focus:border-zinc-950 dark:focus:border-zinc-400"
+              />
+              <datalist id="portfolio-category-suggestions">
+                {categorySuggestions.map((cat) => (
+                  <option key={cat} value={cat} />
+                ))}
+              </datalist>
+            </div>
+
+            <div>
+              <label
+                htmlFor="pf-location"
+                className="block text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1.5"
+              >
+                Kota / Lokasi
+              </label>
+              <input
+                id="pf-location"
+                type="text"
+                value={formState.location}
+                onChange={(e) =>
+                  setFormState((prev) => ({
+                    ...prev,
+                    location: e.target.value,
+                  }))
+                }
+                placeholder="Yogyakarta / Jakarta / Indonesia"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-sm text-zinc-950 dark:text-zinc-50 outline-none focus:border-zinc-950 dark:focus:border-zinc-400"
+              />
+            </div>
+
+            {formState.type === "mentoring" ? (
+              <>
+                <div>
+                  <label
+                    htmlFor="pf-business"
+                    className="block text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1.5"
+                  >
+                    Tipe Bisnis
+                  </label>
+                  <input
+                    id="pf-business"
+                    type="text"
+                    value={formState.businessType}
+                    onChange={(e) =>
+                      setFormState((prev) => ({
+                        ...prev,
+                        businessType: e.target.value,
+                      }))
+                    }
+                    placeholder="Contoh: Bisnis Jasa Desain Interior"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-sm text-zinc-950 dark:text-zinc-50 outline-none focus:border-zinc-950 dark:focus:border-zinc-400"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="pf-metric"
+                    className="block text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1.5"
+                  >
+                    Dampak &amp; Hasil Utama
+                  </label>
+                  <input
+                    id="pf-metric"
+                    type="text"
+                    value={formState.resultMetric}
+                    onChange={(e) =>
+                      setFormState((prev) => ({
+                        ...prev,
+                        resultMetric: e.target.value,
+                      }))
+                    }
+                    placeholder="Contoh: Sistem konten & tim berjalan mandiri"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-sm text-zinc-950 dark:text-zinc-50 outline-none focus:border-zinc-950 dark:focus:border-zinc-400"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="pf-program"
+                    className="block text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1.5"
+                  >
+                    Program Pendampingan
+                  </label>
+                  <input
+                    id="pf-program"
+                    type="text"
+                    value={formState.program}
+                    onChange={(e) =>
+                      setFormState((prev) => ({
+                        ...prev,
+                        program: e.target.value,
+                      }))
+                    }
+                    placeholder="Contoh: Offline Mentoring 8x Pertemuan"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-sm text-zinc-950 dark:text-zinc-50 outline-none focus:border-zinc-950 dark:focus:border-zinc-400"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="pf-period"
+                    className="block text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1.5"
+                  >
+                    Periode / Tanggal Kelas
+                  </label>
+                  <input
+                    id="pf-period"
+                    type="text"
+                    value={formState.period}
+                    onChange={(e) =>
+                      setFormState((prev) => ({
+                        ...prev,
+                        period: e.target.value,
+                      }))
+                    }
+                    placeholder="Contoh: Desember 2026"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-sm text-zinc-950 dark:text-zinc-50 outline-none focus:border-zinc-950 dark:focus:border-zinc-400"
+                  />
+                </div>
+              </>
+            ) : (
+              <>
+                <div>
+                  <label
+                    htmlFor="pf-domain"
+                    className="block text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1.5"
+                  >
+                    Domain Website *
+                  </label>
+                  <input
+                    id="pf-domain"
+                    type="text"
+                    value={formState.domain}
+                    onChange={(e) =>
+                      setFormState((prev) => ({
+                        ...prev,
+                        domain: e.target.value,
+                      }))
+                    }
+                    placeholder="contoh: bisnisanda.co.id"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-sm font-mono text-zinc-950 dark:text-zinc-50 outline-none focus:border-zinc-950 dark:focus:border-zinc-400"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="pf-website-url"
+                    className="block text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1.5"
+                  >
+                    URL Live Website
+                  </label>
+                  <input
+                    id="pf-website-url"
+                    type="text"
+                    value={formState.websiteUrl}
+                    onChange={(e) =>
+                      setFormState((prev) => ({
+                        ...prev,
+                        websiteUrl: e.target.value,
+                      }))
+                    }
+                    placeholder="https://bisnisanda.co.id/"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-sm font-mono text-zinc-950 dark:text-zinc-50 outline-none focus:border-zinc-950 dark:focus:border-zinc-400"
+                  />
+                </div>
+              </>
+            )}
+          </div>
+
+          {/* Image Upload & Picker */}
+          <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-950/60 p-4 space-y-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <p className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+                  {formState.type === "mentoring"
+                    ? "Foto Dokumentasi Kelas / Bukti Hasil"
+                    : "Screenshot Website (Opsional)"}
+                </p>
+                <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                  {formState.type === "mentoring"
+                    ? "Upload langsung ke folder Portfolio atau pilih dari galeri."
+                    : "Kosongkan untuk menampilkan preview bingkai browser otomatis."}
+                </p>
+              </div>
+
+              <div className="flex items-center gap-2 shrink-0">
+                <input
+                  ref={directFileInputRef}
+                  type="file"
+                  accept="image/*"
+                  onChange={handleDirectUpload}
+                  className="hidden"
+                />
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  disabled={isUploadingImage}
+                  onClick={() => directFileInputRef.current?.click()}
+                >
+                  {isUploadingImage ? (
+                    <Loader2 size={13} className="animate-spin" />
+                  ) : (
+                    <UploadCloud size={13} />
+                  )}
+                  <span>{isUploadingImage ? "Uploading..." : "Upload"}</span>
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setIsPickerOpen(true)}
+                >
+                  <ImageIcon size={13} />
+                  <span>Pilih Media</span>
+                </Button>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <input
+                type="text"
+                value={formState.image}
+                onChange={(e) =>
+                  setFormState((prev) => ({ ...prev, image: e.target.value }))
+                }
+                placeholder="/images/portfolio/... atau https://utfs.io/..."
+                className="w-full px-3 py-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-xs font-mono text-zinc-950 dark:text-zinc-50 outline-none focus:border-zinc-950 dark:focus:border-zinc-400"
+              />
+              <input
+                type="text"
+                value={formState.imageAlt}
+                onChange={(e) =>
+                  setFormState((prev) => ({ ...prev, imageAlt: e.target.value }))
+                }
+                placeholder="Alt text gambar (untuk SEO)"
+                className="w-full px-3 py-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-xs text-zinc-950 dark:text-zinc-50 outline-none focus:border-zinc-950 dark:focus:border-zinc-400"
+              />
+            </div>
+
+            {formState.image && (
+              <div className="relative w-full max-w-xs aspect-video rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900">
+                <Image
+                  src={formState.image}
+                  alt={formState.imageAlt || formState.name || "Preview"}
+                  fill
+                  unoptimized
+                  className="object-cover"
+                  sizes="320px"
+                />
+              </div>
+            )}
+          </div>
+
+          {/* Description & Highlights */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label
+                htmlFor="pf-details"
+                className="block text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1.5"
+              >
+                Deskripsi / Ringkasan Studi Kasus *
+              </label>
+              <textarea
+                id="pf-details"
+                required
+                rows={4}
+                value={formState.details}
+                onChange={(e) =>
+                  setFormState((prev) => ({ ...prev, details: e.target.value }))
+                }
+                placeholder="Ceritakan konteks tantangan klien, workflow yang dibangun, dan hasilnya..."
+                className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-sm text-zinc-950 dark:text-zinc-50 outline-none focus:border-zinc-950 dark:focus:border-zinc-400"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="pf-highlights"
+                className="block text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1.5"
+              >
+                Poin Highlight (1 poin per baris)
+              </label>
+              <textarea
+                id="pf-highlights"
+                rows={4}
+                value={formState.highlightsText}
+                onChange={(e) =>
+                  setFormState((prev) => ({
+                    ...prev,
+                    highlightsText: e.target.value,
+                  }))
+                }
+                placeholder={
+                  "Setup workflow riset angle konten berbasis AI\nSOP produksi mingguan tim konten internal\nOptimalisasi funnel bio TikTok & IG ke WA"
+                }
+                className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-sm text-zinc-950 dark:text-zinc-50 outline-none focus:border-zinc-950 dark:focus:border-zinc-400"
+              />
+            </div>
+          </div>
+
+          {/* Sort Order, Status, & Actions */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3 border-t border-zinc-200 dark:border-zinc-800">
+            <div className="flex flex-wrap items-center gap-5">
+              <div className="flex items-center gap-2">
+                <label
+                  htmlFor="pf-sort"
+                  className="text-xs font-medium text-zinc-600 dark:text-zinc-400"
+                >
+                  Urutan Tampil
+                </label>
+                <input
+                  id="pf-sort"
+                  type="number"
+                  min={0}
+                  max={9999}
+                  value={formState.sortOrder}
+                  onChange={(e) =>
+                    setFormState((prev) => ({
+                      ...prev,
+                      sortOrder: Number.parseInt(e.target.value, 10) || 0,
+                    }))
+                  }
+                  className="w-20 px-2.5 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-xs text-zinc-950 dark:text-zinc-50 outline-none"
+                />
+              </div>
+
+              <label className="inline-flex items-center gap-2 text-xs font-medium text-zinc-800 dark:text-zinc-200 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={formState.published}
+                  onChange={(e) =>
+                    setFormState((prev) => ({
+                      ...prev,
+                      published: e.target.checked,
+                    }))
+                  }
+                  className="rounded border-zinc-300 dark:border-zinc-700 accent-zinc-950 dark:accent-zinc-100 cursor-pointer"
+                />
+                <span>Publikasikan di halaman publik</span>
+              </label>
+            </div>
+
+            <div className="flex items-center justify-end gap-2">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                disabled={isSaving}
+                onClick={() => setIsFormOpen(false)}
+              >
+                Batal
+              </Button>
+              <Button
+                type="submit"
+                variant="primary"
+                size="sm"
+                disabled={isSaving}
+              >
+                {isSaving ? (
+                  <>
+                    <Loader2 size={14} className="animate-spin" />
+                    <span>Menyimpan...</span>
+                  </>
+                ) : (
+                  <span>
+                    {formState.id ? "Simpan Perubahan" : "Simpan Portofolio"}
+                  </span>
+                )}
+              </Button>
+            </div>
+          </div>
+        </form>
+      </Modal>
+
+      {/* Media Picker Modal (Portfolio Folder) */}
+      <MediaPickerModal
+        open={isPickerOpen}
+        onClose={() => setIsPickerOpen(false)}
+        media={mediaList}
+        selectLabel="Gunakan Gambar"
+        defaultFolder="portfolio"
+        uploadEndpoint="portfolioUploader"
+        onMediaUploaded={(item) =>
+          setMediaList((prev) => [
+            { ...item, folder: item.folder || "portfolio" },
+            ...prev,
+          ])
+        }
+        onSelectCover={(url) =>
+          setFormState((prev) => ({
+            ...prev,
+            image: url,
+            imageAlt:
+              prev.imageAlt ||
+              (prev.name ? `Dokumentasi ${prev.name} - RidleyLab` : prev.name),
+          }))
+        }
+      />
+
+      {/* Delete Confirmation Modal */}
+      <Modal
+        open={Boolean(deleteTarget)}
+        onClose={() => !isDeleting && setDeleteTarget(null)}
+        title="Hapus Item Portofolio?"
+        description="Item akan dihapus dari database dan tidak lagi tampil di halaman publik."
+        size="sm"
+        footer={
+          <>
+            <Button
+              variant="outline"
+              size="sm"
+              disabled={isDeleting}
+              onClick={() => setDeleteTarget(null)}
+            >
+              Batal
+            </Button>
+            <Button
+              variant="primary"
+              size="sm"
+              disabled={isDeleting}
+              onClick={handleConfirmDelete}
+              className="bg-red-600 hover:bg-red-700 text-white dark:bg-red-600 dark:text-white dark:hover:bg-red-700"
+            >
+              {isDeleting ? "Menghapus..." : "Hapus Permanen"}
+            </Button>
+          </>
+        }
+      >
+        <p className="text-sm text-zinc-700 dark:text-zinc-300">
+          Yakin ingin menghapus portofolio{" "}
+          <span className="font-semibold text-zinc-950 dark:text-zinc-50">
+            &ldquo;{deleteTarget?.name}&rdquo;
+          </span>
+          ?
+        </p>
+      </Modal>
+    </div>
+  );
+}

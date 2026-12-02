@@ -84,5 +84,33 @@ model Media {
   url       String
   mimeType  String
   size      Int
+  folder    String   @default("blog") // "blog" | "portfolio" | "general"
   createdAt DateTime @default(now())
+
+  @@index([folder, createdAt])
+}
+
+model Portfolio {
+  id           String   @id @default(cuid())
+  slug         String   @unique
+  type         String   @default("mentoring") // "mentoring" | "website"
+  name         String
+  category     String   // Industry / filter category
+  businessType String   @default("")
+  location     String   @default("Indonesia")
+  program      String   @default("")
+  period       String   @default("")
+  image        String   @default("") // Cover photo (mentoring) or optional screenshot (website)
+  imageAlt     String   @default("")
+  resultMetric String   @default("")
+  details      String   @default("") // mentoringDetails or website summary
+  highlights   Json     @default("[]") // string[]
+  domain       String?  // e.g. "architextrue.com" (website type)
+  websiteUrl   String?  // e.g. "https://architextrue.com/" (website type)
+  sortOrder    Int      @default(0)
+  published    Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([type, published, sortOrder])
 }

@@ -153,6 +153,7 @@ export default function PortfolioContent({ items }: PortfolioContentProps) {
                 src={previewItem.image}
                 alt={previewItem.imageAlt}
                 fill
+                unoptimized={previewItem.image.startsWith("http")}
                 className="object-contain"
                 sizes="(max-width: 768px) 95vw, 880px"
               />

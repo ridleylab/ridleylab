@@ -10,7 +10,7 @@ import {
 import { getWhatsAppUrl } from "@/config/site";
 import { programs } from "@/config/programs";
 import { locations, getLocationBySlug } from "@/config/locations";
-import { portfolioItems } from "@/config/portfolio";
+import { getMentoringPortfolios } from "@/lib/portfolio";
 import ProgramFaqSection from "@/components/sections/shared/program-faq";
 import JsonLd from "@/components/seo/json-ld";
 import { buildMetadata } from "@/lib/seo/metadata";
@@ -25,6 +25,8 @@ import { Section } from "@/components/ui/section";
 interface LocationPageProps {
   params: Promise<{ city: string }>;
 }
+
+export const revalidate = 60;
 
 export function generateStaticParams() {
   return locations.map((loc) => ({
@@ -68,9 +70,12 @@ export default async function LocationPage({ params }: LocationPageProps) {
     programs.onlineMentoring,
     programs.offlineMentoring,
   ];
-  const relevantPortfolio = portfolioItems.filter((item) =>
+  const mentoringItems = await getMentoringPortfolios();
+  const matchedPortfolio = mentoringItems.filter((item) =>
     location.relatedPortfolioIds.includes(item.id)
   );
+  const relevantPortfolio =
+    matchedPortfolio.length > 0 ? matchedPortfolio : mentoringItems.slice(0, 2);
   const otherCities = locations.filter((loc) => loc.slug !== location.slug);
 
   const cityWhatsappUrl = getWhatsAppUrl(

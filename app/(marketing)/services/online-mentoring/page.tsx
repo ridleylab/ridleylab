@@ -9,9 +9,12 @@ import WebsiteSeoBanner from "@/components/sections/shared/website-seo-banner";
 import JsonLd from "@/components/seo/json-ld";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { getProgramSchemaGraph } from "@/lib/seo/schema";
+import { getMentoringPortfolios } from "@/lib/portfolio";
 import { programs } from "@/config/programs";
 
 const program = programs.onlineMentoring;
+
+export const revalidate = 60;
 
 export const metadata = buildMetadata({
   title: "Online Mentoring AI Social Media Marketing (Google Meet)",
@@ -21,7 +24,9 @@ export const metadata = buildMetadata({
   image: program.ogImage,
 });
 
-export default function OnlineMentoringPage() {
+export default async function OnlineMentoringPage() {
+  const mentoringItems = await getMentoringPortfolios();
+
   return (
     <>
       <JsonLd data={getProgramSchemaGraph(program)} />
@@ -29,7 +34,7 @@ export default function OnlineMentoringPage() {
       <OnlineMentoringWhy />
       <OnlineMentoringFlow />
       <OnlineMentoringWhatYouGet />
-      <OnlineMentoringResults />
+      <OnlineMentoringResults items={mentoringItems} />
       <WebsiteSeoBanner compact standaloneSection variant="default" borderTop />
       <ProgramFaqSection
         title="Pertanyaan Seputar Online Mentoring"

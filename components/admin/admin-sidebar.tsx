@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import {
   BookOpen,
+  Briefcase,
   ChevronsUpDown,
   ExternalLink,
   FileText,
@@ -43,6 +44,7 @@ interface AdminSidebarProps {
 const navItems = [
   { name: "Dashboard", href: "/admin", icon: LayoutDashboard },
   { name: "Posts", href: "/admin/posts", icon: FileText },
+  { name: "Portfolio", href: "/admin/portfolio", icon: Briefcase },
   { name: "Categories", href: "/admin/categories", icon: Folder },
   { name: "Tags", href: "/admin/tags", icon: Tag },
   { name: "Media", href: "/admin/media", icon: ImageIcon },

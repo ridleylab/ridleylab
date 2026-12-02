@@ -548,7 +548,11 @@ export default function PostEditorShell({
         onClose={() => setMediaModalMode(null)}
         media={mediaList}
         selectLabel={mediaModalMode === "og" ? "OG Image" : "Cover"}
-        onMediaUploaded={handleMediaUploaded}
+        defaultFolder="blog"
+        uploadEndpoint="imageUploader"
+        onMediaUploaded={(item) =>
+          handleMediaUploaded({ ...item, folder: item.folder || "blog" })
+        }
         onSelectCover={(url) => {
           if (mediaModalMode === "og") {
             setOgImage(url);

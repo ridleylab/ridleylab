@@ -1,14 +1,21 @@
 import { NextResponse } from "next/server";
 import { siteConfig } from "@/config/site";
 import { programs, websiteSeoService } from "@/config/programs";
-import { portfolioItems, websitePortfolioItems } from "@/config/portfolio";
 import { locations } from "@/config/locations";
 import { getAllPosts } from "@/lib/posts";
+import {
+  getMentoringPortfolios,
+  getWebsitePortfolios,
+} from "@/lib/portfolio";
 
 export const revalidate = 3600;
 
 export async function GET() {
-  const posts = await getAllPosts();
+  const [posts, mentoringItems, websiteItems] = await Promise.all([
+    getAllPosts(),
+    getMentoringPortfolios(),
+    getWebsitePortfolios(),
+  ]);
   const cityNames = locations.map((loc) => loc.city).join(", ");
 
   const content = [
@@ -47,10 +54,10 @@ export async function GET() {
     "",
     "## Contoh Website Klien Live",
     "",
-    ...websitePortfolioItems.map(
+    ...websiteItems.map(
       (site) => `- **${site.name}** (${site.domain}): ${site.summary} (${site.url})`
     ),
-    `- Total Studi Kasus Mentoring Publik: ${portfolioItems.length} bisnis jasa.`,
+    `- Total Studi Kasus Mentoring Publik: ${mentoringItems.length} bisnis jasa.`,
     "",
     "## Lokasi Layanan",
     "",

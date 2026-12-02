@@ -1,11 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
-import { portfolioItems } from "@/config/portfolio";
+import { portfolioItems, type PortfolioItem } from "@/config/portfolio";
 import { locations } from "@/config/locations";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { Card } from "@/components/ui/card";
+
+interface OnlineMentoringResultsProps {
+  items?: PortfolioItem[];
+}
 
 const resultCards = [
   {
@@ -34,7 +38,9 @@ const resultCards = [
   },
 ];
 
-export default function OnlineMentoringResults() {
+export default function OnlineMentoringResults({
+  items = portfolioItems,
+}: OnlineMentoringResultsProps) {
   return (
     <Section variant="default" borderTop>
       <Container size="xl">
@@ -54,7 +60,7 @@ export default function OnlineMentoringResults() {
 
         {/* Client Highlight Strip */}
         <div className="grid md:grid-cols-2 gap-5 mb-10">
-          {portfolioItems.slice(0, 2).map((client) => (
+          {items.slice(0, 2).map((client) => (
             <Card key={client.id} variant="subtle" padding="md">
               <div className="flex items-start justify-between gap-4">
                 <div className="min-w-0">

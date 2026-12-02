@@ -3,6 +3,7 @@ import { prisma } from "@/lib/db/prisma";
 import bcrypt from "bcryptjs";
 import { siteConfig } from "@/config/site";
 import { programs } from "@/config/programs";
+import { seedPortfolios } from "./seed-portfolio";
 
 async function main() {
   console.log("Seeding database...");
@@ -132,6 +133,9 @@ Buat 5 ide konten edukatif yang membahas masalah utama calon customer yang ingin
 
     console.log(`Created post: ${post.title}`);
   }
+
+  await seedPortfolios();
+  console.log("Seeded portfolios idempotently.");
 
   console.log("Seeding finished successfully.");
 }

@@ -9,8 +9,11 @@ import WebsiteSeoCTA from "@/components/sections/website-seo/cta";
 import ProgramFaqSection from "@/components/sections/shared/program-faq";
 import JsonLd from "@/components/seo/json-ld";
 import { websiteSeoService } from "@/config/programs";
+import { getWebsitePortfolios } from "@/lib/portfolio";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { getWebsiteSeoSchemaGraph } from "@/lib/seo/schema";
+
+export const revalidate = 60;
 
 export const metadata: Metadata = buildMetadata({
   title: "Website SEO & AI CMS untuk Bisnis Jasa",
@@ -20,14 +23,16 @@ export const metadata: Metadata = buildMetadata({
   image: websiteSeoService.ogImage,
 });
 
-export default function WebsiteSeoPage() {
+export default async function WebsiteSeoPage() {
+  const websiteItems = await getWebsitePortfolios();
+
   return (
     <>
       <JsonLd data={getWebsiteSeoSchemaGraph()} />
       <WebsiteSeoHero />
       <WebsiteSeoProblems />
       <WebsiteSeoCmsDemo />
-      <WebsiteSeoLiveShowcase variant="subtle" borderTop />
+      <WebsiteSeoLiveShowcase items={websiteItems} variant="subtle" borderTop />
       <WebsiteSeoSetupAndPricing />
       <WebsiteSeoWorkflow />
       <ProgramFaqSection

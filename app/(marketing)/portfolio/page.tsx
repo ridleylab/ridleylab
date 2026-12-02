@@ -3,7 +3,10 @@ import { ArrowRight } from "lucide-react";
 import PortfolioContent from "@/components/portfolio/portfolio-content";
 import WebsiteSeoLiveShowcase from "@/components/sections/website-seo/live-showcase";
 import JsonLd from "@/components/seo/json-ld";
-import { portfolioItems } from "@/config/portfolio";
+import {
+  getMentoringPortfolios,
+  getWebsitePortfolios,
+} from "@/lib/portfolio";
 import { getWhatsAppUrl, siteConfig } from "@/config/site";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { getPortfolioSchemaGraph } from "@/lib/seo/schema";
@@ -13,20 +16,27 @@ import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { WhatsAppIcon } from "@/components/ui/social-icons";
 
+export const revalidate = 60;
+
 export const metadata: Metadata = buildMetadata({
   title: "Portfolio & Studi Kasus Klien AI Marketing",
   description: `Lihat dokumentasi hasil nyata dan studi kasus program mentoring ${siteConfig.name} untuk berbagai bisnis jasa di Indonesia.`,
   path: "/portfolio",
 });
 
-export default function PortfolioPage() {
+export default async function PortfolioPage() {
+  const [mentoringItems, websiteItems] = await Promise.all([
+    getMentoringPortfolios(),
+    getWebsitePortfolios(),
+  ]);
+
   const whatsappUrl = getWhatsAppUrl(
     "Halo RidleyLab, saya sudah melihat studi kasus di Portfolio dan ingin konsultasi pelatihan AI untuk tim bisnis saya."
   );
 
   return (
     <>
-      <JsonLd data={getPortfolioSchemaGraph(portfolioItems)} />
+      <JsonLd data={getPortfolioSchemaGraph(mentoringItems, websiteItems)} />
 
       <Section
         variant="default"
@@ -53,11 +63,12 @@ export default function PortfolioPage() {
             </p>
           </div>
 
-          <PortfolioContent items={portfolioItems} />
+          <PortfolioContent items={mentoringItems} />
         </Container>
       </Section>
 
       <WebsiteSeoLiveShowcase
+        items={websiteItems}
         variant="subtle"
         borderTop
         title="Portfolio Website SEO & AI CMS"

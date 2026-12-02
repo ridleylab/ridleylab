@@ -52,7 +52,7 @@ export default async function EditPostPage({ params }: EditPostPageProps) {
     }),
     prisma.media.findMany({
       orderBy: { createdAt: "desc" },
-      select: { id: true, filename: true, url: true },
+      select: { id: true, filename: true, url: true, folder: true },
     }),
     prisma.user.findMany({
       orderBy: { name: "asc" },
