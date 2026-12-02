@@ -554,8 +554,39 @@ export default function PortfolioManager({
         }
         description="Perubahan langsung tersimpan ke Neon DB dan diperbarui di halaman /portfolio serta layanan terkait."
         size="lg"
+        footer={
+          <>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              disabled={isSaving}
+              onClick={() => setIsFormOpen(false)}
+            >
+              Batal
+            </Button>
+            <Button
+              type="submit"
+              form="portfolio-editor-form"
+              variant="primary"
+              size="sm"
+              disabled={isSaving}
+            >
+              {isSaving ? (
+                <>
+                  <Loader2 size={14} className="animate-spin" />
+                  <span>Menyimpan...</span>
+                </>
+              ) : (
+                <span>
+                  {formState.id ? "Simpan Perubahan" : "Simpan Portofolio"}
+                </span>
+              )}
+            </Button>
+          </>
+        }
       >
-        <form onSubmit={handleSave} className="space-y-5">
+        <form id="portfolio-editor-form" onSubmit={handleSave} className="space-y-5">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <label
@@ -930,76 +961,45 @@ export default function PortfolioManager({
             </div>
           </div>
 
-          {/* Sort Order, Status, & Actions */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3 border-t border-zinc-200 dark:border-zinc-800">
-            <div className="flex flex-wrap items-center gap-5">
-              <div className="flex items-center gap-2">
-                <label
-                  htmlFor="pf-sort"
-                  className="text-xs font-medium text-zinc-600 dark:text-zinc-400"
-                >
-                  Urutan Tampil
-                </label>
-                <input
-                  id="pf-sort"
-                  type="number"
-                  min={0}
-                  max={9999}
-                  value={formState.sortOrder}
-                  onChange={(e) =>
-                    setFormState((prev) => ({
-                      ...prev,
-                      sortOrder: Number.parseInt(e.target.value, 10) || 0,
-                    }))
-                  }
-                  className="w-20 px-2.5 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-xs text-zinc-950 dark:text-zinc-50 outline-none"
-                />
-              </div>
-
-              <label className="inline-flex items-center gap-2 text-xs font-medium text-zinc-800 dark:text-zinc-200 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={formState.published}
-                  onChange={(e) =>
-                    setFormState((prev) => ({
-                      ...prev,
-                      published: e.target.checked,
-                    }))
-                  }
-                  className="rounded border-zinc-300 dark:border-zinc-700 accent-zinc-950 dark:accent-zinc-100 cursor-pointer"
-                />
-                <span>Publikasikan di halaman publik</span>
+          {/* Sort Order & Status */}
+          <div className="flex flex-wrap items-center gap-5 pt-3 border-t border-zinc-200 dark:border-zinc-800">
+            <div className="flex items-center gap-2">
+              <label
+                htmlFor="pf-sort"
+                className="text-xs font-medium text-zinc-600 dark:text-zinc-400"
+              >
+                Urutan Tampil
               </label>
+              <input
+                id="pf-sort"
+                type="number"
+                min={0}
+                max={9999}
+                value={formState.sortOrder}
+                onChange={(e) =>
+                  setFormState((prev) => ({
+                    ...prev,
+                    sortOrder: Number.parseInt(e.target.value, 10) || 0,
+                  }))
+                }
+                className="w-20 px-2.5 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-xs text-zinc-950 dark:text-zinc-50 outline-none"
+              />
             </div>
 
-            <div className="flex items-center justify-end gap-2">
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                disabled={isSaving}
-                onClick={() => setIsFormOpen(false)}
-              >
-                Batal
-              </Button>
-              <Button
-                type="submit"
-                variant="primary"
-                size="sm"
-                disabled={isSaving}
-              >
-                {isSaving ? (
-                  <>
-                    <Loader2 size={14} className="animate-spin" />
-                    <span>Menyimpan...</span>
-                  </>
-                ) : (
-                  <span>
-                    {formState.id ? "Simpan Perubahan" : "Simpan Portofolio"}
-                  </span>
-                )}
-              </Button>
-            </div>
+            <label className="inline-flex items-center gap-2 text-xs font-medium text-zinc-800 dark:text-zinc-200 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={formState.published}
+                onChange={(e) =>
+                  setFormState((prev) => ({
+                    ...prev,
+                    published: e.target.checked,
+                  }))
+                }
+                className="rounded border-zinc-300 dark:border-zinc-700 accent-zinc-950 dark:accent-zinc-100 cursor-pointer"
+              />
+              <span>Publikasikan di halaman publik</span>
+            </label>
           </div>
         </form>
       </Modal>
