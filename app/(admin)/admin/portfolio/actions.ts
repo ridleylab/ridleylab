@@ -77,6 +77,8 @@ function normalizeWebsiteUrl(urlValue: string, domainValue: string): string {
 
 function revalidatePortfolioPaths() {
   revalidatePath("/admin/portfolio");
+  revalidatePath("/admin/portfolio/pelatihan-ai");
+  revalidatePath("/admin/portfolio/website-seo");
   revalidatePath("/admin");
   revalidatePath("/portfolio");
   revalidatePath("/services/website-seo");

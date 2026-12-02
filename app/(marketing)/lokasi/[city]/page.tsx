@@ -290,7 +290,7 @@ export default async function LocationPage({ params }: LocationPageProps) {
         </Container>
       </Section>
 
-      {/* STUDI KASUS RELEVAN */}
+      {/* PORTOFOLIO RELEVAN */}
       {relevantPortfolio.length > 0 && (
         <Section variant="subtle" borderTop>
           <Container size="xl">
@@ -307,7 +307,7 @@ export default async function LocationPage({ params }: LocationPageProps) {
                 href="/portfolio"
                 className="text-sm font-semibold text-zinc-950 dark:text-zinc-100 hover:underline inline-flex items-center gap-1"
               >
-                <span>Lihat semua studi kasus portfolio</span>
+                <span>Lihat semua portofolio klien</span>
                 <ArrowRight size={15} />
               </Link>
             </div>
@@ -331,7 +331,7 @@ export default async function LocationPage({ params }: LocationPageProps) {
                     href={`/portfolio#${item.slug}`}
                     className="text-xs font-semibold text-zinc-950 dark:text-zinc-100 hover:underline inline-flex items-center gap-1"
                   >
-                    <span>Lihat detail studi kasus</span>
+                    <span>Lihat detail portofolio</span>
                     <ArrowRight size={13} />
                   </Link>
                 </Card>

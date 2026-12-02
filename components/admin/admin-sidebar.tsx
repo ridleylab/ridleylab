@@ -6,12 +6,12 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import {
   BookOpen,
-  Briefcase,
   ChevronsUpDown,
   ExternalLink,
   FileText,
   Folder,
   Globe,
+  GraduationCap,
   Image as ImageIcon,
   LayoutDashboard,
   Lightbulb,
@@ -44,10 +44,22 @@ interface AdminSidebarProps {
 const navItems = [
   { name: "Dashboard", href: "/admin", icon: LayoutDashboard },
   { name: "Posts", href: "/admin/posts", icon: FileText },
-  { name: "Portfolio", href: "/admin/portfolio", icon: Briefcase },
   { name: "Categories", href: "/admin/categories", icon: Folder },
   { name: "Tags", href: "/admin/tags", icon: Tag },
   { name: "Media", href: "/admin/media", icon: ImageIcon },
+];
+
+const navPortfolio = [
+  {
+    name: "Pelatihan AI Digital Marketing",
+    href: "/admin/portfolio/pelatihan-ai",
+    icon: GraduationCap,
+  },
+  {
+    name: "Website SEO AI CMS",
+    href: "/admin/portfolio/website-seo",
+    icon: Globe,
+  },
 ];
 
 const navDocs = [
@@ -130,9 +142,9 @@ export default function AdminSidebar({
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
         className={cn(
-          "fixed top-0 left-0 z-50 h-screen bg-white dark:bg-zinc-950 border-r border-zinc-200 dark:border-zinc-800 flex flex-col transition-[width,transform,box-shadow] duration-200 ease-out w-60",
+          "fixed top-0 left-0 z-50 h-screen bg-white dark:bg-zinc-950 border-r border-zinc-200 dark:border-zinc-800 flex flex-col transition-[width,transform,box-shadow] duration-200 ease-out w-64",
           isExpanded
-            ? "lg:w-60 lg:shadow-2xl lg:shadow-black/15 dark:lg:shadow-black/60"
+            ? "lg:w-64 lg:shadow-2xl lg:shadow-black/15 dark:lg:shadow-black/60"
             : "lg:w-16",
           mobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
         )}
@@ -230,6 +242,50 @@ export default function AdminSidebar({
               </Link>
             );
           })}
+
+          {/* Dedicated Portfolio Section */}
+          <div className="pt-4 mt-4 border-t border-zinc-200 dark:border-zinc-800 space-y-1">
+            <p
+              className={cn(
+                "px-[15px] text-[10px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 whitespace-nowrap transition-opacity duration-150",
+                desktopCollapsed
+                  ? "lg:opacity-0 lg:h-0 lg:pb-0 lg:overflow-hidden pb-1"
+                  : "opacity-100 pb-1"
+              )}
+            >
+              Portfolio
+            </p>
+            {navPortfolio.map((item) => {
+              const active = isActiveHref(item.href);
+              const Icon = item.icon;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={onCloseMobile}
+                  title={item.name}
+                  className={cn(
+                    "flex items-center gap-3 h-10 rounded-xl px-[15px] text-[13px] font-medium whitespace-nowrap transition-colors",
+                    active
+                      ? "bg-zinc-950 text-white dark:bg-zinc-100 dark:text-zinc-950"
+                      : "text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-900 hover:text-zinc-950 dark:hover:text-white"
+                  )}
+                >
+                  <Icon size={18} className="shrink-0" />
+                  <span
+                    className={cn(
+                      "truncate transition-opacity duration-150",
+                      desktopCollapsed
+                        ? "lg:opacity-0 lg:pointer-events-none"
+                        : "opacity-100"
+                    )}
+                  >
+                    {item.name}
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
 
           <div className="pt-4 mt-4 border-t border-zinc-200 dark:border-zinc-800 space-y-1">
             <p

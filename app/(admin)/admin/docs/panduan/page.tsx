@@ -14,7 +14,7 @@ const guides = [
     steps: [
       "Buka menu Posts > Artikel Baru, lalu klik Buka AI Brief (atau klik langsung Tulis Artikel dari halaman List Topik).",
       "Isi Topik Artikel, Focus Keyword opsional, Target Audiens bisnis jasa, dan Gaya Bahasa.",
-      "AI menghasilkan judul SEO (<=60 karakter), meta description, slug, subheading H2/H3, studi kasus, FAQ, dan tombol CTA semantik.",
+      "AI menghasilkan judul SEO (<=60 karakter), meta description, slug, subheading H2/H3, contoh praktik, FAQ, dan tombol CTA semantik.",
     ],
   },
   {

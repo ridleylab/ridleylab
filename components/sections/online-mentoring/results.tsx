@@ -46,7 +46,7 @@ export default function OnlineMentoringResults({
       <Container size="xl">
         <div className="text-center max-w-3xl mx-auto mb-12">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 mb-4 leading-tight">
-            Studi Kasus &amp; Hasil Implementasi Tim Klien
+            Portofolio &amp; Hasil Implementasi Tim Klien
           </h2>
           <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400">
             Mulai dari Yogyakarta hingga klien luar kota seperti{" "}

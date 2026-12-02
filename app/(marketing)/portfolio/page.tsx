@@ -19,8 +19,8 @@ import { WhatsAppIcon } from "@/components/ui/social-icons";
 export const revalidate = 60;
 
 export const metadata: Metadata = buildMetadata({
-  title: "Portfolio & Studi Kasus Klien AI Marketing",
-  description: `Lihat dokumentasi hasil nyata dan studi kasus program mentoring ${siteConfig.name} untuk berbagai bisnis jasa di Indonesia.`,
+  title: "Portfolio Klien Pelatihan AI & Website SEO",
+  description: `Lihat dokumentasi hasil nyata dan portofolio klien program mentoring serta website SEO ${siteConfig.name} untuk berbagai bisnis jasa di Indonesia.`,
   path: "/portfolio",
 });
 
@@ -31,7 +31,7 @@ export default async function PortfolioPage() {
   ]);
 
   const whatsappUrl = getWhatsAppUrl(
-    "Halo RidleyLab, saya sudah melihat studi kasus di Portfolio dan ingin konsultasi pelatihan AI untuk tim bisnis saya."
+    "Halo RidleyLab, saya sudah melihat portofolio klien di website dan ingin konsultasi pelatihan AI untuk tim bisnis saya."
   );
 
   return (
@@ -54,12 +54,12 @@ export default async function PortfolioPage() {
 
           <div className="max-w-3xl mx-auto text-center mb-12">
             <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 mb-4 leading-tight">
-              Portfolio &amp; Studi Kasus {siteConfig.name}
+              Portfolio Klien {siteConfig.name}
             </h1>
             <p className="text-zinc-600 dark:text-zinc-400 text-base sm:text-lg leading-relaxed">
-              Dokumentasi program pendampingan AI Social Media serta contoh
-              website bisnis jasa &amp; B2B yang dibangun dengan fondasi SEO
-              organik.
+              Dokumentasi program pendampingan AI Digital Marketing serta
+              portofolio website bisnis jasa &amp; B2B yang dibangun dengan
+              fondasi SEO organik.
             </p>
           </div>
 
@@ -80,7 +80,7 @@ export default async function PortfolioPage() {
         <Container size="xl">
           <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/70 p-7 sm:p-10 text-center">
             <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 mb-3">
-              Ingin Hasil yang Terukur Seperti Studi Kasus di Atas?
+              Ingin Hasil yang Terukur Seperti Portofolio di Atas?
             </h2>
             <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto mb-7 leading-relaxed">
               Diskusikan kebutuhan tim Anda sekarang — mulai dari Offline atau

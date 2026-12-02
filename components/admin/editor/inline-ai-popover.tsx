@@ -155,7 +155,7 @@ export default function InlineAiPopover({
             rows={3}
             value={instruction}
             onChange={(e) => setInstruction(e.target.value)}
-            placeholder="Misal: Tambahkan contoh studi kasus klinik kecantikan..."
+            placeholder="Misal: Tambahkan contoh praktik di klinik kecantikan..."
             className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-sm text-zinc-950 dark:text-zinc-50 placeholder-zinc-400 outline-none focus:border-zinc-950 dark:focus:border-zinc-400 resize-none"
           />
         </div>

@@ -96,7 +96,7 @@ export const locations: LocationItem[] = [
           "Sangat efektif. Seluruh 8 bab materi—mulai dari riset angle, prompt scripting, SOP produksi, hingga optimasi profil & funnel CTA konten—dipraktekkan langsung lewat share screen dan evaluasi mingguan.",
       },
       {
-        question: "Apakah sudah ada studi kasus klien dari Jakarta?",
+        question: "Apakah sudah ada portofolio klien dari Jakarta?",
         answer:
           "Ya, Zipzap Garment (bisnis konveksi di Jakarta) telah mengikuti program mentoring 8x pertemuan RidleyLab untuk menata alur konten organik dan akuisisi leads.",
       },

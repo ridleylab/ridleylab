@@ -549,8 +549,8 @@ export function getPortfolioSchemaGraph(
     buildWebsiteNode(),
     buildWebPageNode({
       path: "/portfolio",
-      name: `Portfolio & Studi Kasus Klien Mentoring ${siteConfig.name}`,
-      description: `Lihat dokumentasi hasil mentoring dan studi kasus ${siteConfig.name} untuk berbagai bisnis jasa di Indonesia.`,
+      name: `Portfolio Klien Mentoring & Website SEO ${siteConfig.name}`,
+      description: `Lihat dokumentasi hasil mentoring dan portofolio klien ${siteConfig.name} untuk berbagai bisnis jasa di Indonesia.`,
       pageType: "CollectionPage",
     }),
     buildBreadcrumbNode("/portfolio", [
@@ -560,7 +560,7 @@ export function getPortfolioSchemaGraph(
     {
       "@type": "ItemList",
       "@id": `${pageUrl}#itemlist`,
-      name: `Portfolio Studi Kasus Klien ${siteConfig.name}`,
+      name: `Portfolio Klien Mentoring ${siteConfig.name}`,
       numberOfItems: items.length,
       itemListElement: items.map((item, index) => ({
         "@type": "ListItem",

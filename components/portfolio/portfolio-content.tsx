@@ -107,7 +107,7 @@ export default function PortfolioContent({ items }: PortfolioContentProps) {
       ) : (
         <div className="text-center py-16 border border-dashed border-zinc-200 dark:border-zinc-800 rounded-2xl">
           <p className="text-zinc-500 dark:text-zinc-400 text-base font-medium">
-            Tidak ada studi kasus yang cocok dengan pencarian Anda.
+            Tidak ada portofolio yang cocok dengan pencarian Anda.
           </p>
           <button
             type="button"

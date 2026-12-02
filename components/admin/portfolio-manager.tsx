@@ -4,7 +4,6 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useMemo, useRef, useState } from "react";
 import {
-  Briefcase,
   CheckCircle2,
   Edit3,
   EyeOff,
@@ -33,6 +32,7 @@ import { cn } from "@/lib/utils";
 import { uploadFiles } from "@/utils/uploadthing";
 
 interface PortfolioManagerProps {
+  mode: PortfolioKind;
   initialItems: AdminPortfolioRecord[];
   initialMedia: MediaAssetItem[];
 }
@@ -122,6 +122,7 @@ function formFromRecord(record: AdminPortfolioRecord): PortfolioFormState {
 }
 
 export default function PortfolioManager({
+  mode,
   initialItems,
   initialMedia,
 }: PortfolioManagerProps) {
@@ -129,13 +130,12 @@ export default function PortfolioManager({
   const { toast } = useToast();
   const directFileInputRef = useRef<HTMLInputElement>(null);
 
-  const [activeTab, setActiveTab] = useState<PortfolioKind>("mentoring");
   const [search, setSearch] = useState("");
   const [mediaList, setMediaList] = useState<MediaAssetItem[]>(initialMedia);
 
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [formState, setFormState] = useState<PortfolioFormState>(() =>
-    createEmptyForm("mentoring", 0)
+    createEmptyForm(mode, 0)
   );
   const [isSlugManual, setIsSlugManual] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
@@ -147,29 +147,24 @@ export default function PortfolioManager({
     useState<AdminPortfolioRecord | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
 
-  const mentoringCount = useMemo(
-    () => initialItems.filter((item) => item.type === "mentoring").length,
-    [initialItems]
-  );
-  const websiteCount = useMemo(
-    () => initialItems.filter((item) => item.type === "website").length,
-    [initialItems]
+  const modeItems = useMemo(
+    () => initialItems.filter((item) => item.type === mode),
+    [initialItems, mode]
   );
 
   const categorySuggestions = useMemo(() => {
     const cats = new Set<string>();
-    for (const item of initialItems) {
-      if (item.type === formState.type && item.category) {
+    for (const item of modeItems) {
+      if (item.category) {
         cats.add(item.category);
       }
     }
     return Array.from(cats);
-  }, [initialItems, formState.type]);
+  }, [modeItems]);
 
   const filteredItems = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return initialItems.filter((item) => {
-      if (item.type !== activeTab) return false;
+    return modeItems.filter((item) => {
       if (!q) return true;
       return (
         item.name.toLowerCase().includes(q) ||
@@ -180,13 +175,10 @@ export default function PortfolioManager({
         item.resultMetric.toLowerCase().includes(q)
       );
     });
-  }, [initialItems, activeTab, search]);
+  }, [modeItems, search]);
 
   const openCreateModal = () => {
-    const sameTypeCount = initialItems.filter(
-      (item) => item.type === activeTab
-    ).length;
-    setFormState(createEmptyForm(activeTab, sameTypeCount));
+    setFormState(createEmptyForm(mode, modeItems.length));
     setIsSlugManual(false);
     setIsFormOpen(true);
   };
@@ -296,7 +288,6 @@ export default function PortfolioManager({
         description: formState.name,
         variant: "success",
       });
-      setActiveTab(formState.type);
       setIsFormOpen(false);
       router.refresh();
     } else {
@@ -360,77 +351,34 @@ export default function PortfolioManager({
   return (
     <div className="space-y-6">
       {/* Controls Bar */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div
-          role="tablist"
-          aria-label="Tipe Portfolio"
-          className="inline-flex items-center gap-1 p-1 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/80 w-fit"
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="relative flex-1 sm:max-w-sm">
+          <Search
+            size={15}
+            className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 pointer-events-none"
+          />
+          <input
+            type="text"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder={
+              mode === "mentoring"
+                ? "Cari klien, kategori, kota..."
+                : "Cari klien, domain, industri..."
+            }
+            className="w-full pl-9 pr-4 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-sm text-zinc-950 dark:text-zinc-50 placeholder-zinc-400 outline-none focus:border-zinc-950 dark:focus:border-zinc-400"
+          />
+        </div>
+
+        <Button
+          variant="primary"
+          size="md"
+          onClick={openCreateModal}
+          className="whitespace-nowrap shrink-0"
         >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === "mentoring"}
-            onClick={() => setActiveTab("mentoring")}
-            className={cn(
-              "inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap",
-              activeTab === "mentoring"
-                ? "bg-zinc-950 text-white dark:bg-zinc-100 dark:text-zinc-950"
-                : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100"
-            )}
-          >
-            <Briefcase size={14} />
-            <span>Studi Kasus Mentoring ({mentoringCount})</span>
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === "website"}
-            onClick={() => setActiveTab("website")}
-            className={cn(
-              "inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap",
-              activeTab === "website"
-                ? "bg-zinc-950 text-white dark:bg-zinc-100 dark:text-zinc-950"
-                : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100"
-            )}
-          >
-            <Globe size={14} />
-            <span>Website Klien Live ({websiteCount})</span>
-          </button>
-        </div>
-
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-          <div className="relative flex-1 sm:w-64">
-            <Search
-              size={15}
-              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 pointer-events-none"
-            />
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder={
-                activeTab === "mentoring"
-                  ? "Cari klien, kategori, kota..."
-                  : "Cari klien, domain, industri..."
-              }
-              className="w-full pl-9 pr-4 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-sm text-zinc-950 dark:text-zinc-50 placeholder-zinc-400 outline-none focus:border-zinc-950 dark:focus:border-zinc-400"
-            />
-          </div>
-
-          <Button
-            variant="primary"
-            size="md"
-            onClick={openCreateModal}
-            className="whitespace-nowrap shrink-0"
-          >
-            <Plus size={16} />
-            <span>
-              {activeTab === "mentoring"
-                ? "Tambah Studi Kasus"
-                : "Tambah Website Klien"}
-            </span>
-          </Button>
-        </div>
+          <Plus size={16} />
+          <span>Tambah Portofolio</span>
+        </Button>
       </div>
 
       {/* Portfolio Cards Grid */}
@@ -581,11 +529,10 @@ export default function PortfolioManager({
           <p className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
             {search.trim()
               ? "Tidak ada portofolio yang cocok dengan pencarian."
-              : "Belum ada item portofolio pada tab ini."}
+              : "Belum ada item portofolio."}
           </p>
           <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1 mb-4">
-            Klik tombol tambah untuk memasukkan studi kasus klien atau website
-            live terbaru.
+            Klik tombol tambah untuk memasukkan portofolio terbaru.
           </p>
           <Button variant="primary" size="sm" onClick={openCreateModal}>
             <Plus size={14} />
@@ -598,70 +545,17 @@ export default function PortfolioManager({
       <Modal
         open={isFormOpen}
         onClose={() => !isSaving && setIsFormOpen(false)}
-        title={formState.id ? `Edit: ${formState.name}` : "Tambah Portofolio Baru"}
+        title={
+          formState.id
+            ? `Edit: ${formState.name}`
+            : mode === "mentoring"
+              ? "Tambah Portofolio Pelatihan AI"
+              : "Tambah Portofolio Website SEO"
+        }
         description="Perubahan langsung tersimpan ke Neon DB dan diperbarui di halaman /portfolio serta layanan terkait."
         size="lg"
       >
         <form onSubmit={handleSave} className="space-y-5">
-          {/* Type Switcher */}
-          <div>
-            <label className="block text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1.5">
-              Tipe Portofolio
-            </label>
-            <div className="grid grid-cols-2 gap-2 p-1 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950">
-              {(
-                [
-                  {
-                    value: "mentoring",
-                    label: "Studi Kasus Mentoring / Kelas",
-                    icon: Briefcase,
-                  },
-                  {
-                    value: "website",
-                    label: "Website Klien Live",
-                    icon: Globe,
-                  },
-                ] as const
-              ).map((opt) => {
-                const Icon = opt.icon;
-                const selected = formState.type === opt.value;
-                return (
-                  <button
-                    key={opt.value}
-                    type="button"
-                    onClick={() =>
-                      setFormState((prev) => ({
-                        ...prev,
-                        type: opt.value,
-                        program:
-                          prev.id || prev.program
-                            ? prev.program
-                            : opt.value === "mentoring"
-                              ? "Offline Mentoring 8x Pertemuan"
-                              : "Website SEO & AI CMS",
-                        period:
-                          prev.id || prev.period
-                            ? prev.period
-                            : opt.value === "website"
-                              ? "Live Production"
-                              : "",
-                      }))
-                    }
-                    className={cn(
-                      "inline-flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-semibold transition-colors cursor-pointer",
-                      selected
-                        ? "bg-zinc-950 text-white dark:bg-zinc-100 dark:text-zinc-950"
-                        : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100"
-                    )}
-                  >
-                    <Icon size={14} />
-                    <span>{opt.label}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <label
@@ -996,7 +890,7 @@ export default function PortfolioManager({
                 htmlFor="pf-details"
                 className="block text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1.5"
               >
-                Deskripsi / Ringkasan Studi Kasus *
+                Deskripsi / Ringkasan Portofolio *
               </label>
               <textarea
                 id="pf-details"

@@ -89,7 +89,7 @@ export default async function AdminDashboardPage() {
     { name: "Total Posts", value: totalPosts, href: "/admin/posts", icon: FileText },
     { name: "Published", value: publishedPosts, href: "/admin/posts?status=published", icon: CheckCircle2 },
     { name: "Drafts", value: draftPosts, href: "/admin/posts?status=draft", icon: FileEdit },
-    { name: "Portfolio", value: portfolioCount, href: "/admin/portfolio", icon: Briefcase },
+    { name: "Portfolio", value: portfolioCount, href: "/admin/portfolio/pelatihan-ai", icon: Briefcase },
     { name: "Categories", value: categoriesCount, href: "/admin/categories", icon: Folder },
     { name: "Tags", value: tagsCount, href: "/admin/tags", icon: Tag },
     { name: "Media Assets", value: mediaCount, href: "/admin/media", icon: ImageIcon },
@@ -110,8 +110,8 @@ export default async function AdminDashboardPage() {
     },
     {
       title: "Kelola Portfolio",
-      description: "Tambah studi kasus kelas atau website klien live.",
-      href: "/admin/portfolio",
+      description: "Tambah portofolio pelatihan AI atau website klien.",
+      href: "/admin/portfolio/pelatihan-ai",
       icon: Briefcase,
     },
     {
