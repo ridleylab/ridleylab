@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { ImageResponse } from "next/og";
 
 export const size = {
@@ -9,7 +11,12 @@ export const contentType = "image/png";
 export const alt =
   "RidleyLab - Pelatihan AI Social Media Marketing & Pembuatan Website SEO AI CMS";
 
-export default function OpenGraphImage() {
+export default async function OpenGraphImage() {
+  const logoBuffer = await readFile(
+    path.join(process.cwd(), "public", "images", "brand", "ridleylab-logo-white.png")
+  );
+  const logoSrc = `data:image/png;base64,${logoBuffer.toString("base64")}`;
+
   return new ImageResponse(
     (
       <div
@@ -50,34 +57,16 @@ export default function OpenGraphImage() {
             style={{
               display: "flex",
               alignItems: "center",
-              gap: "14px",
             }}
           >
-            <div
-              style={{
-                width: "40px",
-                height: "40px",
-                borderRadius: "10px",
-                backgroundColor: "#fafafa",
-                color: "#09090b",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                fontWeight: 800,
-                fontSize: "22px",
-              }}
-            >
-              R
-            </div>
-            <span
-              style={{
-                fontSize: "28px",
-                fontWeight: 700,
-                letterSpacing: "-0.02em",
-              }}
-            >
-              RidleyLab
-            </span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={logoSrc}
+              alt="RidleyLab"
+              width={210}
+              height={70}
+              style={{ objectFit: "contain" }}
+            />
           </div>
 
           <div
