@@ -25,9 +25,9 @@ export default function Footer() {
               />
             </Link>
             <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 mb-6 max-w-xs">
-              Pelatihan AI Social Media Marketing serta pembuatan &amp;
-              pengelolaan Website SEO AI-CMS untuk bisnis &amp; brand. Bangun
-              sistem konten, SOP tim, dan mesin leads organik.
+              Pelatihan AI Social Media Marketing (Instagram &amp; TikTok) serta
+              pembuatan &amp; pengelolaan Website SEO AI-CMS untuk bisnis &amp;
+              brand. Bangun sistem konten, SOP tim, dan mesin leads organik.
             </p>
             <div className="flex items-center gap-3">
               <a

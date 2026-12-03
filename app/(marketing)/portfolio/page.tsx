@@ -57,9 +57,10 @@ export default async function PortfolioPage() {
               Portfolio Klien {siteConfig.name}
             </h1>
             <p className="text-zinc-600 dark:text-zinc-400 text-base sm:text-lg leading-relaxed">
-              Dokumentasi program pendampingan AI Digital Marketing serta
-              portofolio website bisnis &amp; brand (jasa, produk, UMKM, hingga
-              B2B) yang dibangun dengan fondasi SEO organik.
+              Dokumentasi program pendampingan AI Social Media Marketing
+              (Instagram &amp; TikTok) serta portofolio website bisnis &amp; brand
+              (jasa, produk, UMKM, hingga B2B) yang dibangun dengan fondasi SEO
+              organik.
             </p>
           </div>
 

@@ -106,10 +106,10 @@ export default function AboutPage() {
               </p>
               <p className="text-zinc-600 dark:text-zinc-400 mb-8 leading-relaxed text-sm sm:text-base">
                 {siteConfig.name} hadir dengan dua pilar terintegrasi: melatih tim
-                Anda menguasai AI untuk konten &amp; funnel media sosial, serta
-                membangun dan mengelola Website SEO AI-CMS di domain perusahaan
-                sendiri agar bisnis Anda mudah ditemukan di media sosial maupun
-                Google.
+                Anda menguasai AI untuk konten &amp; funnel Instagram dan TikTok,
+                serta membangun dan mengelola Website SEO AI-CMS di domain
+                perusahaan sendiri agar bisnis Anda mudah ditemukan di media
+                sosial maupun Google.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-3.5">

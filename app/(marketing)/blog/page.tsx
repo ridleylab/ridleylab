@@ -84,8 +84,9 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
               Wawasan AI Marketing &amp; Website SEO
             </h1>
             <p className="text-zinc-600 dark:text-zinc-400 text-base sm:text-lg leading-relaxed">
-              Panduan taktis penerapan AI untuk konten social media, efisiensi SOP
-              tim, dan pertumbuhan organik Website SEO untuk bisnis &amp; brand Anda.
+              Panduan taktis penerapan AI untuk konten Instagram &amp; TikTok,
+              efisiensi SOP tim, dan pertumbuhan organik Website SEO untuk bisnis
+              &amp; brand Anda.
             </p>
           </div>
 

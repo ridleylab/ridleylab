@@ -54,9 +54,9 @@ export default function ServicesHubPage() {
             <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed">
               Pilih skema yang paling sesuai untuk bisnis jasa, brand produk,
               UMKM, hingga B2B Anda — mulai dari belajar mandiri lewat video
-              modul, pendampingan 8x sesi (Google Meet atau tatap muka), hingga
-              pembuatan &amp; pengelolaan Website SEO AI-CMS di domain milik
-              perusahaan Anda.
+              modul, pendampingan 8x sesi AI konten Instagram &amp; TikTok (Google
+              Meet atau tatap muka), hingga pembuatan &amp; pengelolaan Website
+              SEO AI-CMS di domain milik perusahaan Anda.
             </p>
           </div>
         </Container>
