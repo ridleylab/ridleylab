@@ -67,7 +67,7 @@ export default function PortfolioContent({ items }: PortfolioContentProps) {
 
         <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
           <span className="text-xs font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mr-1">
-            Kategori:
+            Industri:
           </span>
           {["Semua", ...categories].map((cat) => {
             const active = activeCategory === cat;

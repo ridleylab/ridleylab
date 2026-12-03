@@ -22,6 +22,7 @@ import {
   togglePortfolioPublishAction,
 } from "@/app/(admin)/admin/portfolio/actions";
 import type { AdminPortfolioRecord, PortfolioKind } from "@/lib/portfolio";
+import { PORTFOLIO_INDUSTRY_OPTIONS } from "@/config/portfolio";
 import MediaPickerModal, {
   type MediaAssetItem,
 } from "@/components/admin/editor/media-picker-modal";
@@ -42,7 +43,8 @@ interface PortfolioFormState {
   type: PortfolioKind;
   name: string;
   slug: string;
-  category: string;
+  categorySelect: string;
+  customCategory: string;
   businessType: string;
   location: string;
   program: string;
@@ -59,6 +61,7 @@ interface PortfolioFormState {
 }
 
 const MAX_UPLOAD_BYTES = 4 * 1024 * 1024;
+const CUSTOM_INDUSTRY_VALUE = "__custom__";
 
 function toSlug(value: string): string {
   return value
@@ -78,7 +81,8 @@ function createEmptyForm(
     type,
     name: "",
     slug: "",
-    category: "",
+    categorySelect: "",
+    customCategory: "",
     businessType: "",
     location: "Indonesia",
     program:
@@ -99,12 +103,14 @@ function createEmptyForm(
 }
 
 function formFromRecord(record: AdminPortfolioRecord): PortfolioFormState {
+  const isPreset = PORTFOLIO_INDUSTRY_OPTIONS.includes(record.category);
   return {
     id: record.id,
     type: record.type,
     name: record.name,
     slug: record.slug,
-    category: record.category,
+    categorySelect: isPreset ? record.category : CUSTOM_INDUSTRY_VALUE,
+    customCategory: isPreset ? "" : record.category,
     businessType: record.businessType,
     location: record.location,
     program: record.program,
@@ -151,16 +157,6 @@ export default function PortfolioManager({
     () => initialItems.filter((item) => item.type === mode),
     [initialItems, mode]
   );
-
-  const categorySuggestions = useMemo(() => {
-    const cats = new Set<string>();
-    for (const item of modeItems) {
-      if (item.category) {
-        cats.add(item.category);
-      }
-    }
-    return Array.from(cats);
-  }, [modeItems]);
 
   const filteredItems = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -250,6 +246,23 @@ export default function PortfolioManager({
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
+    const resolvedCategory =
+      formState.categorySelect === CUSTOM_INDUSTRY_VALUE
+        ? formState.customCategory.trim()
+        : formState.categorySelect.trim();
+
+    if (resolvedCategory.length < 2) {
+      toast({
+        title: "Industri / Niche wajib diisi",
+        description:
+          formState.categorySelect === CUSTOM_INDUSTRY_VALUE
+            ? "Tuliskan nama industri / niche bisnis terlebih dahulu."
+            : "Pilih salah satu industri / niche dari daftar.",
+        variant: "error",
+      });
+      return;
+    }
+
     const highlights = formState.highlightsText
       .split(/\r?\n/)
       .map((line) => line.trim())
@@ -261,7 +274,7 @@ export default function PortfolioManager({
       type: formState.type,
       name: formState.name,
       slug: formState.slug || toSlug(formState.name),
-      category: formState.category,
+      category: resolvedCategory,
       businessType: formState.businessType,
       location: formState.location,
       program: formState.program,
@@ -638,34 +651,50 @@ export default function PortfolioManager({
                 htmlFor="pf-category"
                 className="block text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1.5"
               >
-                {formState.type === "mentoring"
-                  ? "Kategori Filter *"
-                  : "Industri / Niche *"}
+                Industri / Niche *
               </label>
-              <input
+              <select
                 id="pf-category"
-                type="text"
                 required
-                list="portfolio-category-suggestions"
-                value={formState.category}
-                onChange={(e) =>
+                value={formState.categorySelect}
+                onChange={(e) => {
+                  const value = e.target.value;
                   setFormState((prev) => ({
                     ...prev,
-                    category: e.target.value,
-                  }))
-                }
-                placeholder={
-                  formState.type === "mentoring"
-                    ? "Contoh: Jasa Bangun Rumah"
-                    : "Contoh: Kontraktor Arsitektur & Bangun Rumah"
-                }
-                className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-sm text-zinc-950 dark:text-zinc-50 outline-none focus:border-zinc-950 dark:focus:border-zinc-400"
-              />
-              <datalist id="portfolio-category-suggestions">
-                {categorySuggestions.map((cat) => (
-                  <option key={cat} value={cat} />
+                    categorySelect: value,
+                    customCategory:
+                      value === CUSTOM_INDUSTRY_VALUE ? prev.customCategory : "",
+                  }));
+                }}
+                className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-sm text-zinc-950 dark:text-zinc-50 outline-none focus:border-zinc-950 dark:focus:border-zinc-400 cursor-pointer"
+              >
+                <option value="">Pilih industri / niche...</option>
+                {PORTFOLIO_INDUSTRY_OPTIONS.map((industry) => (
+                  <option key={industry} value={industry}>
+                    {industry}
+                  </option>
                 ))}
-              </datalist>
+                <option value={CUSTOM_INDUSTRY_VALUE}>
+                  Lainnya (Tulis Sendiri...)
+                </option>
+              </select>
+
+              {formState.categorySelect === CUSTOM_INDUSTRY_VALUE && (
+                <input
+                  id="pf-category-custom"
+                  type="text"
+                  required
+                  value={formState.customCategory}
+                  onChange={(e) =>
+                    setFormState((prev) => ({
+                      ...prev,
+                      customCategory: e.target.value,
+                    }))
+                  }
+                  placeholder="Ketik industri / niche (misal: Desain Grafis, Les Privat, EO, MUA, Rental...)"
+                  className="mt-2 w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-sm text-zinc-950 dark:text-zinc-50 outline-none focus:border-zinc-950 dark:focus:border-zinc-400"
+                />
+              )}
             </div>
 
             <div>

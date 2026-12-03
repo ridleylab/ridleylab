@@ -1,3 +1,32 @@
+export const PORTFOLIO_INDUSTRY_OPTIONS: readonly string[] = [
+  "Jasa Bangun Rumah & Kontraktor",
+  "Arsitektur & Desain Interior",
+  "Properti & Real Estate",
+  "Konveksi, Garment & Apparel",
+  "Fashion & Brand Lokal",
+  "Skincare & Kosmetik",
+  "Klinik Kecantikan & Estetika",
+  "Klinik Kesehatan & Gigi",
+  "Salon, Barbershop & Spa",
+  "MUA & Wedding Organizer",
+  "Event Organizer (EO)",
+  "Fotografi, Videografi & Studio",
+  "Desain Grafis & Branding",
+  "Service Elektronik & Gadget",
+  "Otomotif, Bengkel & Detailing",
+  "Rental Mobil, Motor & Alat",
+  "Tour, Travel & Penginapan",
+  "Kuliner, Kafe & Catering",
+  "Kursus, Bimbel & Les Privat",
+  "Konsultan Bisnis, Hukum & Pajak",
+  "Digital Marketing & IT Agency",
+  "Percetakan, Packaging & Merchandise",
+  "Cleaning Service & Laundry",
+  "Logistik & Ekspedisi",
+  "B2B Manufaktur & Supplier",
+  "Personal Brand & Kreator",
+];
+
 export interface PortfolioItem {
   id: string;
   slug: string;
@@ -103,7 +132,7 @@ export const portfolioItems: PortfolioItem[] = [
     id: "5",
     slug: "brand-skincare-lokal",
     name: "Klien Brand Skincare Lokal",
-    category: "Brand Lokal & Klinik",
+    category: "Skincare & Kosmetik",
     businessType: "Brand Skincare Lokal",
     location: "Indonesia",
     program: "Workflow Tim Konten AI",

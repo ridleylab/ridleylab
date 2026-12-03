@@ -3,6 +3,16 @@ import { prisma } from "@/lib/db/prisma";
 import { portfolioItems, websitePortfolioItems } from "@/config/portfolio";
 
 export async function seedPortfolios() {
+  await prisma.portfolio.updateMany({
+    where: {
+      slug: "brand-skincare-lokal",
+      category: "Brand Lokal & Klinik",
+    },
+    data: {
+      category: "Skincare & Kosmetik",
+    },
+  });
+
   for (const [index, item] of portfolioItems.entries()) {
     await prisma.portfolio.upsert({
       where: { slug: item.slug },
