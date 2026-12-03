@@ -6,7 +6,8 @@ export const size = {
 };
 
 export const contentType = "image/png";
-export const alt = "RidleyLab - Pelatihan AI Social Media Marketing Bisnis Jasa";
+export const alt =
+  "RidleyLab - Pelatihan AI Social Media Marketing & Pembuatan Website SEO AI CMS";
 
 export default function OpenGraphImage() {
   return new ImageResponse(
@@ -20,7 +21,7 @@ export default function OpenGraphImage() {
           justifyContent: "space-between",
           backgroundColor: "#09090b",
           color: "#fafafa",
-          padding: "64px 72px",
+          padding: "56px 72px",
           fontFamily: "sans-serif",
           position: "relative",
         }}
@@ -95,35 +96,85 @@ export default function OpenGraphImage() {
           </div>
         </div>
 
-        {/* Main copy */}
+        {/* Main copy: 2 equal service pillars */}
         <div
           style={{
             display: "flex",
             flexDirection: "column",
-            gap: "22px",
-            maxWidth: "960px",
+            gap: "24px",
+            maxWidth: "1020px",
             position: "relative",
           }}
         >
           <div
             style={{
-              fontSize: "58px",
-              fontWeight: 700,
-              lineHeight: 1.12,
-              letterSpacing: "-0.03em",
-              color: "#ffffff",
+              display: "flex",
+              flexDirection: "column",
+              gap: "8px",
             }}
           >
-            Pelatihan AI Social Media Marketing Bisnis Jasa.
+            <div
+              style={{
+                display: "flex",
+                fontSize: "40px",
+                fontWeight: 700,
+                lineHeight: 1.15,
+                letterSpacing: "-0.025em",
+                color: "#ffffff",
+              }}
+            >
+              Pelatihan AI Social Media Marketing
+            </div>
+            <div
+              style={{
+                display: "flex",
+                fontSize: "21px",
+                color: "#a1a1aa",
+                lineHeight: 1.4,
+              }}
+            >
+              Online Course · Online Mentoring · Offline Mentoring
+            </div>
           </div>
+
           <div
             style={{
-              fontSize: "24px",
-              color: "#a1a1aa",
-              lineHeight: 1.4,
+              display: "flex",
+              width: "100%",
+              height: "1px",
+              backgroundColor: "rgba(255,255,255,0.12)",
+            }}
+          />
+
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              gap: "8px",
             }}
           >
-            Online Course · Online Mentoring · Offline Mentoring
+            <div
+              style={{
+                display: "flex",
+                fontSize: "40px",
+                fontWeight: 700,
+                lineHeight: 1.15,
+                letterSpacing: "-0.025em",
+                color: "#ffffff",
+              }}
+            >
+              Pembuatan &amp; Pengelolaan Website SEO AI-CMS
+            </div>
+            <div
+              style={{
+                display: "flex",
+                fontSize: "21px",
+                color: "#a1a1aa",
+                lineHeight: 1.4,
+              }}
+            >
+              Domain Sendiri · Technical SEO · Perawatan Bulanan
+            </div>
           </div>
         </div>
 
@@ -140,7 +191,7 @@ export default function OpenGraphImage() {
             position: "relative",
           }}
         >
-          <span>Sistem Konten, SOP Tim &amp; Alur Konversi Otomatis</span>
+          <span>Sistem Konten, SOP Tim &amp; Infrastruktur Website SEO Organik</span>
           <span style={{ color: "#ffffff", fontWeight: 600 }}>ridleylab.com</span>
         </div>
       </div>

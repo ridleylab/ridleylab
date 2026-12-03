@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useMemo, useRef, useState } from "react";
 import {
   CheckCircle2,
+  ChevronDown,
   Edit3,
   EyeOff,
   Globe,
@@ -653,31 +654,38 @@ export default function PortfolioManager({
               >
                 Industri / Niche *
               </label>
-              <select
-                id="pf-category"
-                required
-                value={formState.categorySelect}
-                onChange={(e) => {
-                  const value = e.target.value;
-                  setFormState((prev) => ({
-                    ...prev,
-                    categorySelect: value,
-                    customCategory:
-                      value === CUSTOM_INDUSTRY_VALUE ? prev.customCategory : "",
-                  }));
-                }}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-sm text-zinc-950 dark:text-zinc-50 outline-none focus:border-zinc-950 dark:focus:border-zinc-400 cursor-pointer"
-              >
-                <option value="">Pilih industri / niche...</option>
-                {PORTFOLIO_INDUSTRY_OPTIONS.map((industry) => (
-                  <option key={industry} value={industry}>
-                    {industry}
+              <div className="relative">
+                <select
+                  id="pf-category"
+                  required
+                  value={formState.categorySelect}
+                  onChange={(e) => {
+                    const value = e.target.value;
+                    setFormState((prev) => ({
+                      ...prev,
+                      categorySelect: value,
+                      customCategory:
+                        value === CUSTOM_INDUSTRY_VALUE ? prev.customCategory : "",
+                    }));
+                  }}
+                  className="w-full appearance-none pl-3.5 pr-10 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-sm text-zinc-950 dark:text-zinc-50 outline-none focus:border-zinc-950 dark:focus:border-zinc-400 cursor-pointer"
+                >
+                  <option value="">Pilih industri / niche...</option>
+                  {PORTFOLIO_INDUSTRY_OPTIONS.map((industry) => (
+                    <option key={industry} value={industry}>
+                      {industry}
+                    </option>
+                  ))}
+                  <option value={CUSTOM_INDUSTRY_VALUE}>
+                    Lainnya (Tulis Sendiri...)
                   </option>
-                ))}
-                <option value={CUSTOM_INDUSTRY_VALUE}>
-                  Lainnya (Tulis Sendiri...)
-                </option>
-              </select>
+                </select>
+                <ChevronDown
+                  size={15}
+                  aria-hidden="true"
+                  className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-zinc-400"
+                />
+              </div>
 
               {formState.categorySelect === CUSTOM_INDUSTRY_VALUE && (
                 <input
