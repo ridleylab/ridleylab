@@ -26,9 +26,9 @@ export const locations: LocationItem[] = [
       "Pelatihan AI Social Media Marketing & Offline Mentoring langsung di Yogyakarta untuk bisnis jasa, brand produk, klinik, dan UMKM bersama RidleyLab.",
     heroHeadline: "Pelatihan AI Social Media Marketing Bisnis & Brand di Yogyakarta",
     heroSubheadline:
-      "Pendampingan tatap muka langsung dari basecamp RidleyLab di Sleman, DIY — bangun sistem konten AI dan funnel konten penarik leads bersama tim Anda tanpa biaya akomodasi.",
+      "Pendampingan tatap muka langsung dari basecamp RidleyLab di Sleman, DIY. Bangun sistem konten AI dan funnel konten penarik leads bersama tim Anda tanpa biaya akomodasi.",
     localContext:
-      "Ekosistem bisnis & brand di Yogyakarta—mulai dari jasa bangun rumah/interior, klinik kecantikan, hospitality, hingga brand produk lokal—punya persaingan konten organik yang makin ketat sementara biaya SDM kreatif terus naik. Tim kecil di Jogja membutuhkan workflow AI yang ringan tapi konsisten mengubah views menjadi chat WhatsApp.",
+      "Ekosistem bisnis & brand di Yogyakarta (mulai dari jasa bangun rumah/interior, klinik kecantikan, hospitality, hingga brand produk lokal) punya persaingan konten organik yang makin ketat sementara biaya SDM kreatif terus naik. Tim kecil di Jogja membutuhkan workflow AI yang ringan tapi konsisten mengubah views menjadi chat WhatsApp.",
     targetIndustries: [
       "Jasa Arsitektur, Interior & Kontraktor",
       "Klinik Kecantikan & Kesehatan",
@@ -71,7 +71,7 @@ export const locations: LocationItem[] = [
       "Pelatihan AI Social Media Marketing untuk bisnis & brand (jasa, konveksi, retail, dan B2B) di Jakarta via Online Mentoring Google Meet atau In-House Workshop RidleyLab.",
     heroHeadline: "Pelatihan AI Social Media Marketing Bisnis & Brand di Jakarta",
     heroSubheadline:
-      "Tingkatkan output konten dan kecepatan respon tim tanpa menambah headcount mahal di Jakarta — tersedia Online Mentoring via Google Meet dan opsi In-House Workshop.",
+      "Tingkatkan output konten dan kecepatan respon tim tanpa menambah headcount mahal di Jakarta, tersedia lewat Online Mentoring via Google Meet maupun In-House Workshop.",
     localContext:
       "Bisnis & brand di Jakarta dan Jabodetabek menghadapi biaya iklan berbayar (Ads) yang tinggi serta ekspektasi respon calon klien B2B maupun B2C yang sangat cepat. Mengandalkan produksi konten serba manual membuat tim agency, brand lokal, konveksi, hingga jasa profesional tertinggal dari kompetitor yang sudah mengintegrasikan AI ke pipeline harian.",
     targetIndustries: [
@@ -93,7 +93,7 @@ export const locations: LocationItem[] = [
       {
         question: "Apakah Online Mentoring efektif untuk tim konveksi atau B2B Jakarta?",
         answer:
-          "Sangat efektif. Seluruh 8 bab materi—mulai dari riset angle, prompt scripting, SOP produksi, hingga optimasi profil & funnel CTA konten—dipraktekkan langsung lewat share screen dan evaluasi mingguan.",
+          "Sangat efektif. Seluruh 8 bab materi, mulai dari riset angle, prompt scripting, SOP produksi, hingga optimasi profil & funnel CTA konten, dipraktekkan langsung lewat share screen dan evaluasi mingguan.",
       },
       {
         question: "Apakah sudah ada portofolio klien dari Jakarta?",
@@ -118,7 +118,7 @@ export const locations: LocationItem[] = [
     heroSubheadline:
       "Percepat riset visual, skrip video pendek, dan SOP produksi serta distribusi konten agar bisnis & brand kreatif Bandung tetap unggul di tengah ketatnya persaingan konten.",
     localContext:
-      "Bandung dikenal sebagai kota kreatif dengan standar selera visual dan storytelling yang tinggi—mulai dari brand fashion, studio jasa kreatif, wedding/event, hingga kuliner. Tantangan terbesar pelaku usaha Bandung bukan kurang ide, melainkan konsistensi produksi di berbagai platform tanpa membuat tim kreatif kelelahan (burnout).",
+      "Bandung dikenal sebagai kota kreatif dengan standar selera visual dan storytelling yang tinggi, mulai dari brand fashion, studio jasa kreatif, wedding/event, hingga kuliner. Tantangan terbesar pelaku usaha Bandung bukan kurang ide, melainkan konsistensi produksi di berbagai platform tanpa membuat tim kreatif kelelahan (burnout).",
     targetIndustries: [
       "Studio Kreatif, Fotografi & Wedding",
       "Fashion Lokal & Jasa Produksi",
@@ -133,7 +133,7 @@ export const locations: LocationItem[] = [
       {
         question: "Apakah AI tidak membuat konten brand Bandung terasa kaku atau generik?",
         answer:
-          "Tidak, karena RidleyLab melatih tim Anda menyusun brand voice prompt dan struktur storytelling khusus sesuai karakter brand Anda—AI mempercepat riset dan kerangka, sentuhan kreatif tim tetap dominan.",
+          "Tidak, karena RidleyLab melatih tim Anda menyusun brand voice prompt dan struktur storytelling khusus sesuai karakter brand Anda. AI mempercepat riset dan kerangka, sementara sentuhan kreatif tim tetap dominan.",
       },
       {
         question: "Program mana yang paling cocok untuk bisnis & brand di Bandung?",
@@ -161,9 +161,9 @@ export const locations: LocationItem[] = [
       "Pelatihan AI Social Media Marketing & penyusunan SOP tim konten untuk bisnis & brand (jasa, properti, retail, dan distributor) di Semarang bersama RidleyLab.",
     heroHeadline: "Pelatihan AI Social Media Marketing Bisnis & Brand di Semarang",
     heroSubheadline:
-      "Bangun sistem akuisisi organik yang rapi dari Semarang tanpa bergantung pada owner — pendampingan langsung via Google Meet atau workshop tatap muka.",
+      "Bangun sistem akuisisi organik yang rapi dari Semarang tanpa bergantung pada owner, lewat pendampingan langsung via Google Meet atau workshop tatap muka.",
     localContext:
-      "Sebagai pusat perdagangan dan jasa di Jawa Tengah, banyak bisnis di Semarang—seperti jasa logistik, properti, kontraktor, dan layanan kesehatan—masih mengandalkan referensi mulut ke mulut atau bergantung pada keputusan teknis owner. Dengan SOP konten dan AI workflow yang tepat, tim internal bisa menjalankan mesin leads harian secara mandiri.",
+      "Sebagai pusat perdagangan dan jasa di Jawa Tengah, banyak bisnis di Semarang (seperti jasa logistik, properti, kontraktor, dan layanan kesehatan) masih mengandalkan referensi mulut ke mulut atau bergantung pada keputusan teknis owner. Dengan SOP konten dan AI workflow yang tepat, tim internal bisa menjalankan mesin leads harian secara mandiri.",
     targetIndustries: [
       "Jasa Properti, Kontraktor & Interior",
       "Distribusi, Logistik & Jasa B2B",
@@ -208,7 +208,7 @@ export const locations: LocationItem[] = [
     heroSubheadline:
       "Skalakan kapasitas tim marketing bisnis & brand Anda di Surabaya dengan SOP berbasis AI dan sistem konversi yang terukur lewat 8x sesi intensif.",
     localContext:
-      "Pasar bisnis di Surabaya dan Jawa Timur bagian timur sangat berorientasi pada kecepatan eksekusi, angka ROI, dan skalabilitas operasional. Perusahaan jasa teknis, klinik, distributor, hingga jasa korporat di Surabaya memerlukan sistem konten yang bukan sekadar mengejar viral, melainkan menghasilkan pipeline inquiry yang terukur setiap minggu.",
+      "Pasar bisnis di Surabaya dan Jawa Timur bagian timur sangat berorientasi pada kecepatan eksekusi, angka ROI, dan skalabilitas operasional. Perusahaan jasa teknis, klinik, distributor, hingga jasa korporat di Surabaya memerlukan sistem konten yang tidak hanya mengejar viral, tapi menghasilkan pipeline inquiry yang terukur setiap minggu.",
     targetIndustries: [
       "Jasa Teknis, Engineering & B2B",
       "Klinik Medis, Estetika & Konsultan",
@@ -278,7 +278,7 @@ export const locations: LocationItem[] = [
       {
         question: "Apakah materi Online Mentoring Malang sama dengan Offline Mentoring Jogja?",
         answer:
-          "Ya, 100% sama dalam kedalaman bab, praktek langsung, penyusunan SOP, dan evaluasi — hanya format pertemuannya yang dilaksanakan secara live lewat Google Meet.",
+          "Ya, 100% sama dalam kedalaman bab, praktek langsung, penyusunan SOP, dan evaluasi. Bedanya hanya format pertemuannya dilaksanakan secara live lewat Google Meet.",
       },
       {
         question: "Bagaimana cara konsultasi sebelum memilih program di Malang?",

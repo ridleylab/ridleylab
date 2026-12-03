@@ -23,7 +23,7 @@ export default function HomeHero() {
 
             <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-xl mb-8">
               Mengajarkan tim Anda cara pakai AI untuk riset konten, menulis skrip,
-              dan membangun funnel penarik leads di Instagram &amp; TikTok — untuk
+              dan membangun funnel penarik leads di Instagram &amp; TikTok untuk
               bisnis jasa, brand produk, UMKM, hingga B2B. Tersedia juga layanan
               terpisah pembuatan &amp; pengelolaan Website SEO AI-CMS untuk
               mendatangkan prospek organik dari Google.
@@ -73,7 +73,7 @@ export default function HomeHero() {
             </div>
           </div>
 
-          {/* RIGHT — Editorial Workshop Photography */}
+          {/* RIGHT: Editorial Workshop Photography */}
           <div className="lg:col-span-6">
             <div className="relative w-full max-w-[480px] mx-auto lg:ml-auto aspect-square rounded-3xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 shadow-xl">
               <Image

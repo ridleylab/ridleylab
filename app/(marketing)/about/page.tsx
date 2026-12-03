@@ -101,8 +101,8 @@ export default function AboutPage() {
                 Banyak bisnis punya target pertumbuhan besar, namun lupa bahwa
                 target tersebut membutuhkan operasional konten yang cepat dan
                 rapi. Di era digital saat ini, adaptasi terhadap Artificial
-                Intelligence (AI) bukan sekadar tren, melainkan fondasi efisiensi
-                tim.
+                Intelligence (AI) bukan hanya tren sementara, tapi sudah jadi
+                fondasi efisiensi tim.
               </p>
               <p className="text-zinc-600 dark:text-zinc-400 mb-8 leading-relaxed text-sm sm:text-base">
                 {siteConfig.name} hadir dengan dua pilar terintegrasi: melatih tim

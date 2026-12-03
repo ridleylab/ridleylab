@@ -35,7 +35,7 @@ export default function MentoringHowWeWork() {
       <Container size="xl">
         <div className="text-center max-w-3xl mx-auto mb-14">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white mb-5 leading-tight">
-            Bukan Sekadar Pelatihan. Ini Transformasi Tim Anda dengan AI.
+            Bukan Cuma Pelatihan, Tapi Langsung Praktek Bersama Tim Anda.
           </h2>
           <p className="text-zinc-400 text-sm sm:text-base leading-relaxed">
             Kami turun mendampingi bisnis Anda membangun workflow AI yang

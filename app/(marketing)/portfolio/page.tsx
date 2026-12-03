@@ -84,7 +84,7 @@ export default async function PortfolioPage() {
               Ingin Hasil yang Terukur Seperti Portofolio di Atas?
             </h2>
             <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto mb-7 leading-relaxed">
-              Diskusikan kebutuhan tim Anda sekarang — mulai dari Offline atau
+              Diskusikan kebutuhan tim Anda sekarang, mulai dari Offline atau
               Online Mentoring AI Social Media hingga pembangunan Website SEO &amp;
               AI CMS di domain bisnis Anda.
             </p>

@@ -40,7 +40,7 @@ export default function CourseSolution() {
             Landing Page
           </h2>
           <p className="text-zinc-400 text-sm sm:text-base leading-relaxed">
-            Bukan sekadar mengejar video viral, tetapi menyambungkan empat pilar
+            Tidak hanya mengejar video viral, tapi menyambungkan empat pilar
             utama agar perhatian audiens berubah menjadi inquiry bisnis.
           </p>
         </div>

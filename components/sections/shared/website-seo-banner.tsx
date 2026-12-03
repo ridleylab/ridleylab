@@ -33,7 +33,7 @@ export default function WebsiteSeoBanner({
           <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed mb-5 max-w-2xl">
             {websiteSeoService.tagline}{" "}
             {compact
-              ? "Banyak peserta mentoring juga merapikan website mereka yang belum terstruktur SEO—mulai dari metadata, Schema.org, Google Business Profile, hingga CMS berbasis AI."
+              ? "Banyak peserta mentoring juga sekalian merapikan website mereka yang belum terstruktur SEO, mulai dari metadata, Schema.org, Google Business Profile, hingga CMS berbasis AI."
               : "Layanan terpisah dari pelatihan media sosial: kami bangun dan kelola website berfondasi Technical SEO, Schema.org, Local SEO dasar, serta CMS berbasis AI langsung di domain perusahaan Anda."}
           </p>
 

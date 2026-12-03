@@ -277,7 +277,7 @@ export default function WebsiteSeoCmsDemo() {
           <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
             Lihat bagaimana tim Anda nantinya membuat draf artikel SEO, menguji
             tampilan judul di Google lewat Live SERP Preview, dan mengelola
-            konten — ringan, bersih, dan langsung di domain bisnis Anda.
+            konten dengan ringan, bersih, serta langsung di domain bisnis Anda.
           </p>
         </div>
 

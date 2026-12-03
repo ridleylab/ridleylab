@@ -13,6 +13,19 @@ export async function seedPortfolios() {
     },
   });
 
+  await prisma.portfolio.updateMany({
+    where: {
+      slug: "bisnis-jasa-interior",
+      details: {
+        contains: "sekadar",
+      },
+    },
+    data: {
+      details:
+        "Perbaikan sudut pandang konten edukasi desain interior agar tidak hanya menampilkan foto, tapi memancing calon klien bertanya estimasi biaya dan jadwal survei via WhatsApp.",
+    },
+  });
+
   for (const [index, item] of portfolioItems.entries()) {
     await prisma.portfolio.upsert({
       where: { slug: item.slug },

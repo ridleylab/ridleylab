@@ -569,7 +569,7 @@ export function getPortfolioSchemaGraph(
           "@type": "CreativeWork",
           "@id": `${pageUrl}#${item.slug}`,
           name: item.resultMetric
-            ? `${item.name} — ${item.resultMetric}`
+            ? `${item.name} (${item.resultMetric})`
             : item.name,
           description: item.mentoringDetails,
           image: toAbsoluteUrl(item.image),

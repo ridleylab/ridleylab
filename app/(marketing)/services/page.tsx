@@ -53,10 +53,10 @@ export default function ServicesHubPage() {
             </h1>
             <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed">
               Pilih skema yang paling sesuai untuk bisnis jasa, brand produk,
-              UMKM, hingga B2B Anda — mulai dari belajar mandiri lewat video
-              modul, pendampingan 8x sesi AI konten Instagram &amp; TikTok (Google
-              Meet atau tatap muka), hingga pembuatan &amp; pengelolaan Website
-              SEO AI-CMS di domain milik perusahaan Anda.
+              UMKM, hingga B2B Anda. Tersedia program belajar mandiri lewat
+              video modul, pendampingan 8x sesi AI konten Instagram &amp; TikTok
+              (Google Meet atau tatap muka), hingga pembuatan &amp; pengelolaan
+              Website SEO AI-CMS di domain milik perusahaan Anda.
             </p>
           </div>
         </Container>
@@ -175,9 +175,9 @@ export default function ServicesHubPage() {
               Perbandingan Detail Program
             </h2>
             <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400">
-              Materi inti Online Mentoring dan Offline Mentoring sama — yang
-              membedakan hanya format pertemuan via Google Meet atau tatap muka
-              di lokasi.
+              Materi inti Online Mentoring dan Offline Mentoring sama persis.
+              Perbedaannya hanya pada format pertemuan, apakah via Google Meet
+              atau tatap muka langsung di lokasi.
             </p>
           </div>
 

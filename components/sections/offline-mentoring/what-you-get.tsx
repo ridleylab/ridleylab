@@ -23,7 +23,7 @@ const items = [
   {
     icon: Laptop,
     title: "Praktek AI Bersama",
-    desc: "Kami pandu tim Anda mengoperasikan AI langsung, bukan sekadar memberi materi.",
+    desc: "Kami pandu tim Anda mengoperasikan AI langsung, tidak hanya memberi materi.",
   },
   {
     icon: Workflow,
@@ -106,7 +106,7 @@ export default function MentoringWhatYouGet() {
               </div>
               <div>
                 <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                  Bukan Sekadar Materi
+                  Bukan Cuma Materi
                 </p>
                 <p className="font-semibold text-sm text-zinc-950 dark:text-zinc-50">
                   Sistem siap dijalankan oleh tim Anda

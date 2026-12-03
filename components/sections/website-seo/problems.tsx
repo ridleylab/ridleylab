@@ -57,9 +57,9 @@ export default function WebsiteSeoProblems() {
             Kenapa Banyak Website Bisnis &amp; Brand Sepi Leads Organik?
           </h2>
           <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
-            Dari audit langsung terhadap website berbagai bisnis &amp; brand—mulai dari
-            agen properti, kontraktor, brand lokal, hingga vendor B2B—enam celah berikut
-            hampir selalu muncul bersamaan.
+            Dari audit langsung terhadap website berbagai bisnis &amp; brand (mulai
+            dari agen properti, kontraktor, brand lokal, hingga vendor B2B), enam
+            celah berikut hampir selalu muncul bersamaan.
           </p>
         </div>
 

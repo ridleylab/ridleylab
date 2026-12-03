@@ -39,7 +39,7 @@ export default function WebsiteSeoHero() {
             <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-2xl mb-8">
               Kami membangun website cepat di domain milik perusahaan Anda
               dengan fondasi Technical SEO, Schema.org, setup Local SEO dasar
-              (Google Business Profile), dan CMS berbasis AI — lalu merawat
+              (Google Business Profile), dan CMS berbasis AI, lalu merawat
               kesehatannya setiap bulan agar siap menangkap pencarian Google dan
               AI Search.
             </p>
@@ -83,7 +83,7 @@ export default function WebsiteSeoHero() {
             </div>
           </div>
 
-          {/* RIGHT — Monochrome AI-SEO Architecture Preview */}
+          {/* RIGHT: Monochrome AI-SEO Architecture Preview */}
           <div className="min-w-0 lg:col-span-5">
             <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/70 p-6 sm:p-7 shadow-xl space-y-5">
               <div className="flex items-center justify-between gap-2 pb-4 border-b border-zinc-200 dark:border-zinc-800">

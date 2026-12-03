@@ -53,7 +53,7 @@ export default function OnlineMentoringHero() {
               </span>
               ) untuk tim bisnis &amp; brand di seluruh Indonesia. Bab materi, setup
               SOP, prompt AI, hingga optimasi profil &amp; funnel konten sama persis dengan
-              Offline Mentoring — tanpa biaya akomodasi ke luar kota.
+              Offline Mentoring, tanpa biaya akomodasi ke luar kota.
             </p>
 
             <div className="grid sm:grid-cols-2 gap-3 mb-8">
@@ -97,7 +97,7 @@ export default function OnlineMentoringHero() {
             </p>
           </div>
 
-          {/* RIGHT — Monochrome Google Meet Session Preview UI */}
+          {/* RIGHT: Monochrome Google Meet Session Preview UI */}
           <div className="min-w-0 lg:col-span-6">
             <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-zinc-950 text-zinc-100 p-5 sm:p-6 shadow-2xl">
               {/* Top Call Bar */}

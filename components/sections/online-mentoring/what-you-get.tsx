@@ -61,7 +61,7 @@ export default function OnlineMentoringWhatYouGet() {
             Semua yang Tim Anda Dapatkan di Online Mentoring
           </h2>
           <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
-            Output akhir kami bukan sekadar tim paham teori AI, tetapi tim
+            Target akhir kami bukan hanya tim paham teori AI, tapi tim
             punya SOP nyata dan skrip kerja yang bisa diulang setiap minggu.
           </p>
         </div>

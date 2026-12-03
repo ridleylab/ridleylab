@@ -55,7 +55,7 @@ export default function HomeProof() {
             Hasil Nyata dari Bisnis &amp; Brand Setelah Mengikuti Pelatihan AI Kami
           </h2>
           <p className="text-zinc-600 dark:text-zinc-400 text-base sm:text-lg leading-relaxed">
-            Bukan sekadar konsep. Sistem kerja ini sudah dipakai untuk
+            Bukan cuma konsep. Sistem kerja ini sudah dipakai untuk
             menghasilkan leads, meningkatkan chat masuk, dan mempercepat eksekusi
             tim di berbagai niche bisnis.
           </p>

@@ -110,7 +110,7 @@ export const portfolioItems: PortfolioItem[] = [
       "Bukti peningkatan chat WhatsApp masuk 3x lipat dalam 50 hari pada klien jasa interior RidleyLab",
     resultMetric: "Chat masuk naik 3x lipat / 50 hari",
     mentoringDetails:
-      "Perbaikan sudut pandang konten edukasi desain interior agar tidak sekadar showcase foto, melainkan memancing calon klien bertanya estimasi biaya dan jadwal survei via WhatsApp.",
+      "Perbaikan sudut pandang konten edukasi desain interior agar tidak hanya menampilkan foto, tapi memancing calon klien bertanya estimasi biaya dan jadwal survei via WhatsApp.",
     highlights: [
       "Riset pain point calon pemilik rumah dengan prompt AI",
       "Format video hook masalah-solusi dengan CTA survei lokasi",

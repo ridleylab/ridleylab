@@ -39,7 +39,7 @@ export default function CourseWhatYouGet() {
             Semua yang Dibutuhkan untuk Membangun Tim Marketing Berbasis AI
           </h2>
           <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
-            Bukan sekadar teori konten, melainkan panduan operasional yang
+            Bukan cuma teori konten, tapi panduan operasional yang
             membuat bisnis bergerak lebih cepat dan rapi.
           </p>
         </div>

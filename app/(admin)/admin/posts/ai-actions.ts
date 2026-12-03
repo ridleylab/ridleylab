@@ -165,6 +165,7 @@ TEKS ASLI:
 ${parsed.data.selectedText}
 
 Ketentuan keluaran:
+- Gunakan bahasa Indonesia yang natural dan manusiawi: HINDARI tanda pisah em dash (—) serta kata "sekadar" / "bukan sekadar X, melainkan Y".
 - Kembalikan HANYA teks/HTML hasil revisi yang siap dimasukkan ke editor Tiptap (gunakan <p>, <ul>, <li>, <strong> jika membuat daftar poin; jika hanya satu paragraf cukup teks langsung).
 - Jangan bungkus dalam backticks markdown atau kata pengantar tambahan.`;
 
@@ -233,7 +234,8 @@ Ketentuan Kualitas & Struktur (WAJIB DIPATUHI):
 5. Gunakan daftar poin (<ul><li> atau <ol><li>) dan penebalan (<strong>) agar artikel nyaman dipindai pembaca.
 6. JANGAN masukkan bagian FAQ ke dalam "content" HTML. Sebagai gantinya, susun tepat 3 tanya-jawab ringkas dan praktis di field JSON "faqs" (yang otomatis dirender sebagai Accordion FAQ + Schema FAQPage).
 ${ctaInstruction}
-8. Kembalikan HTML bersih (<p>, <h2>, <h3>, <ul>, <ol>, <li>, <strong>, <blockquote>, <a>) TANPA markdown dan TANPA backticks.
+8. Gunakan bahasa Indonesia yang natural dan manusiawi: HINDARI tanda pisah em dash (—) dan kata klise "sekadar" atau pola "bukan sekadar X, melainkan Y". Gunakan tanda koma, titik, atau kalimat lugas.
+9. Kembalikan HTML bersih (<p>, <h2>, <h3>, <ul>, <ol>, <li>, <strong>, <blockquote>, <a>) TANPA markdown dan TANPA backticks.
 
 Format respons HARUS berupa JSON murni persis dengan key berikut:
 {

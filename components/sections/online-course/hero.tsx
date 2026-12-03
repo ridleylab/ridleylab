@@ -40,7 +40,7 @@ export default function CourseHero() {
 
             <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-xl mb-8">
               Belajar mandiri cara memakai AI untuk riset pasar, menulis skrip
-              konten, dan membangun alur konversi yang rapi — lengkap dengan
+              konten, dan membangun alur konversi yang rapi, lengkap dengan
               template prompt dan SOP dasar tim konten. Investasi{" "}
               <span className="font-semibold text-zinc-950 dark:text-zinc-100">
                 {program.priceFormatted}
@@ -75,7 +75,7 @@ export default function CourseHero() {
             </div>
           </div>
 
-          {/* RIGHT — Monochrome UI Curriculum Preview */}
+          {/* RIGHT: Monochrome UI Curriculum Preview */}
           <div className="min-w-0 lg:col-span-6">
             <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/90 p-5 sm:p-7 shadow-xl">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200 dark:border-zinc-800 pb-4 mb-5">

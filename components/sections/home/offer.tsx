@@ -36,9 +36,9 @@ export default function HomeOffer() {
             Program Pelatihan AI Marketing
           </h2>
           <p className="text-zinc-600 dark:text-zinc-400 text-base sm:text-lg leading-relaxed">
-            Pilih format belajar yang paling sesuai dengan tahap tim Anda —
-            mandiri lewat Online Course, pendampingan live via Google Meet, atau
-            workshop tatap muka.
+            Pilih format belajar yang sesuai dengan kebutuhan dan kesiapan tim
+            Anda, mulai dari belajar mandiri lewat Online Course, pendampingan
+            live via Google Meet, hingga workshop tatap muka.
           </p>
         </div>
 

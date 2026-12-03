@@ -39,7 +39,7 @@ export default function HomeSolution() {
             Pelatihan AI Praktis untuk Tim Marketing Anda
           </h2>
           <p className="text-zinc-600 dark:text-zinc-400 text-base sm:text-lg leading-relaxed">
-            Bukan sekadar teori prompt umum. Kami melatih tim Anda memakai AI
+            Bukan cuma teori prompt umum. Kami melatih tim Anda memakai AI
             untuk mempercepat produksi konten, merapikan workflow, dan
             meningkatkan konversi leads.
           </p>
