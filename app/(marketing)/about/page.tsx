@@ -25,7 +25,7 @@ import { Section } from "@/components/ui/section";
 
 export const metadata: Metadata = buildMetadata({
   title: `Tentang ${siteConfig.name} & Founder`,
-  description: `Pelajari lebih lanjut tentang misi ${siteConfig.name} dan founder ${siteConfig.founder.name} dalam membantu bisnis jasa membangun sistem konten dan alur konversi otomatis berbasis AI.`,
+  description: `Pelajari lebih lanjut tentang misi ${siteConfig.name} dan founder ${siteConfig.founder.name} dalam membantu bisnis & brand membangun sistem konten AI dan infrastruktur Website SEO AI-CMS.`,
   path: "/about",
 });
 
@@ -78,9 +78,16 @@ export default function AboutPage() {
               Tentang {siteConfig.name}
             </h1>
             <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed">
-              Platform Pelatihan AI Social Media Marketing untuk membantu bisnis
-              jasa beradaptasi, membangun sistem konten yang kuat, dan
-              menciptakan alur konversi terukur berbasis AI.
+              Partner pertumbuhan organik untuk bisnis &amp; brand (jasa, produk
+              lokal, UMKM, hingga B2B) melalui{" "}
+              <strong className="font-semibold text-zinc-950 dark:text-zinc-100">
+                Pelatihan AI Social Media Marketing
+              </strong>{" "}
+              serta{" "}
+              <strong className="font-semibold text-zinc-950 dark:text-zinc-100">
+                Pembuatan &amp; Pengelolaan Website SEO AI-CMS
+              </strong>
+              .
             </p>
           </div>
 
@@ -98,10 +105,11 @@ export default function AboutPage() {
                 tim.
               </p>
               <p className="text-zinc-600 dark:text-zinc-400 mb-8 leading-relaxed text-sm sm:text-base">
-                {siteConfig.name} hadir mengajarkan tim Anda cara memakai AI
-                secara taktis — mulai dari riset angle konten, penulisan skrip,
-                hingga optimasi profil, bio, dan struktur CTA penarik leads
-                dengan latihan berbasis kasus nyata.
+                {siteConfig.name} hadir dengan dua pilar terintegrasi: melatih tim
+                Anda menguasai AI untuk konten &amp; funnel media sosial, serta
+                membangun dan mengelola Website SEO AI-CMS di domain perusahaan
+                sendiri agar bisnis Anda mudah ditemukan di media sosial maupun
+                Google.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-3.5">
@@ -171,7 +179,8 @@ export default function AboutPage() {
                   <p>
                     Saya mendirikan {siteConfig.name} dengan satu keyakinan:
                     teknologi AI harus bisa diakses dan diterapkan secara
-                    praktis oleh bisnis jasa yang ingin berkembang lebih cepat.
+                    praktis oleh bisnis &amp; brand yang ingin berkembang lebih
+                    cepat.
                   </p>
                   <p>
                     Pengalaman lapangan menunjukkan bahwa kendala terbesar
@@ -180,9 +189,10 @@ export default function AboutPage() {
                     terdokumentasi untuk tim.
                   </p>
                   <p>
-                    Melalui kurikulum kursus dan <em>mentoring</em> langsung di{" "}
-                    {siteConfig.name}, fokus kami membantu tim Anda menjadikan AI
-                    sebagai bagian nyata dari operasional marketing sehari-hari.
+                    Melalui kursus, <em>mentoring</em> tim, dan layanan Website SEO
+                    AI-CMS di {siteConfig.name}, fokus kami membantu bisnis Anda
+                    menjadikan AI dan aset pencarian organik sebagai mesin
+                    pertumbuhan sehari-hari.
                   </p>
                 </div>
 

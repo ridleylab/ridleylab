@@ -13,7 +13,7 @@ const problems = [
     icon: FileText,
     title: "Tim bingung cara menulis script yang menarik",
     detail:
-      "Hook video kurang menggigit dan narasi belum mengarah pada ketertarikan calon klien bisnis jasa.",
+      "Hook video kurang menggigit dan narasi belum mengarah pada ketertarikan calon pelanggan bisnis & brand.",
   },
   {
     icon: RefreshCw,

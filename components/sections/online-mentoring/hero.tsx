@@ -51,7 +51,7 @@ export default function OnlineMentoringHero() {
               <span className="font-semibold text-zinc-950 dark:text-zinc-100">
                 {program.priceFormatted} {program.priceUnit}
               </span>
-              ) untuk tim bisnis jasa di seluruh Indonesia. Bab materi, setup
+              ) untuk tim bisnis &amp; brand di seluruh Indonesia. Bab materi, setup
               SOP, prompt AI, hingga optimasi profil &amp; funnel konten sama persis dengan
               Offline Mentoring — tanpa biaya akomodasi ke luar kota.
             </p>
@@ -109,7 +109,7 @@ export default function OnlineMentoringHero() {
                   </span>
                 </div>
                 <span className="text-[11px] text-zinc-400 font-medium">
-                  Privat Tim Bisnis Jasa
+                  Privat Tim Bisnis &amp; Brand
                 </span>
               </div>
 

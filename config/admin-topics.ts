@@ -65,7 +65,7 @@ export const topicCategories: TopicCategoryGroup[] = [
     name: "Content System",
     topics: [
       "Cara Menemukan Ide Konten yang Tidak Pernah Habis (Content Pillars)",
-      "Pentingnya Storytelling dalam Pembuatan Konten Bisnis Jasa",
+      "Pentingnya Storytelling dalam Pembuatan Konten Bisnis & Brand",
       "Cara Membuat Content Calendar Selama 1 Bulan Penuh dalam Sehari",
       "Repurposing Konten: Cara Memaksimalkan Satu Ide untuk 5 Platform",
       "Membangun Brand Voice yang Unik dan Mudah Diingat Konsumen",
@@ -124,11 +124,11 @@ export const topicCategories: TopicCategoryGroup[] = [
     name: "Website SEO & Local SEO",
     defaultCta: "websiteSeo",
     topics: [
-      "Checklist Audit SEO Website Bisnis Jasa: Dari Metadata hingga PageSpeed",
+      "Checklist Audit SEO Website Bisnis & Brand: Dari Metadata hingga PageSpeed",
       "Kenapa Website Company Profile Statis Sering Sepi Leads Organik?",
       "Cara Mengisi Meta Title dan Meta Description agar CTR di Google Naik",
-      "Memahami Schema.org JSON-LD dan Pengaruhnya untuk Website Bisnis Jasa",
-      "Pentingnya Schema LocalBusiness untuk Bisnis Jasa di Yogyakarta & Indonesia",
+      "Memahami Schema.org JSON-LD dan Pengaruhnya untuk Website Bisnis & Brand",
+      "Pentingnya Schema LocalBusiness untuk Bisnis di Yogyakarta & Indonesia",
       "Cara Optimasi Google Business Profile agar Konsisten Muncul di Maps",
       "Kesalahan Fatal NAP (Name, Address, Phone) yang Menghambat Local SEO",
       "Cara Menautkan Website dan Google Business Profile Pakai Parameter UTM",

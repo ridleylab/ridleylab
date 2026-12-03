@@ -17,9 +17,9 @@ export default function HomeCTA() {
         </h2>
 
         <p className="text-base sm:text-lg text-zinc-400 max-w-2xl mx-auto mb-10 leading-relaxed">
-          Setiap minggu tanpa sistem kerja berbasis AI membuat produksi konten
-          tetap berat di owner dan tim tertinggal dari kompetitor yang bergerak
-          lebih cepat.
+          Setiap minggu tanpa sistem kerja berbasis AI dan aset SEO organik
+          membuat produksi konten tetap berat di owner dan tim tertinggal dari
+          kompetitor yang bergerak lebih cepat.
         </p>
 
         <div className="flex flex-col sm:flex-row gap-3.5 justify-center mb-12">
@@ -48,7 +48,7 @@ export default function HomeCTA() {
           </div>
           <div className="flex items-center justify-center gap-2">
             <Users size={16} className="text-zinc-300" />
-            <span>Untuk Owner &amp; Tim Bisnis Jasa</span>
+            <span>Untuk Owner &amp; Tim Bisnis &amp; Brand</span>
           </div>
         </div>
       </Container>

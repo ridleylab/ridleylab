@@ -746,7 +746,7 @@ export default function PortfolioManager({
                         businessType: e.target.value,
                       }))
                     }
-                    placeholder="Contoh: Bisnis Jasa Desain Interior"
+                    placeholder="Contoh: Bisnis Desain Interior / Brand Fashion"
                     className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-sm text-zinc-950 dark:text-zinc-50 outline-none focus:border-zinc-950 dark:focus:border-zinc-400"
                   />
                 </div>

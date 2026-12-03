@@ -100,7 +100,7 @@ export default async function CategoryPage({
             </h1>
             <p className="text-zinc-600 dark:text-zinc-400 text-base sm:text-lg leading-relaxed">
               Menampilkan panduan taktis untuk membantu scale up operasional
-              bisnis jasa Anda di bawah topik {categoryName}.
+              bisnis &amp; brand Anda di bawah topik {categoryName}.
             </p>
           </div>
 

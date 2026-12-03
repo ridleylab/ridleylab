@@ -23,7 +23,7 @@ export default function WebsiteSeoLiveShowcase({
   variant = "subtle",
   borderTop = true,
   title = "Website Klien yang Sudah Live & Terindeks Organik",
-  subtitle = "Contoh implementasi website bisnis jasa & B2B dengan struktur SEO yang rapi, cepat diakses, dan siap menangkap leads bisnis secara langsung.",
+  subtitle = "Contoh implementasi website bisnis & brand dengan struktur SEO yang rapi, cepat diakses, dan siap menangkap leads bisnis secara langsung.",
   showRidleyLabNote = true,
   id = "showcase",
 }: WebsiteSeoLiveShowcaseProps) {

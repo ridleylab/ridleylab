@@ -57,7 +57,7 @@ export async function GET() {
     ...websiteItems.map(
       (site) => `- **${site.name}** (${site.domain}): ${site.summary} (${site.url})`
     ),
-    `- Total Portofolio Pelatihan AI Publik: ${mentoringItems.length} bisnis jasa.`,
+    `- Total Portofolio Pelatihan AI Publik: ${mentoringItems.length} bisnis & brand.`,
     "",
     "## Lokasi Layanan",
     "",

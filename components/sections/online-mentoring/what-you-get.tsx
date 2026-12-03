@@ -36,7 +36,7 @@ const deliverables = [
     icon: Sparkles,
     title: "Custom Prompt Library",
     description:
-      "Kumpulan prompt AI yang sudah disesuaikan dengan gaya bahasa dan penawaran bisnis jasa Anda.",
+      "Kumpulan prompt AI yang sudah disesuaikan dengan gaya bahasa dan penawaran bisnis & brand Anda.",
   },
   {
     icon: MessageSquare,

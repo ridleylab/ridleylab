@@ -25,6 +25,16 @@ export const PORTFOLIO_INDUSTRY_OPTIONS: readonly string[] = [
   "Logistik & Ekspedisi",
   "B2B Manufaktur & Supplier",
   "Personal Brand & Kreator",
+  "Furniture, Mebel & Home Living",
+  "Produk Makanan & Minuman Kemasan (F&B)",
+  "Herbal, Suplemen & Kesehatan",
+  "Retail, Toko & E-Commerce",
+  "Toko HP, Gadget & Elektronik",
+  "Perlengkapan Ibu, Bayi & Anak",
+  "Olahraga, Gym & Wellness",
+  "Pet Shop & Klinik Hewan",
+  "Kerajinan, Hampers & Souvenir",
+  "Pertanian, Perkebunan & Agribisnis",
 ];
 
 export interface PortfolioItem {

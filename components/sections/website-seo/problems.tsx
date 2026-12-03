@@ -54,11 +54,11 @@ export default function WebsiteSeoProblems() {
       <Container size="xl">
         <div className="max-w-3xl mx-auto text-center mb-12">
           <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 mb-4 leading-tight">
-            Kenapa Banyak Website Bisnis Jasa Sepi Leads Organik?
+            Kenapa Banyak Website Bisnis &amp; Brand Sepi Leads Organik?
           </h2>
           <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
-            Dari audit langsung terhadap website berbagai bisnis jasa—mulai dari
-            agen properti, kontraktor, hingga vendor B2B—enam celah berikut
+            Dari audit langsung terhadap website berbagai bisnis &amp; brand—mulai dari
+            agen properti, kontraktor, brand lokal, hingga vendor B2B—enam celah berikut
             hampir selalu muncul bersamaan.
           </p>
         </div>

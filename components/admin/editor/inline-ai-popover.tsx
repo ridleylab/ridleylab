@@ -23,7 +23,7 @@ const presets = [
   {
     label: "Perdalam Poin",
     instruction:
-      "Kembangkan penjelasan ini agar lebih mendalam dengan contoh penerapan konkret untuk bisnis jasa di Indonesia.",
+      "Kembangkan penjelasan ini agar lebih mendalam dengan contoh penerapan konkret untuk bisnis & brand di Indonesia.",
   },
   {
     label: "Ringkas Padat",

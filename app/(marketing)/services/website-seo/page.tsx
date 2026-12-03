@@ -16,7 +16,7 @@ import { getWebsiteSeoSchemaGraph } from "@/lib/seo/schema";
 export const revalidate = 60;
 
 export const metadata: Metadata = buildMetadata({
-  title: "Website SEO & AI CMS untuk Bisnis Jasa",
+  title: "Website SEO & AI CMS untuk Bisnis & Brand",
   description:
     "Jasa pembuatan dan pengelolaan website SEO dengan CMS berbasis AI di domain milik perusahaan Anda. Setup awal Rp5–10 juta dan perawatan bulanan mulai Rp1 juta/bulan.",
   path: websiteSeoService.path,

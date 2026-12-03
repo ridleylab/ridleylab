@@ -30,7 +30,7 @@ export default function WebsiteSeoHero() {
           {/* LEFT */}
           <div className="min-w-0 lg:col-span-7">
             <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.08] text-zinc-950 dark:text-zinc-50 mb-5">
-              Website SEO &amp; AI CMS untuk Bisnis Jasa.
+              Website SEO &amp; AI CMS untuk Bisnis &amp; Brand.
             </h1>
 
             <p className="text-base sm:text-lg font-medium text-zinc-900 dark:text-zinc-200 mb-3">

@@ -20,7 +20,7 @@ export const revalidate = 60;
 
 export const metadata: Metadata = buildMetadata({
   title: "Portfolio Klien Pelatihan AI & Website SEO",
-  description: `Lihat dokumentasi hasil nyata dan portofolio klien program mentoring serta website SEO ${siteConfig.name} untuk berbagai bisnis jasa di Indonesia.`,
+  description: `Lihat dokumentasi hasil nyata dan portofolio klien program mentoring serta website SEO ${siteConfig.name} untuk berbagai bisnis & brand di Indonesia.`,
   path: "/portfolio",
 });
 
@@ -58,8 +58,8 @@ export default async function PortfolioPage() {
             </h1>
             <p className="text-zinc-600 dark:text-zinc-400 text-base sm:text-lg leading-relaxed">
               Dokumentasi program pendampingan AI Digital Marketing serta
-              portofolio website bisnis jasa &amp; B2B yang dibangun dengan
-              fondasi SEO organik.
+              portofolio website bisnis &amp; brand (jasa, produk, UMKM, hingga
+              B2B) yang dibangun dengan fondasi SEO organik.
             </p>
           </div>
 
@@ -72,7 +72,7 @@ export default async function PortfolioPage() {
         variant="subtle"
         borderTop
         title="Portfolio Website SEO & AI CMS"
-        subtitle="Website klien bisnis jasa & B2B yang sudah live dan terindeks organik di mesin pencari."
+        subtitle="Website klien bisnis & brand (jasa, manufaktur, hingga B2B) yang sudah live dan terindeks organik di mesin pencari."
       />
 
       {/* Closing CTA Strip */}

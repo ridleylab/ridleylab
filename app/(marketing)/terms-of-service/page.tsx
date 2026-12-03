@@ -74,7 +74,7 @@ export default function TermsOfServicePage() {
           <h2>Pelepasan Tanggung Jawab</h2>
           <p>
             Seluruh program pelatihan dan implementasi AI disusun berdasarkan
-            praktik terbaik untuk membantu efisiensi dan konversi bisnis jasa.
+            praktik terbaik untuk membantu efisiensi dan konversi bisnis &amp; brand.
             Hasil akhir sangat bergantung pada konsistensi eksekusi, kapasitas
             tim, serta kondisi pasar masing-masing bisnis klien.{" "}
             {siteConfig.name} tidak menjanjikan jaminan angka omzet atau jumlah

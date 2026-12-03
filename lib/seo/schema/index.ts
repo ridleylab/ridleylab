@@ -529,7 +529,7 @@ export function getAboutSchemaGraph() {
     buildWebPageNode({
       path: "/about",
       name: `Tentang ${siteConfig.name} & Founder`,
-      description: `Pelajari lebih lanjut tentang misi ${siteConfig.name} dan founder ${siteConfig.founder.name} dalam membantu bisnis jasa membangun sistem konten & konversi berbasis AI.`,
+      description: `Pelajari lebih lanjut tentang misi ${siteConfig.name} dan founder ${siteConfig.founder.name} dalam membantu bisnis & brand membangun sistem konten & konversi berbasis AI.`,
       pageType: "AboutPage",
     }),
     buildBreadcrumbNode("/about", [
@@ -550,7 +550,7 @@ export function getPortfolioSchemaGraph(
     buildWebPageNode({
       path: "/portfolio",
       name: `Portfolio Klien Mentoring & Website SEO ${siteConfig.name}`,
-      description: `Lihat dokumentasi hasil mentoring dan portofolio klien ${siteConfig.name} untuk berbagai bisnis jasa di Indonesia.`,
+      description: `Lihat dokumentasi hasil mentoring dan portofolio klien ${siteConfig.name} untuk berbagai bisnis & brand di Indonesia.`,
       pageType: "CollectionPage",
     }),
     buildBreadcrumbNode("/portfolio", [
@@ -616,7 +616,7 @@ export function getBlogIndexSchemaGraph(posts: PostMetadata[]) {
       path: "/blog",
       name: `Blog Pelatihan AI Social Media Marketing | ${siteConfig.name}`,
       description:
-        "Wawasan, panduan, dan strategi penerapan AI untuk social media marketing bisnis jasa.",
+        "Wawasan, panduan, dan strategi penerapan AI untuk social media marketing & SEO bisnis dan brand.",
       pageType: "CollectionPage",
     }),
     buildBreadcrumbNode("/blog", [

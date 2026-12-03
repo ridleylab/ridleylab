@@ -18,7 +18,7 @@ import WebsiteSeoBanner from "@/components/sections/shared/website-seo-banner";
 export const metadata: Metadata = buildMetadata({
   title: "Program Pelatihan AI Marketing & Layanan Website SEO",
   description:
-    "Bandingkan 3 program pelatihan AI Social Media Marketing RidleyLab (Online Course Rp199rb, Online Mentoring Rp4jt/tim, Offline Mentoring Rp4,5jt/tim) serta layanan Website SEO & AI CMS.",
+    "Bandingkan 3 program pelatihan AI Social Media Marketing RidleyLab (Online Course Rp199rb, Online Mentoring Rp4jt/tim, Offline Mentoring Rp4,5jt/tim) serta layanan pembuatan & pengelolaan Website SEO AI-CMS untuk bisnis & brand.",
   path: "/services",
 });
 
@@ -49,12 +49,14 @@ export default function ServicesHubPage() {
 
           <div className="max-w-3xl">
             <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-zinc-950 dark:text-zinc-50 mb-5">
-              Pilih Program Pelatihan AI yang Paling Tepat untuk Tim Anda
+              Layanan Pelatihan AI Marketing &amp; Website SEO untuk Bisnis &amp; Brand
             </h1>
             <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed">
-              Mulai dari belajar mandiri lewat video modul hingga pendampingan
-              implementasi 8x sesi khusus untuk satu tim bisnis — baik via
-              Google Meet ke seluruh Indonesia maupun tatap muka langsung.
+              Pilih skema yang paling sesuai untuk bisnis jasa, brand produk,
+              UMKM, hingga B2B Anda — mulai dari belajar mandiri lewat video
+              modul, pendampingan 8x sesi (Google Meet atau tatap muka), hingga
+              pembuatan &amp; pengelolaan Website SEO AI-CMS di domain milik
+              perusahaan Anda.
             </p>
           </div>
         </Container>
@@ -299,8 +301,8 @@ export default function ServicesHubPage() {
                   <span>Cek Detail Layanan Berdasarkan Kota</span>
                 </h3>
                 <p className="text-sm text-zinc-600 dark:text-zinc-400">
-                  Pelajari skema pelaksanaan mentoring terbaik untuk bisnis jasa
-                  di kota Anda.
+                  Pelajari skema pelaksanaan mentoring terbaik untuk bisnis &amp;
+                  brand di kota Anda.
                 </p>
               </div>
               <div className="flex flex-wrap gap-2">

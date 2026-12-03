@@ -39,10 +39,10 @@ export async function generateMetadata({
   return buildMetadata({
     title:
       pageNum > 1
-        ? `Blog Pelatihan AI Social Media Marketing - Halaman ${pageNum}`
-        : "Blog Pelatihan AI Social Media Marketing",
+        ? `Blog AI Social Media Marketing & Website SEO - Halaman ${pageNum}`
+        : "Blog AI Social Media Marketing & Website SEO",
     description:
-      "Dapatkan wawasan terbaru tentang pemanfaatan AI untuk social media marketing, pembuatan konten, SOP tim, dan strategi scale up bisnis jasa Anda.",
+      "Wawasan praktis penerapan AI untuk social media marketing, produksi konten, SOP tim, serta strategi Website SEO & Local SEO untuk bisnis dan brand.",
     path: pageNum > 1 ? `/blog?page=${pageNum}` : "/blog",
   });
 }
@@ -81,11 +81,11 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
 
           <div className="text-center max-w-3xl mx-auto mb-12">
             <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 mb-4 leading-tight">
-              Wawasan &amp; Panduan Marketing Berbasis AI
+              Wawasan AI Marketing &amp; Website SEO
             </h1>
             <p className="text-zinc-600 dark:text-zinc-400 text-base sm:text-lg leading-relaxed">
-              Alur taktis penerapan AI untuk konten social media, efisiensi SOP
-              tim, dan konversi leads untuk bisnis jasa Anda.
+              Panduan taktis penerapan AI untuk konten social media, efisiensi SOP
+              tim, dan pertumbuhan organik Website SEO untuk bisnis &amp; brand Anda.
             </p>
           </div>
 

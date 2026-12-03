@@ -68,7 +68,7 @@ export const programs: Record<ProgramItem["key"], ProgramItem> = {
       {
         question: "Apa yang dipelajari dalam online course ini?",
         answer:
-          "Materi mencakup riset konten dengan AI, pembuatan skrip, alur konversi otomatis di TikTok dan Instagram, serta SOP operasional untuk bisnis jasa.",
+          "Materi mencakup riset konten dengan AI, pembuatan skrip, alur konversi otomatis di TikTok dan Instagram, serta SOP operasional untuk bisnis & brand.",
       },
       {
         question: "Apakah online course cocok untuk pemula?",
@@ -144,7 +144,7 @@ export const programs: Record<ProgramItem["key"], ProgramItem> = {
     fullName: "Online Mentoring Pelatihan AI Social Media Marketing (Google Meet)",
     serviceType: "AI Social Media Marketing Online Mentoring",
     description:
-      "Program pendampingan live 8x sesi via Google Meet dengan kurikulum custom, instalasi workflow AI, SOP konten, dan optimasi funnel konten (bio & CTA) untuk bisnis jasa di seluruh Indonesia.",
+      "Program pendampingan live 8x sesi via Google Meet dengan kurikulum custom, instalasi workflow AI, SOP konten, dan optimasi funnel konten (bio & CTA) untuk bisnis & brand di seluruh Indonesia.",
     price: 4000000,
     priceFormatted: "Rp4.000.000",
     priceDisplayNumber: "4.000.000",
@@ -176,7 +176,7 @@ export const programs: Record<ProgramItem["key"], ProgramItem> = {
       {
         question: "Apakah tim dari luar Yogyakarta bisa ikut Online Mentoring?",
         answer:
-          "Ya, sangat cocok. Online Mentoring dirancang khusus untuk bisnis jasa di Jakarta, Bandung, Semarang, Surabaya, Malang, dan seluruh Indonesia.",
+          "Ya, sangat cocok. Online Mentoring dirancang khusus untuk bisnis & brand (jasa, produk lokal, UMKM, hingga B2B) di Jakarta, Bandung, Semarang, Surabaya, Malang, dan seluruh Indonesia.",
       },
       {
         question: "Apakah tim langsung praktek saat sesi Google Meet?",
@@ -197,7 +197,7 @@ export const programs: Record<ProgramItem["key"], ProgramItem> = {
     fullName: "Offline Mentoring Pelatihan AI Social Media Marketing",
     serviceType: "AI Social Media Marketing Offline Mentoring",
     description:
-      "Workshop tatap muka intensif. Latih tim Anda menggunakan AI untuk produksi konten dan akuisisi leads agar bisnis jasa Anda dapat scale up dengan cepat.",
+      "Workshop tatap muka intensif. Latih tim Anda menggunakan AI untuk produksi konten dan akuisisi leads agar bisnis & brand Anda dapat scale up dengan cepat.",
     price: 4500000,
     priceFormatted: "Rp4.500.000",
     priceDisplayNumber: "4.500.000",
@@ -224,7 +224,7 @@ export const programs: Record<ProgramItem["key"], ProgramItem> = {
       {
         question: "Apa yang akan dibahas dalam offline mentoring?",
         answer:
-          "Materi mencakup strategi penggunaan AI untuk riset konten, pembuatan skrip, optimasi funnel konten, workflow tim, SOP operasional, dan strategi scale up bisnis jasa.",
+          "Materi mencakup strategi penggunaan AI untuk riset konten, pembuatan skrip, optimasi funnel konten, workflow tim, SOP operasional, dan strategi scale up bisnis & brand.",
       },
       {
         question: "Apakah mentoring dilakukan secara tatap muka?",
@@ -337,7 +337,7 @@ export const websiteSeoService: WebsiteSeoServiceConfig = {
   slug: "website-seo",
   path: "/services/website-seo",
   name: "Website SEO & AI CMS",
-  fullName: "Website SEO & AI CMS untuk Bisnis Jasa",
+  fullName: "Website SEO & AI CMS untuk Bisnis & Brand",
   serviceType: "Managed SEO Website & AI CMS",
   tagline:
     "Website yang dikelola, dioptimasi, dan terus bertumbuh bersama AI.",

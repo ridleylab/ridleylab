@@ -53,7 +53,7 @@ export default function AiWriterModal({
   const [topic, setTopic] = useState(initialTopic);
   const [focusKeyword, setFocusKeyword] = useState("");
   const [audience, setAudience] = useState(
-    "Pemilik bisnis jasa, UMKM, klinik, properti, konstruksi, dan tim marketing di Indonesia"
+    "Pemilik bisnis & brand (jasa, produk lokal, UMKM, hingga B2B) dan tim marketing di Indonesia"
   );
   const [tone, setTone] = useState(toneOptions[0]);
   const [ctaTarget, setCtaTarget] =
@@ -108,7 +108,7 @@ export default function AiWriterModal({
       open={open}
       onClose={() => !isGenerating && onClose()}
       title="AI Article Brief (1.200+ Kata SEO)"
-      description="Susun draf artikel mendalam lengkap dengan subheading H2/H3, contoh kasus bisnis jasa, FAQ, dan CTA."
+      description="Susun draf artikel mendalam lengkap dengan subheading H2/H3, contoh kasus bisnis & brand, FAQ, dan CTA."
       size="lg"
     >
       <form onSubmit={handleGenerate} className="space-y-4">
@@ -125,7 +125,7 @@ export default function AiWriterModal({
             required
             value={topic}
             onChange={(e) => setTopic(e.target.value)}
-            placeholder="Misal: Cara Menggunakan AI untuk Membuat SOP Konten Instagram & TikTok Bisnis Jasa"
+            placeholder="Misal: Cara Menggunakan AI untuk Membuat SOP Konten Instagram & TikTok Bisnis & Brand"
             className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-sm text-zinc-950 dark:text-zinc-50 placeholder-zinc-400 outline-none focus:border-zinc-950 dark:focus:border-zinc-400 resize-none"
           />
         </div>
@@ -143,7 +143,7 @@ export default function AiWriterModal({
               type="text"
               value={focusKeyword}
               onChange={(e) => setFocusKeyword(e.target.value)}
-              placeholder="Misal: SOP konten AI bisnis jasa"
+              placeholder="Misal: SOP konten AI bisnis & brand"
               className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-sm text-zinc-950 dark:text-zinc-50 placeholder-zinc-400 outline-none focus:border-zinc-950 dark:focus:border-zinc-400"
             />
           </div>

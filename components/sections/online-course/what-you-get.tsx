@@ -8,7 +8,7 @@ const modules = [
     icon: Search,
     title: "Riset Konten dengan AI",
     description:
-      "Membaca kebutuhan market bisnis jasa dan memetakan ide konten relevan secara presisi menggunakan AI.",
+      "Membaca kebutuhan market bisnis & brand dan memetakan ide konten relevan secara presisi menggunakan AI.",
   },
   {
     icon: Workflow,

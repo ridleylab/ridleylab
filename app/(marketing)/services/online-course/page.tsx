@@ -15,7 +15,7 @@ const program = programs.onlineCourse;
 export const metadata = buildMetadata({
   title: "Online Course Pelatihan AI Social Media Marketing",
   description:
-    "Belajar mandiri 10+ modul AI Social Media Marketing untuk TikTok & Instagram bisnis jasa, lengkap dengan template prompt dan SOP tim hanya Rp199.000.",
+    "Belajar mandiri 10+ modul AI Social Media Marketing untuk TikTok & Instagram bisnis & brand, lengkap dengan template prompt dan SOP tim hanya Rp199.000.",
   path: program.path,
   image: program.ogImage,
 });

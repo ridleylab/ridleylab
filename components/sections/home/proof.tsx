@@ -6,7 +6,7 @@ import { Section } from "@/components/ui/section";
 import { Card } from "@/components/ui/card";
 
 const audienceTypes = [
-  "UMKM bisnis jasa",
+  "Bisnis jasa & perusahaan B2B",
   "Brand lokal berkembang",
   "Personal brand profesional",
   "Tim kecil tanpa divisi kreatif khusus",
@@ -52,7 +52,7 @@ export default function HomeProof() {
       <Container size="xl">
         <div className="text-center max-w-3xl mx-auto mb-14">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 mb-5 leading-tight">
-            Hasil Nyata dari Bisnis Jasa Setelah Mengikuti Pelatihan AI Kami
+            Hasil Nyata dari Bisnis &amp; Brand Setelah Mengikuti Pelatihan AI Kami
           </h2>
           <p className="text-zinc-600 dark:text-zinc-400 text-base sm:text-lg leading-relaxed">
             Bukan sekadar konsep. Sistem kerja ini sudah dipakai untuk

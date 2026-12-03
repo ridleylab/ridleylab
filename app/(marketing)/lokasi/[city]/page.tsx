@@ -79,7 +79,7 @@ export default async function LocationPage({ params }: LocationPageProps) {
   const otherCities = locations.filter((loc) => loc.slug !== location.slug);
 
   const cityWhatsappUrl = getWhatsAppUrl(
-    `Halo RidleyLab, saya pemilik bisnis jasa di ${location.city}. Saya ingin konsultasi program pelatihan AI (${recommendedProgram.name}) untuk tim saya.`
+    `Halo RidleyLab, saya pemilik bisnis di ${location.city}. Saya ingin konsultasi program pelatihan AI (${recommendedProgram.name}) untuk tim saya.`
   );
 
   return (
@@ -174,7 +174,7 @@ export default async function LocationPage({ params }: LocationPageProps) {
           <div className="grid lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-5">
               <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 mb-4">
-                Tantangan Konten Bisnis Jasa di {location.city}
+                Tantangan Konten Bisnis &amp; Brand di {location.city}
               </h2>
               <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
                 {location.localContext}
@@ -183,7 +183,7 @@ export default async function LocationPage({ params }: LocationPageProps) {
 
             <div className="lg:col-span-7">
               <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-4">
-                Sektor Bisnis Jasa yang Cocok di {location.city}
+                Sektor Bisnis &amp; Brand yang Cocok di {location.city}
               </h3>
               <div className="grid sm:grid-cols-2 gap-4">
                 {location.targetIndustries.map((industry) => (
@@ -300,7 +300,8 @@ export default async function LocationPage({ params }: LocationPageProps) {
                   Rekam Jejak Klien Mentoring Relevan
                 </h2>
                 <p className="text-sm text-zinc-600 dark:text-zinc-400">
-                  Contoh implementasi mentoring 8x pertemuan untuk bisnis jasa.
+                  Contoh implementasi mentoring 8x pertemuan untuk bisnis &amp;
+                  brand.
                 </p>
               </div>
               <Link
@@ -344,7 +345,7 @@ export default async function LocationPage({ params }: LocationPageProps) {
       {/* FAQ KOTA */}
       <ProgramFaqSection
         title={`Pertanyaan Seputar Pelatihan AI di ${location.city}`}
-        subtitle={`Jawaban khusus terkait jadwal, mekanisme pelaksanaan, dan program untuk bisnis jasa di area ${location.city}.`}
+        subtitle={`Jawaban khusus terkait jadwal, mekanisme pelaksanaan, dan program untuk bisnis & brand di area ${location.city}.`}
         faqs={location.faqs}
         variant="default"
       />
