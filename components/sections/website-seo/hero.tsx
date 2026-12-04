@@ -39,9 +39,9 @@ export default function WebsiteSeoHero() {
             <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-2xl mb-8">
               Kami membangun website cepat di domain milik perusahaan Anda
               dengan fondasi Technical SEO, Schema.org, setup Local SEO dasar
-              (Google Business Profile), dan CMS berbasis AI, lalu merawat
-              kesehatannya setiap bulan agar siap menangkap pencarian Google dan
-              AI Search.
+              (Google Business Profile), dan CMS berbasis AI, lalu melakukan
+              maintenance rutin setiap bulan agar siap menangkap pencarian Google
+              dan AI Search.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3.5 mb-8">
@@ -66,7 +66,7 @@ export default function WebsiteSeoHero() {
               </div>
               <div>
                 <p className="text-zinc-500 dark:text-zinc-400">
-                  Langganan Perawatan
+                  Langganan Maintenance
                 </p>
                 <p className="font-semibold text-zinc-950 dark:text-zinc-100 mt-0.5 text-sm">
                   Mulai Rp1 jt / bulan

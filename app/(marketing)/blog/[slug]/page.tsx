@@ -231,7 +231,7 @@ export default async function PostPage({ params }: PostPageProps) {
                       <>
                         Pasang fondasi Technical SEO, Schema.org, Local SEO
                         (GBP), dan AI-CMS langsung di domain perusahaan Anda (
-                        Setup Awal {websiteSeoService.setupPriceRange}, perawatan{" "}
+                        Setup Awal {websiteSeoService.setupPriceRange}, maintenance{" "}
                         {websiteSeoService.monthlyStartingLabel}).
                       </>
                     ) : (

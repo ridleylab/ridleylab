@@ -25,7 +25,7 @@ const steps = [
   },
   {
     number: "04",
-    title: "Go-Live, Monitoring & Perawatan Bulanan",
+    title: "Go-Live, Monitoring & Maintenance Bulanan",
     description:
       "Website aktif berjalan disertai pemantauan uptime, keamanan, kecepatan, Google Search Console, dan dukungan sesuai paket bulanan yang Anda pilih.",
   },
@@ -41,7 +41,7 @@ export default function WebsiteSeoWorkflow() {
           </h2>
           <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400">
             Proses terstruktur agar pemilik bisnis dan tim konten langsung
-            paham apa yang dipasang di awal dan bagaimana perawatannya setiap
+            paham apa yang dipasang di awal dan bagaimana maintenance-nya setiap
             bulan.
           </p>
         </div>

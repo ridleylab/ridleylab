@@ -463,7 +463,7 @@ export const websiteSeoService: WebsiteSeoServiceConfig = {
       question:
         "Berapa biaya awal dan biaya langganan untuk Website SEO & AI CMS?",
       answer:
-        "Setup awal berkisar Rp5.000.000 – Rp10.000.000 (sekali bayar untuk instalasi di domain milik Anda, struktur halaman SEO, AI-CMS, dan setup Local SEO dasar), dilanjutkan langganan perawatan mulai dari Rp1.000.000 – Rp2.500.000 / bulan sesuai paket. Angka final ditentukan setelah membahas kebutuhan dan alur kerja perusahaan Anda.",
+        "Setup awal berkisar Rp5.000.000 – Rp10.000.000 (sekali bayar untuk instalasi di domain milik Anda, struktur halaman SEO, AI-CMS, dan setup Local SEO dasar), dilanjutkan langganan maintenance mulai dari Rp1.000.000 – Rp2.500.000 / bulan sesuai paket. Angka final ditentukan setelah membahas kebutuhan dan alur kerja perusahaan Anda.",
     },
     {
       question: "Kenapa modelnya menggunakan langganan bulanan?",

@@ -18,7 +18,7 @@ export const revalidate = 60;
 export const metadata: Metadata = buildMetadata({
   title: "Website SEO & AI CMS untuk Bisnis & Brand",
   description:
-    "Jasa pembuatan dan pengelolaan website SEO dengan CMS berbasis AI di domain milik perusahaan Anda. Setup awal Rp5–10 juta dan perawatan bulanan mulai Rp1 juta/bulan.",
+    "Jasa pembuatan dan pengelolaan website SEO dengan CMS berbasis AI di domain milik perusahaan Anda. Setup awal Rp5–10 juta dan maintenance bulanan mulai Rp1 juta/bulan.",
   path: websiteSeoService.path,
   image: websiteSeoService.ogImage,
 });
@@ -37,7 +37,7 @@ export default async function WebsiteSeoPage() {
       <WebsiteSeoWorkflow />
       <ProgramFaqSection
         title="Pertanyaan Seputar Website SEO & AI CMS"
-        subtitle="Jawaban transparan mengenai kepemilikan domain, setup awal, paket perawatan bulanan, Google Business Profile, dan batasan layanan."
+        subtitle="Jawaban transparan mengenai kepemilikan domain, setup awal, paket maintenance bulanan, Google Business Profile, dan batasan layanan."
         faqs={websiteSeoService.faqs}
         variant="default"
       />

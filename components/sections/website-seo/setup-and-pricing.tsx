@@ -18,12 +18,12 @@ export default function WebsiteSeoSetupAndPricing() {
         {/* SECTION HEADER */}
         <div className="max-w-3xl mx-auto text-center mb-14">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 mb-4 leading-tight">
-            Setup Awal di Domain Anda + Perawatan Bulanan
+            Setup Awal di Domain Anda + Maintenance Bulanan
           </h2>
           <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
             Dua komponen biaya yang terpisah jelas: satu kali biaya setup awal
             untuk membangun fondasi &amp; instalasi di domain milik Anda, lalu
-            langganan perawatan bulanan sesuai kebutuhan tim.
+            langganan maintenance bulanan sesuai kebutuhan tim.
           </p>
         </div>
 
@@ -94,7 +94,7 @@ export default function WebsiteSeoSetupAndPricing() {
         {/* 2. MONTHLY SUBSCRIPTION TIERS */}
         <div className="max-w-2xl mx-auto text-center mb-10">
           <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500 dark:text-zinc-400 mb-2">
-            TAHAP 2 · LANGGANAN PERAWATAN BULANAN
+            TAHAP 2 · LANGGANAN MAINTENANCE BULANAN
           </p>
           <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 mb-3">
             Mulai dari Rp1 jt/bulan. Pilih paket sesuai kebutuhan website Anda.

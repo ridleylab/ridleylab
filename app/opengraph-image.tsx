@@ -162,7 +162,7 @@ export default async function OpenGraphImage() {
                 lineHeight: 1.4,
               }}
             >
-              Domain Sendiri · Technical SEO · Perawatan Bulanan
+              Domain Sendiri · Technical SEO · Maintenance Bulanan
             </div>
           </div>
         </div>

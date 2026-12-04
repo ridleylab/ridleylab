@@ -141,7 +141,7 @@ export const topicCategories: TopicCategoryGroup[] = [
       "Cara Merancang Halaman Layanan Website agar Langsung Mendorong Chat WhatsApp",
       "Riset Keyword Berbasis Intent Pembeli (Transactional vs Informational) untuk B2B",
       "Pentingnya Internal Linking di Blog untuk Mengangkat Halaman Penawaran Jasa",
-      "Kenapa Website Bisnis Perlu Perawatan Bulanan dan Monitoring Search Console",
+      "Kenapa Website Bisnis Perlu Maintenance Bulanan dan Monitoring Search Console",
       "Sinergi TikTok & Instagram dengan Website SEO untuk Menangkap Prospek Aktif",
       "Kesalahan Umum Website Agen Properti & Vendor B2B yang Membuat Google Sulit Mengindeks",
     ],

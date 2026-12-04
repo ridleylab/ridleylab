@@ -52,7 +52,7 @@ export default function WebsiteSeoBanner({
             </li>
             <li className="flex items-start gap-2">
               <Check size={15} className="shrink-0 mt-0.5" />
-              <span>Perawatan &amp; pengawalan SEO berkelanjutan</span>
+              <span>Maintenance &amp; pengawalan SEO berkelanjutan</span>
             </li>
           </ul>
         </div>
@@ -72,7 +72,7 @@ export default function WebsiteSeoBanner({
             </div>
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                Perawatan &amp; Layanan Bulanan
+                Maintenance &amp; Layanan Bulanan
               </p>
               <p className="text-sm sm:text-lg lg:text-[1.05rem] xl:text-xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 mt-1 whitespace-nowrap">
                 {websiteSeoService.monthlyStartingLabel}
