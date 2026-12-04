@@ -353,7 +353,7 @@ export const websiteSeoService: WebsiteSeoServiceConfig = {
   setupDeliverables: [
     "Instalasi penuh di domain milik perusahaan Anda dengan arsitektur modern yang cepat & mobile-first",
     "Riset struktur halaman layanan, metadata terpusat, sitemap XML, robots.txt, & /llms.txt",
-    "Pemasangan Schema.org @graph valid (Organization, Service, FAQPage, BreadcrumbList, BlogPosting)",
+    "Pemasangan Schema.org @graph valid (Organization, Service, ItemList, FAQPage, BreadcrumbList, BlogPosting)",
     "Instalasi AI-CMS (editor artikel, Live SERP Preview, SEO Health Checklist, manajemen media & taksonomi)",
     "Integrasi Google Search Console, Google Analytics / GTM, dan funnel konversi ke WhatsApp",
     "Setup Local SEO dasar: pengaturan Google Business Profile, konsistensi data bisnis (NAP), schema LocalBusiness di website, tautan ber-UTM, serta embed peta & tombol kontak",
