@@ -13,11 +13,11 @@ const ORBITS = [
 ];
 
 const NODES = [
-  { label: ["AI", "Marketing"], orbit: 2, angle: 4.5, speed: 0.045, r: 8 },
-  { label: ["Website", "SEO & GEO"], orbit: 0, angle: 0.15, speed: -0.035, r: 11 },
-  { label: ["Custom", "Web App"], orbit: 1, angle: 1.0, speed: 0.03, r: 12 },
-  { label: ["Mobile", "Apps"], orbit: 3, angle: 3.7, speed: -0.04, r: 13 },
-  { label: ["Agentic", "AI"], orbit: 1, angle: 4.2, speed: 0.03, r: 11 },
+  { label: ["AI", "Marketing"], orbit: 2, angle: 5.55, speed: 0.04, r: 9 },
+  { label: ["Website", "SEO & GEO"], orbit: 0, angle: 1.35, speed: -0.032, r: 11 },
+  { label: ["Custom", "Web App"], orbit: 1, angle: 3.1, speed: 0.028, r: 13 },
+  { label: ["Mobile", "Apps"], orbit: 3, angle: 4.35, speed: -0.036, r: 12 },
+  { label: ["Agentic", "AI"], orbit: 0, angle: 0.25, speed: 0.03, r: 11 },
 ];
 
 // Pseudo-random deterministik supaya tampilan konsisten tiap load.
@@ -82,7 +82,7 @@ export default function OrbitField() {
     const draw = () => {
       if (w <= 0 || h <= 0) return;
       ctx.clearRect(0, 0, w, h);
-      const R = (Math.min(w, h) / 2) * 0.78;
+      const R = (Math.min(w, h) / 2) * 0.86;
       const cx = w / 2;
       const cy = h / 2;
 
@@ -158,7 +158,7 @@ export default function OrbitField() {
       ctx.stroke();
 
       // Node berlabel
-      ctx.font = '11px ui-monospace, SFMono-Regular, Menlo, monospace';
+      ctx.font = '12px ui-monospace, SFMono-Regular, Menlo, monospace';
       ctx.textBaseline = "middle";
       pts.forEach(({ n, x, y }) => {
         const g = ctx.createRadialGradient(x, y, 0, x, y, n.r);
@@ -275,12 +275,12 @@ export default function OrbitField() {
     >
       <canvas ref={canvasRef} className="h-full w-full block" />
       <div className="pointer-events-none absolute inset-0 grid place-items-center">
-        <div className="relative h-12 w-12 sm:h-14 sm:w-14 rounded-full overflow-hidden ring-1 ring-zinc-900/15 dark:ring-white/25 shadow-lg bg-zinc-950">
+        <div className="relative h-16 w-16 sm:h-20 sm:w-20 rounded-full overflow-hidden ring-1 ring-zinc-900/15 dark:ring-white/25 shadow-lg bg-zinc-950">
           <Image
             src="/images/brand/icon.png"
             alt="RidleyLab Logo"
             fill
-            sizes="56px"
+            sizes="80px"
             priority
             className="object-cover"
           />

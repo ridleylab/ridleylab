@@ -6,7 +6,6 @@ import type {
   PortfolioItem,
   WebsitePortfolioItem,
 } from "@/config/portfolio";
-import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Container } from "@/components/ui/container";
@@ -32,9 +31,6 @@ export default function HomePortfolioHighlight({
       <Container size="xl">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div className="max-w-2xl">
-            <p className="text-xs font-mono uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400 mb-3">
-              Portofolio Lintas Pilar
-            </p>
             <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
               Implementasi Nyata di Bisnis Klien
             </h2>
@@ -78,12 +74,10 @@ export default function HomePortfolioHighlight({
 
               <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between">
                 <div>
-                  <div className="flex flex-wrap items-center gap-2 mb-4">
-                    <Badge variant="solid">{flagshipApp.badgeLabel}</Badge>
-                    <Badge variant="outline">
-                      {flagshipApp.gallery.length || 20} Layar Terhubung
-                    </Badge>
-                  </div>
+                  <p className="text-xs font-mono text-zinc-500 dark:text-zinc-400 mb-2">
+                    {flagshipApp.badgeLabel} · 5 Modul ·{" "}
+                    {flagshipApp.gallery.length || 20} Layar
+                  </p>
 
                   <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 mb-3">
                     {flagshipApp.name}
@@ -138,14 +132,9 @@ export default function HomePortfolioHighlight({
           {/* Live Websites */}
           <Card variant="default" padding="lg">
             <div className="flex items-center justify-between gap-3 mb-5">
-              <div>
-                <p className="text-[11px] font-mono uppercase tracking-[0.16em] text-zinc-500 dark:text-zinc-400">
-                  Pilar 02 · Production Websites
-                </p>
-                <h3 className="text-lg font-semibold text-zinc-950 dark:text-zinc-50 mt-1">
-                  Website SEO &amp; AI-CMS Aktif
-                </h3>
-              </div>
+              <h3 className="text-lg font-semibold text-zinc-950 dark:text-zinc-50">
+                Website SEO &amp; AI-CMS Aktif
+              </h3>
               <Link
                 href="/services/website-seo"
                 className="text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:underline"
@@ -189,14 +178,9 @@ export default function HomePortfolioHighlight({
           {/* Pelatihan AI Mentoring Proof */}
           <Card variant="default" padding="lg">
             <div className="flex items-center justify-between gap-3 mb-5">
-              <div>
-                <p className="text-[11px] font-mono uppercase tracking-[0.16em] text-zinc-500 dark:text-zinc-400">
-                  Pilar 01 · Client Training
-                </p>
-                <h3 className="text-lg font-semibold text-zinc-950 dark:text-zinc-50 mt-1">
-                  Portofolio Pelatihan AI Marketing
-                </h3>
-              </div>
+              <h3 className="text-lg font-semibold text-zinc-950 dark:text-zinc-50">
+                Portofolio Pelatihan AI Marketing
+              </h3>
               <Link
                 href="/portfolio"
                 className="text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:underline"

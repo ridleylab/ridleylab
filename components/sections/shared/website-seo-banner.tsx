@@ -33,8 +33,8 @@ export default function WebsiteSeoBanner({
           <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed mb-5 max-w-2xl">
             {websiteSeoService.tagline}{" "}
             {compact
-              ? "Banyak peserta mentoring juga sekalian merapikan website mereka yang belum terstruktur SEO, mulai dari metadata, Schema.org, Google Business Profile, hingga CMS berbasis AI."
-              : "Layanan terpisah dari pelatihan media sosial: kami bangun dan kelola website berfondasi Technical SEO, Schema.org, Local SEO dasar, serta CMS berbasis AI langsung di domain perusahaan Anda."}
+              ? "Banyak peserta mentoring juga sekalian merapikan website mereka agar kuat di Google SEO dan AI Search (GEO), lengkap dengan Schema.org, Google Business Profile, serta CMS berbasis AI."
+              : "Layanan pilar kedua: kami bangun dan kelola website berfondasi Technical SEO, GEO / AI Search (Google AI Overviews, ChatGPT, Gemini, Perplexity), Schema.org, Local SEO dasar, serta AI-CMS di domain perusahaan Anda."}
           </p>
 
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-zinc-700 dark:text-zinc-300">
@@ -44,7 +44,7 @@ export default function WebsiteSeoBanner({
             </li>
             <li className="flex items-start gap-2">
               <Check size={15} className="shrink-0 mt-0.5" />
-              <span>Technical SEO, Schema.org &amp; Local SEO GBP</span>
+              <span>Technical SEO, GEO / AI Search &amp; Local SEO GBP</span>
             </li>
             <li className="flex items-start gap-2">
               <Check size={15} className="shrink-0 mt-0.5" />

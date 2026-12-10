@@ -111,18 +111,6 @@ export default function HomePillars() {
   return (
     <Section id="pillars" variant="subtle" spacing="lg" borderTop>
       <Container size="xl">
-        {/* Section Eyebrow Bar (01 - 03) */}
-        <div className="flex items-center justify-between gap-4 mb-6 text-xs font-mono uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">
-          <span>3 Pilar Layanan Utama</span>
-          <div className="flex items-center gap-3">
-            <span className="text-zinc-950 dark:text-zinc-100 font-semibold">
-              01
-            </span>
-            <span className="h-px w-8 bg-zinc-300 dark:bg-zinc-700" />
-            <span>03</span>
-          </div>
-        </div>
-
         <div className="max-w-2xl mb-12">
           <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 mb-4">
             Tiga Fondasi Sistem Digital dalam Satu Lab

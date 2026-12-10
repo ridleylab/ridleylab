@@ -25,7 +25,7 @@ import { Section } from "@/components/ui/section";
 
 export const metadata: Metadata = buildMetadata({
   title: `Tentang ${siteConfig.name} & Founder`,
-  description: `Pelajari lebih lanjut tentang misi ${siteConfig.name} dan founder ${siteConfig.founder.name} dalam membantu bisnis & brand membangun sistem konten AI dan infrastruktur Website SEO AI-CMS.`,
+  description: `Pelajari lebih lanjut tentang ${siteConfig.name}, AI & Digital Systems Lab yang didirikan ${siteConfig.founder.name} untuk membantu bisnis & brand lewat Pelatihan AI Marketing, Website SEO & GEO AI-CMS, serta Custom Web & Mobile App.`,
   path: "/about",
 });
 
@@ -78,14 +78,18 @@ export default function AboutPage() {
               Tentang {siteConfig.name}
             </h1>
             <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed">
-              Partner pertumbuhan organik untuk bisnis &amp; brand (jasa, produk
+              AI &amp; Digital Systems Lab untuk bisnis &amp; brand (jasa, produk
               lokal, UMKM, hingga B2B) melalui{" "}
               <strong className="font-semibold text-zinc-950 dark:text-zinc-100">
                 Pelatihan AI Social Media Marketing
-              </strong>{" "}
-              serta{" "}
+              </strong>
+              ,{" "}
               <strong className="font-semibold text-zinc-950 dark:text-zinc-100">
-                Pembuatan &amp; Pengelolaan Website SEO AI-CMS
+                Website SEO &amp; GEO AI-CMS
+              </strong>
+              , serta{" "}
+              <strong className="font-semibold text-zinc-950 dark:text-zinc-100">
+                Custom Web &amp; Mobile App
               </strong>
               .
             </p>
@@ -105,11 +109,11 @@ export default function AboutPage() {
                 fondasi efisiensi tim.
               </p>
               <p className="text-zinc-600 dark:text-zinc-400 mb-8 leading-relaxed text-sm sm:text-base">
-                {siteConfig.name} hadir dengan dua pilar terintegrasi: melatih tim
-                Anda menguasai AI untuk konten &amp; funnel Instagram dan TikTok,
-                serta membangun dan mengelola Website SEO AI-CMS di domain
-                perusahaan sendiri agar bisnis Anda mudah ditemukan di media
-                sosial maupun Google.
+                {siteConfig.name} hadir dengan tiga pilar terintegrasi: melatih
+                tim Anda menguasai AI untuk konten &amp; funnel Instagram dan
+                TikTok, membangun Website SEO &amp; GEO AI-CMS di domain resmi
+                perusahaan, serta mengembangkan Custom Web &amp; Mobile App
+                (Non-AI maupun Agentic AI) sesuai SOP operasional tim Anda.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-3.5">
@@ -189,10 +193,11 @@ export default function AboutPage() {
                     terdokumentasi untuk tim.
                   </p>
                   <p>
-                    Melalui kursus, <em>mentoring</em> tim, dan layanan Website SEO
-                    AI-CMS di {siteConfig.name}, fokus kami membantu bisnis Anda
-                    menjadikan AI dan aset pencarian organik sebagai mesin
-                    pertumbuhan sehari-hari.
+                    Melalui pelatihan tim, infrastruktur Website SEO &amp; GEO
+                    AI-CMS, hingga pengembangan Custom Web &amp; Mobile App di{" "}
+                    {siteConfig.name}, fokus kami membantu bisnis Anda
+                    menjadikan AI dan sistem digital sebagai mesin pertumbuhan
+                    operasional sehari-hari.
                   </p>
                 </div>
 

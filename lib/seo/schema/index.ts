@@ -1,5 +1,6 @@
 import { siteConfig } from "@/config/site";
 import {
+  customAppService,
   programs,
   priceRangeLabel,
   websiteSeoService,
@@ -498,6 +499,80 @@ export function getWebsiteSeoSchemaGraph() {
     serviceNode,
     ...(websiteSeoService.faqs.length > 0
       ? [buildFaqNode(websiteSeoService.path, websiteSeoService.faqs)]
+      : []),
+  ]);
+}
+
+export function getCustomAppSchemaGraph() {
+  const pageUrl = toAbsoluteUrl(customAppService.path);
+
+  const serviceNode: SchemaNode = {
+    "@type": "Service",
+    "@id": `${pageUrl}#service`,
+    name: customAppService.fullName,
+    serviceType: customAppService.serviceType,
+    description: customAppService.description,
+    image: toAbsoluteUrl(customAppService.ogImage),
+    url: pageUrl,
+    provider: {
+      "@id": SCHEMA_IDS.organization,
+    },
+    areaServed: {
+      "@type": "Country",
+      name: siteConfig.address.countryName,
+    },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: `Paket ${customAppService.name}`,
+      itemListElement: customAppService.schemes.flatMap((scheme) => [
+        {
+          "@type": "Offer",
+          name: `${scheme.name} - ${scheme.setupPriceLabel}`,
+          description: scheme.audience,
+          url: pageUrl,
+          availability: "https://schema.org/InStock",
+          priceSpecification: {
+            "@type": "PriceSpecification",
+            minPrice: scheme.setupPriceMin,
+            maxPrice: scheme.setupPriceMax,
+            priceCurrency: "IDR",
+          },
+        },
+        {
+          "@type": "Offer",
+          name: `${scheme.name} - ${scheme.monthlyPriceLabel}`,
+          description: scheme.monthlyNote,
+          url: pageUrl,
+          availability: "https://schema.org/InStock",
+          priceSpecification: {
+            "@type": "UnitPriceSpecification",
+            minPrice: scheme.monthlyPriceMin,
+            maxPrice: scheme.monthlyPriceMax,
+            priceCurrency: "IDR",
+            unitCode: "MON",
+            billingDuration: 1,
+          },
+        },
+      ]),
+    },
+  };
+
+  return createSchemaGraph([
+    buildOrganizationNode(),
+    buildWebsiteNode(),
+    buildWebPageNode({
+      path: customAppService.path,
+      name: `${customAppService.fullName} | ${siteConfig.name}`,
+      description: customAppService.description,
+    }),
+    buildBreadcrumbNode(customAppService.path, [
+      { name: "Home", path: "/" },
+      { name: "Services", path: "/services" },
+      { name: customAppService.name, path: customAppService.path },
+    ]),
+    serviceNode,
+    ...(customAppService.faqs.length > 0
+      ? [buildFaqNode(customAppService.path, customAppService.faqs)]
       : []),
   ]);
 }

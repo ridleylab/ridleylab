@@ -18,9 +18,9 @@ const commonGaps = [
   },
   {
     icon: FileCode2,
-    title: "Tanpa Schema.org Terstruktur",
+    title: "Tanpa Schema.org & Sinyal AI Search (GEO)",
     description:
-      "Mesin pencari dan AI Search kesulitan membaca identitas bisnis, layanan, harga, dan FAQ resmi karena tidak ada JSON-LD yang valid.",
+      "Mesin pencari serta AI Search seperti Google AI Overviews, ChatGPT, Gemini, dan Perplexity kesulitan memahami dan mengutip brand Anda tanpa JSON-LD dan /llms.txt yang valid.",
   },
   {
     icon: Gauge,

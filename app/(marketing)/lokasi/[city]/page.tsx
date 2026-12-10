@@ -287,6 +287,47 @@ export default async function LocationPage({ params }: LocationPageProps) {
               );
             })}
           </div>
+
+          {/* Cross-Link ke Infrastruktur Digital Lanjutan */}
+          <div className="mt-8 pt-8 border-t border-zinc-200 dark:border-zinc-800 grid md:grid-cols-2 gap-4">
+            <Link
+              href="/services/website-seo"
+              className="group rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/50 p-5 flex items-center justify-between gap-4 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors"
+            >
+              <div>
+                <p className="text-sm font-semibold text-zinc-950 dark:text-zinc-100">
+                  Butuh Website SEO, GEO &amp; AI-CMS di {location.city}?
+                </p>
+                <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-1">
+                  Setup Rp5 - 10 juta + Maintenance mulai Rp1 juta/bulan di
+                  domain perusahaan Anda.
+                </p>
+              </div>
+              <ArrowRight
+                size={16}
+                className="shrink-0 text-zinc-400 group-hover:text-zinc-950 dark:group-hover:text-zinc-100 transition-colors"
+              />
+            </Link>
+
+            <Link
+              href="/services/custom-app"
+              className="group rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/50 p-5 flex items-center justify-between gap-4 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors"
+            >
+              <div>
+                <p className="text-sm font-semibold text-zinc-950 dark:text-zinc-100">
+                  Butuh Custom Web &amp; Mobile App di {location.city}?
+                </p>
+                <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-1">
+                  Aplikasi operasional Non-AI maupun Agentic AI sesuai SOP
+                  (Terima Beres mulai Rp12 - 15 juta).
+                </p>
+              </div>
+              <ArrowRight
+                size={16}
+                className="shrink-0 text-zinc-400 group-hover:text-zinc-950 dark:group-hover:text-zinc-100 transition-colors"
+              />
+            </Link>
+          </div>
         </Container>
       </Section>
 

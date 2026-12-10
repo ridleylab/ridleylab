@@ -2,8 +2,10 @@ import { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
 import PortfolioContent from "@/components/portfolio/portfolio-content";
 import WebsiteSeoLiveShowcase from "@/components/sections/website-seo/live-showcase";
+import AppExplorer from "@/components/sections/custom-app/app-explorer";
 import JsonLd from "@/components/seo/json-ld";
 import {
+  getAppPortfolios,
   getMentoringPortfolios,
   getWebsitePortfolios,
 } from "@/lib/portfolio";
@@ -19,19 +21,22 @@ import { WhatsAppIcon } from "@/components/ui/social-icons";
 export const revalidate = 60;
 
 export const metadata: Metadata = buildMetadata({
-  title: "Portfolio Klien Pelatihan AI & Website SEO",
-  description: `Lihat dokumentasi hasil nyata dan portofolio klien program mentoring serta website SEO ${siteConfig.name} untuk berbagai bisnis & brand di Indonesia.`,
+  title: "Portfolio Klien Pelatihan AI, Website SEO & Custom App",
+  description: `Lihat dokumentasi hasil nyata dan portofolio klien program mentoring AI, website SEO & GEO, serta Custom Web & Mobile App ${siteConfig.name} untuk bisnis & brand di Indonesia.`,
   path: "/portfolio",
 });
 
 export default async function PortfolioPage() {
-  const [mentoringItems, websiteItems] = await Promise.all([
+  const [mentoringItems, websiteItems, appItems] = await Promise.all([
     getMentoringPortfolios(),
     getWebsitePortfolios(),
+    getAppPortfolios(),
   ]);
 
+  const flagshipApp = appItems[0];
+
   const whatsappUrl = getWhatsAppUrl(
-    "Halo RidleyLab, saya sudah melihat portofolio klien di website dan ingin konsultasi pelatihan AI untuk tim bisnis saya."
+    "Halo RidleyLab, saya sudah melihat portofolio klien di website dan ingin berkonsultasi untuk kebutuhan bisnis saya."
   );
 
   return (
@@ -58,9 +63,8 @@ export default async function PortfolioPage() {
             </h1>
             <p className="text-zinc-600 dark:text-zinc-400 text-base sm:text-lg leading-relaxed">
               Dokumentasi program pendampingan AI Social Media Marketing
-              (Instagram &amp; TikTok) serta portofolio website bisnis &amp; brand
-              (jasa, produk, UMKM, hingga B2B) yang dibangun dengan fondasi SEO
-              organik.
+              (Instagram &amp; TikTok), Website SEO &amp; AI-CMS yang sudah live,
+              hingga sistem Custom Web App untuk operasional bisnis &amp; brand.
             </p>
           </div>
 
@@ -76,17 +80,28 @@ export default async function PortfolioPage() {
         subtitle="Website klien bisnis & brand (jasa, manufaktur, hingga B2B) yang sudah live dan terindeks organik di mesin pencari."
       />
 
+      {flagshipApp && (
+        <AppExplorer
+          app={flagshipApp}
+          id="custom-app"
+          variant="default"
+          borderTop
+          heading={`Portfolio Custom Web App: ${flagshipApp.name}`}
+          subtitle={flagshipApp.summary}
+        />
+      )}
+
       {/* Closing CTA Strip */}
-      <Section variant="default" borderTop spacing="md">
+      <Section variant="subtle" borderTop spacing="md">
         <Container size="xl">
-          <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/70 p-7 sm:p-10 text-center">
+          <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-7 sm:p-10 text-center">
             <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 mb-3">
-              Ingin Hasil yang Terukur Seperti Portofolio di Atas?
+              Ingin Membangun Sistem Seperti Portofolio di Atas?
             </h2>
             <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto mb-7 leading-relaxed">
-              Diskusikan kebutuhan tim Anda sekarang, mulai dari Offline atau
-              Online Mentoring AI Social Media hingga pembangunan Website SEO &amp;
-              AI CMS di domain bisnis Anda.
+              Diskusikan kebutuhan tim Anda sekarang, mulai dari Mentoring AI
+              Social Media, Website SEO &amp; GEO AI-CMS, hingga pembuatan Custom
+              Web &amp; Mobile App sesuai SOP perusahaan Anda.
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-3.5">
               <ButtonLink href={whatsappUrl} external variant="primary" size="lg">
@@ -94,7 +109,7 @@ export default async function PortfolioPage() {
                 <span>Konsultasi via WhatsApp</span>
               </ButtonLink>
               <ButtonLink href="/services" variant="outline" size="lg">
-                <span>Bandingkan Semua Program</span>
+                <span>Eksplorasi Semua Layanan</span>
                 <ArrowRight size={16} />
               </ButtonLink>
             </div>

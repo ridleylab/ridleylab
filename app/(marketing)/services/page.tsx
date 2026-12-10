@@ -14,11 +14,13 @@ import { Card } from "@/components/ui/card";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import WebsiteSeoBanner from "@/components/sections/shared/website-seo-banner";
+import CustomAppBanner from "@/components/sections/shared/custom-app-banner";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Program Pelatihan AI Marketing & Layanan Website SEO",
+  title:
+    "Layanan Pelatihan AI Marketing, Website SEO & Custom Web/Mobile App",
   description:
-    "Bandingkan 3 program pelatihan AI Social Media Marketing RidleyLab (Online Course Rp199rb, Online Mentoring Rp4jt/tim, Offline Mentoring Rp4,5jt/tim) serta layanan pembuatan & pengelolaan Website SEO AI-CMS untuk bisnis & brand.",
+    "Eksplorasi 3 pilar layanan RidleyLab untuk Bisnis & Brand: Pelatihan AI Social Media Marketing (Online Course Rp199rb, Online & Offline Mentoring), Website SEO & GEO AI-CMS, serta Custom Web & Mobile App.",
   path: "/services",
 });
 
@@ -49,14 +51,13 @@ export default function ServicesHubPage() {
 
           <div className="max-w-3xl">
             <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-zinc-950 dark:text-zinc-50 mb-5">
-              Layanan Pelatihan AI Marketing &amp; Website SEO untuk Bisnis &amp; Brand
+              Layanan Pelatihan AI, Website SEO &amp; Custom App untuk Bisnis &amp; Brand
             </h1>
             <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed">
-              Pilih skema yang paling sesuai untuk bisnis jasa, brand produk,
-              UMKM, hingga B2B Anda. Tersedia program belajar mandiri lewat
-              video modul, pendampingan 8x sesi AI konten Instagram &amp; TikTok
-              (Google Meet atau tatap muka), hingga pembuatan &amp; pengelolaan
-              Website SEO AI-CMS di domain milik perusahaan Anda.
+              Pilih titik mulai paling relevan untuk bisnis jasa, brand produk,
+              UMKM, hingga B2B Anda: mulai dari pelatihan tim konten AI di
+              Instagram &amp; TikTok, pembangunan Website SEO &amp; GEO AI-CMS,
+              hingga pengembangan Custom Web &amp; Mobile App sesuai SOP tim.
             </p>
           </div>
         </Container>
@@ -225,8 +226,11 @@ export default function ServicesHubPage() {
       {/* MANAGED WEBSITE SEO & AI CMS */}
       <WebsiteSeoBanner standaloneSection variant="subtle" borderTop />
 
+      {/* CUSTOM WEB & MOBILE APP */}
+      <CustomAppBanner standaloneSection variant="default" borderTop />
+
       {/* PANDUAN MEMILIH & LOKASI */}
-      <Section variant="default" borderTop>
+      <Section variant="subtle" borderTop>
         <Container size="xl">
           <div className="grid md:grid-cols-3 gap-5 mb-14">
             <Card variant="default" padding="lg">
@@ -325,11 +329,12 @@ export default function ServicesHubPage() {
       <Section variant="inverted" spacing="md">
         <Container size="md" className="text-center">
           <h2 className="text-2xl sm:text-4xl font-semibold tracking-tight text-white mb-4">
-            Masih Ragu Menentukan Program yang Paling Cocok?
+            Masih Ragu Menentukan Layanan yang Paling Cocok?
           </h2>
           <p className="text-zinc-400 text-sm sm:text-base mb-8 max-w-xl mx-auto">
-            Ceritakan jumlah tim konten, kota bisnis Anda, dan kendala saat ini.
-            Kami bantu rekomendasikan skema belajar atau mentoring yang tepat.
+            Ceritakan kondisi tim konten, target akuisisi, atau alur kerja tim
+            Anda saat ini. Kami bantu rekomendasikan pilar dan tahapan paling
+            efisien.
           </p>
           <ButtonLink href={whatsappUrl} external variant="inverted" size="lg">
             <WhatsAppIcon className="w-4 h-4" />

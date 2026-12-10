@@ -30,7 +30,7 @@ export default function WebsiteSeoHero() {
           {/* LEFT */}
           <div className="min-w-0 lg:col-span-7">
             <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.08] text-zinc-950 dark:text-zinc-50 mb-5">
-              Website SEO &amp; AI CMS untuk Bisnis &amp; Brand.
+              Website SEO, GEO &amp; AI CMS untuk Bisnis &amp; Brand.
             </h1>
 
             <p className="text-base sm:text-lg font-medium text-zinc-900 dark:text-zinc-200 mb-3">
@@ -38,10 +38,10 @@ export default function WebsiteSeoHero() {
             </p>
             <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-2xl mb-8">
               Kami membangun website cepat di domain milik perusahaan Anda
-              dengan fondasi Technical SEO, Schema.org, setup Local SEO dasar
-              (Google Business Profile), dan CMS berbasis AI, lalu melakukan
-              maintenance rutin setiap bulan agar siap menangkap pencarian Google
-              dan AI Search.
+              dengan fondasi Technical SEO, Schema.org, GEO / AI SEO (agar mudah
+              dikutip oleh Google AI Overviews, ChatGPT, Gemini, dan Perplexity),
+              setup Local SEO dasar (Google Business Profile), serta CMS
+              berbasis AI disertai maintenance rutin setiap bulan.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3.5 mb-8">
@@ -103,15 +103,15 @@ export default function WebsiteSeoHero() {
                   <div className="flex items-center justify-between gap-2 mb-1">
                     <span className="text-xs font-semibold text-zinc-950 dark:text-zinc-100 flex items-center gap-1.5">
                       <CheckCircle2 size={14} className="shrink-0" />
-                      Technical SEO &amp; Schema.org @graph
+                      Technical SEO, GEO &amp; Schema.org @graph
                     </span>
                     <span className="text-[10px] font-mono text-zinc-500">
-                      JSON-LD
+                      JSON-LD + GEO
                     </span>
                   </div>
                   <p className="text-xs text-zinc-600 dark:text-zinc-400">
                     Metadata kanonikal, Sitemap XML, /llms.txt, dan struktur
-                    heading rapi.
+                    jawaban ramah AI Overviews, ChatGPT, Gemini, dan Perplexity.
                   </p>
                 </div>
 
