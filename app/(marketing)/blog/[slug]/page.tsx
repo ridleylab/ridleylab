@@ -13,7 +13,7 @@ import TableOfContents from "@/components/blog/table-of-contents";
 import JsonLd from "@/components/seo/json-ld";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { getBlogPostSchemaGraph } from "@/lib/seo/schema";
-import { programs, websiteSeoService } from "@/config/programs";
+import { customAppService, programs, websiteSeoService } from "@/config/programs";
 import { Accordion } from "@/components/ui/accordion";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { ButtonLink } from "@/components/ui/button";
@@ -103,14 +103,22 @@ export default async function PostPage({ params }: PostPageProps) {
   const authorInitial =
     post.metadata.author.trim().charAt(0).toUpperCase() || "R";
 
+  const topicContextText = [
+    post.metadata.category,
+    post.metadata.title,
+    post.metadata.slug,
+    post.metadata.focusKeyword || "",
+  ].join(" ");
+
+  const isCustomAppTopic =
+    /\b(web app|mobile app|aplikasi custom|custom app|erp|crm|whatsapp cloud|wa cloud|agentic ai|manajemen proyek|booking|portal klien|lms|pos|kasir|inventory|escrow|kalkulator hpp|visual estimator|software custom)\b/i.test(
+      topicContextText
+    );
+
   const isWebsiteSeoTopic =
-    /\b(seo|website|schema|google business|gbp|pagespeed|sitemap|llms|cms|keyword|backlink|serp)\b/i.test(
-      [
-        post.metadata.category,
-        post.metadata.title,
-        post.metadata.slug,
-        post.metadata.focusKeyword || "",
-      ].join(" ")
+    !isCustomAppTopic &&
+    /\b(seo|geo|aeo|ai overviews|perplexity|website|schema|google business|gbp|pagespeed|sitemap|llms|cms|keyword|backlink|serp)\b/i.test(
+      topicContextText
     );
 
   return (
@@ -217,22 +225,37 @@ export default async function PostPage({ params }: PostPageProps) {
                 {/* SOFT CONVERSION BANNER */}
                 <div className="mt-12 rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/70 p-7 sm:p-8">
                   <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2">
-                    {isWebsiteSeoTopic
-                      ? "Infrastruktur Website & SEO"
-                      : "Implementasi Bersama Tim"}
+                    {isCustomAppTopic
+                      ? "Sistem & Aplikasi Custom"
+                      : isWebsiteSeoTopic
+                        ? "Infrastruktur Website, SEO & GEO"
+                        : "Implementasi Bersama Tim"}
                   </p>
                   <h3 className="text-xl sm:text-2xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 mb-2">
-                    {isWebsiteSeoTopic
-                      ? "Ingin Membangun Website SEO Profesional + AI CMS di Domain Anda?"
-                      : "Ingin Memasang Sistem Konten & Prompt AI Ini ke Tim Marketing Anda?"}
+                    {isCustomAppTopic
+                      ? "Butuh Custom Web atau Mobile App yang Mengikuti SOP Perusahaan Anda?"
+                      : isWebsiteSeoTopic
+                        ? "Ingin Membangun Website SEO, GEO & AI CMS di Domain Perusahaan Anda?"
+                        : "Ingin Memasang Sistem Konten & Prompt AI Ini ke Tim Marketing Anda?"}
                   </h3>
                   <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-6">
-                    {isWebsiteSeoTopic ? (
+                    {isCustomAppTopic ? (
                       <>
-                        Pasang fondasi Technical SEO, Schema.org, Local SEO
-                        (GBP), dan AI-CMS langsung di domain perusahaan Anda (
-                        Setup Awal {websiteSeoService.setupPriceRange}, maintenance{" "}
-                        {websiteSeoService.monthlyStartingLabel}).
+                        Bangun aplikasi internal Non-AI maupun Agentic AI
+                        (dashboard operasional, ERP, sistem booking, portal
+                        klien/cabang, hingga CRM WhatsApp Cloud API). Skema Terima
+                        Beres {customAppService.schemes[0].setupPriceRange} (+
+                        maintenance{" "}
+                        {customAppService.schemes[0].monthlyPriceRange}) atau
+                        Full Custom bertahap.
+                      </>
+                    ) : isWebsiteSeoTopic ? (
+                      <>
+                        Pasang fondasi Technical SEO, GEO / AI Search (Google AI
+                        Overviews, ChatGPT, Gemini, Perplexity), Schema.org,
+                        Local SEO (GBP), dan AI-CMS di domain perusahaan Anda (
+                        Setup Awal {websiteSeoService.setupPriceRange},
+                        maintenance {websiteSeoService.monthlyStartingLabel}).
                       </>
                     ) : (
                       <>
@@ -244,7 +267,27 @@ export default async function PostPage({ params }: PostPageProps) {
                     )}
                   </p>
                   <div className="flex flex-col sm:flex-row gap-3">
-                    {isWebsiteSeoTopic ? (
+                    {isCustomAppTopic ? (
+                      <>
+                        <ButtonLink
+                          href={customAppService.path}
+                          variant="primary"
+                          size="md"
+                          className="whitespace-nowrap"
+                        >
+                          <span>Detail Custom App &amp; Demo</span>
+                          <ArrowRight size={15} />
+                        </ButtonLink>
+                        <ButtonLink
+                          href="/services"
+                          variant="outline"
+                          size="md"
+                          className="whitespace-nowrap"
+                        >
+                          Lihat Semua Layanan
+                        </ButtonLink>
+                      </>
+                    ) : isWebsiteSeoTopic ? (
                       <>
                         <ButtonLink
                           href={websiteSeoService.path}
@@ -252,7 +295,7 @@ export default async function PostPage({ params }: PostPageProps) {
                           size="md"
                           className="whitespace-nowrap"
                         >
-                          <span>Detail Website SEO</span>
+                          <span>Detail Website SEO &amp; GEO</span>
                           <ArrowRight size={15} />
                         </ButtonLink>
                         <ButtonLink

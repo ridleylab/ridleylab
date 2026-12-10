@@ -559,6 +559,7 @@ export interface CustomAppPricingScheme {
   monthlyPriceLabel: string;
   monthlyNote: string;
   highlighted: boolean;
+  readyModules?: string[];
   features: string[];
   whatsappMessage: string;
 }
@@ -596,7 +597,7 @@ export const customAppService: CustomAppServiceConfig = {
   tagline:
     "Aplikasi web dan mobile custom sesuai SOP bisnis Anda, baik sistem operasional standar maupun berbasis Agentic AI.",
   description:
-    "Layanan pengembangan Web App dan Mobile App (Android & iOS) yang dibangun khusus mengikuti alur kerja perusahaan Anda. Tersedia dalam pilihan aplikasi operasional standar Non-AI (manajemen proyek, ERP, portal owner/funder, inventory) maupun aplikasi berbasis Agentic AI (CRM WhatsApp Cloud API + AI Sales Agent, kalkulator HPP, Visual Estimator).",
+    "Layanan pengembangan Web App dan Mobile App (Android & iOS) yang dibangun khusus mengikuti alur kerja perusahaan Anda. Tersedia dalam pilihan aplikasi operasional standar Non-AI (dashboard operasional, ERP, inventory, manajemen proyek, booking, HRD, finance) maupun aplikasi berbasis Agentic AI (CRM WhatsApp Cloud API + AI Sales Agent, otomasi dokumen & penawaran, kalkulasi harga cerdas).",
   ogImage: "/images/portfolio/citilex-app/00-salesmodule-wa-cloud-ai-agent.png",
   youtubeDemoUrl: "https://youtu.be/7aFSacnPGHs",
   youtubeDemoId: "7aFSacnPGHs",
@@ -604,36 +605,37 @@ export const customAppService: CustomAppServiceConfig = {
     {
       key: "managed",
       name: "Terima Beres",
-      badge: "Managed",
+      badge: "Siap Pakai",
       audience:
-        "Cocok untuk perusahaan tanpa tim IT yang tidak ingin memikirkan server, dan hanya ingin modul inti aplikasinya langsung berjalan lancar.",
+        "Cocok untuk perusahaan tanpa tim IT yang ingin langsung memakai modul siap pakai RidleyLab di domain sendiri (tinggal disesuaikan dengan bisnis Anda) tanpa memikirkan server.",
       setupPriceMin: 12000000,
       setupPriceMax: 15000000,
       setupPriceRange: "Rp12 - 15 juta",
       setupPriceLabel: "Setup awal (sekali bayar)",
       setupNote:
-        "Instalasi modul inti di domain perusahaan Anda (estimasi pengerjaan 6-8 minggu)",
+        "Instalasi & penyesuaian modul siap pakai di domain perusahaan Anda",
       monthlyPriceMin: 2000000,
       monthlyPriceMax: 3000000,
       monthlyPriceRange: "Rp2 - 3 juta / bulan",
       monthlyPriceLabel: "Maintenance bulanan",
       monthlyNote: "Termasuk server, domain, database & support teknis",
       highlighted: false,
+      readyModules: ["Sales & CRM", "WA Cloud AI Agent", "HRD", "Finance"],
       features: [
+        "Modul siap pakai: Sales & CRM, WA Cloud AI Agent, HRD, dan Finance",
         "Hosting, domain & server produksi disiapkan",
         "Uptime sistem & keamanan database dijaga",
-        "Backup data rutin dan monitoring performa",
-        "Perbaikan bug & support teknis tanpa biaya tambahan",
+        "Backup data rutin dan support teknis tanpa biaya tambahan",
       ],
       whatsappMessage:
-        "Halo RidleyLab, saya tertarik dengan layanan Custom Web & Mobile App skema Terima Beres (Setup Rp12-15jt + Maintenance Rp2-3jt/bulan). Boleh konsultasi alur kebutuhan tim saya?",
+        "Halo RidleyLab, saya tertarik dengan layanan Custom Web & Mobile App skema Terima Beres (modul siap pakai Sales & CRM, WA Cloud AI Agent, HRD, Finance). Boleh konsultasi alur penyesuaiannya?",
     },
     {
       key: "custom",
       name: "Full Custom Development",
-      badge: "Custom",
+      badge: "Bangun dari Nol",
       audience:
-        "Cocok untuk perusahaan dengan alur kerja kompleks yang membutuhkan Web & Mobile App dibangun khusus sesuai SOP, baik Non-AI maupun Agentic AI.",
+        "Cocok untuk perusahaan yang butuh membangun Web atau Mobile App dari nol maupun merombak fitur penuh agar 100% mengikuti SOP unik bisnis, baik Non-AI maupun Agentic AI.",
       setupPriceMin: 40000000,
       setupPriceMax: 100000000,
       setupPriceRange: "Rp40 - 100 juta+",
@@ -660,25 +662,25 @@ export const customAppService: CustomAppServiceConfig = {
     {
       phase: "Tahap 1",
       scope:
-        "Sistem Inti / Web Monitoring (login multi-role, manajemen data utama, progres lapangan & panel admin)",
+        "Fondasi & Modul Inti (login multi-role, database utama, dashboard operasional & panel admin)",
       estimate: "Rp12 - 15 juta",
     },
     {
       phase: "Tahap 2",
       scope:
-        "Operasional & Kerja Sama (alur order baru, project sharing / JO, akses mitra & tim operasional)",
+        "Alur Operasional & Kolaborasi (manajemen order/proyek, kontrol cabang/tim, akses mitra atau portal pelanggan)",
       estimate: "Rp15 - 25 juta",
     },
     {
       phase: "Tahap 3",
       scope:
-        "Keuangan & Escrow (integrasi payment gateway / Virtual Account, pencatatan saldo & bagi hasil)",
+        "Keuangan & Integrasi Pembayaran (payment gateway / Virtual Account, invoice otomatis, pencatatan saldo & laporan)",
       estimate: "Rp20 - 30 juta",
     },
     {
       phase: "Tahap 4",
       scope:
-        "Marketplace & Layanan Terhubung (katalog vendor/supplier, pemanggilan teknis & modul konsultasi)",
+        "Ekspansi Modul & Otomasi AI (katalog/marketplace, booking, analitik lanjutan, atau AI Assistant & WhatsApp API)",
       estimate: "Rp15 - 20 juta",
     },
     {
@@ -700,19 +702,19 @@ export const customAppService: CustomAppServiceConfig = {
       question:
         "Apakah semua aplikasi yang dibuat RidleyLab harus memakai AI?",
       answer:
-        "Tidak. Anda bebas memilih sesuai kebutuhan operasional. Banyak klien memesan aplikasi bisnis standar Non-AI seperti sistem manajemen proyek konstruksi, portal owner/funder, inventory, HRD, dan finance yang fokus pada ketertiban data dan tanpa biaya API AI. Jika tim sales Anda membutuhkan AI Sales Agent di WhatsApp atau otomasi kalkulator cerdas, barulah modul Agentic AI kami pasang di titik yang relevan.",
+        "Tidak. Anda bebas memilih sesuai kebutuhan operasional. Banyak perusahaan memesan aplikasi bisnis standar Non-AI seperti dashboard manajemen proyek, portal cabang/klien, sistem booking klinik, inventory, HRD, dan finance yang fokus pada ketertiban data dan bebas biaya API AI. Jika tim Anda membutuhkan AI Sales/CS Agent di WhatsApp atau otomasi dokumen & kalkulasi cerdas, barulah modul Agentic AI kami pasang di titik yang relevan.",
     },
     {
       question:
         "Apa perbedaan skema Terima Beres dan Full Custom Development?",
       answer:
-        "Terima Beres (Setup Rp12-15 juta + Maintenance Rp2-3 juta/bulan) cocok jika Anda ingin sistem modul inti cepat live dalam 6-8 minggu di domain perusahaan tanpa memikirkan server dan urusan teknis. Sementara Full Custom Development (Rp40-100 juta+) dirancang untuk sistem multi-role kompleks atau ekosistem Web + Mobile App yang dapat dikerjakan bertahap sesuai prioritas bisnis.",
+        "Terima Beres (Setup Rp12-15 juta + Maintenance Rp2-3 juta/bulan) adalah sistem semi-SaaS siap pakai di domain perusahaan Anda: tersedia modul Sales & CRM, WA Cloud AI Agent, HRD, dan Finance yang tinggal disesuaikan branding serta data bisnis tanpa repot urus server. Sementara Full Custom Development (Rp40-100 juta+ bertahap) dirancang bila Anda ingin membangun aplikasi dari nol sesuai SOP unik (misalnya manajemen proyek, modul industri khusus seperti Materials/Inventory manufaktur, sistem booking, atau aplikasi Mobile Android & iOS).",
     },
     {
       question:
         "Bisakah proyek aplikasi besar dicicil pengerjaannya secara bertahap?",
       answer:
-        "Bisa. Contohnya untuk platform manajemen proyek atau ERP kompleks, Anda dapat memulai dari Tahap 1 (modul inti monitoring dan admin di kisaran Rp12-15 juta) agar tim bisa langsung menggunakannya, lalu menambah modul operasional, keuangan, marketplace, hingga aplikasi Mobile Android & iOS di tahap berikutnya.",
+        "Bisa. Pada skema Full Custom Development, Anda dapat memulai dari Tahap 1 (modul inti operasional dan panel admin di kisaran Rp12-15 juta) agar tim bisa langsung memakainya, lalu menambah modul lanjutan seperti operasional cabang, integrasi pembayaran, otomasi AI, hingga aplikasi Mobile Android & iOS di tahap berikutnya.",
     },
     {
       question:

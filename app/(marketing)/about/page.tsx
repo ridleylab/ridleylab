@@ -109,11 +109,12 @@ export default function AboutPage() {
                 fondasi efisiensi tim.
               </p>
               <p className="text-zinc-600 dark:text-zinc-400 mb-8 leading-relaxed text-sm sm:text-base">
-                {siteConfig.name} hadir dengan tiga pilar terintegrasi: melatih
-                tim Anda menguasai AI untuk konten &amp; funnel Instagram dan
-                TikTok, membangun Website SEO &amp; GEO AI-CMS di domain resmi
-                perusahaan, serta mengembangkan Custom Web &amp; Mobile App
-                (Non-AI maupun Agentic AI) sesuai SOP operasional tim Anda.
+                {siteConfig.name} hadir dengan tiga layanan terintegrasi:
+                melatih tim Anda menguasai AI untuk konten &amp; funnel
+                Instagram dan TikTok, membangun Website SEO &amp; GEO AI-CMS di
+                domain resmi perusahaan, serta mengembangkan Custom Web &amp;
+                Mobile App (Non-AI maupun Agentic AI) sesuai SOP operasional tim
+                Anda.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-3.5">

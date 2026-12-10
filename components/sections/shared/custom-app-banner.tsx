@@ -27,9 +27,9 @@ export default function CustomAppBanner({
             {customAppService.name}
           </h3>
           <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed mb-5 max-w-2xl">
-            {customAppService.tagline} Mulai dari sistem manajemen proyek,
-            portal owner &amp; funder, hingga ERP internal dengan WhatsApp Cloud
-            API dan AI Sales Agent.
+            {customAppService.tagline}{" "}Mulai dari dashboard operasional,
+            sistem booking &amp; portal klien, ERP &amp; inventory, hingga CRM
+            dengan WhatsApp Cloud API dan otomasi AI.
           </p>
 
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-zinc-700 dark:text-zinc-300">
@@ -56,18 +56,18 @@ export default function CustomAppBanner({
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4 pb-5 border-b border-zinc-200 dark:border-zinc-800">
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                Terima Beres (Modul Inti)
+                Terima Beres (Sistem Siap Pakai)
               </p>
               <p className="text-base sm:text-xl lg:text-[1.15rem] xl:text-2xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 mt-1 whitespace-nowrap">
                 Setup Rp12 - 15 juta
               </p>
               <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
-                Maintenance Rp2 - 3 juta / bulan
+                Sales &amp; CRM, WA AI, HRD, Finance · Maint. Rp2 - 3jt/bln
               </p>
             </div>
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                Full Custom Development
+                Full Custom Development (Dari Nol)
               </p>
               <p className="text-sm sm:text-lg lg:text-[1.05rem] xl:text-xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 mt-1 whitespace-nowrap">
                 Rp40 - 100 juta+ (Bertahap)

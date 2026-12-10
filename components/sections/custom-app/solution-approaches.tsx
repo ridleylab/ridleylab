@@ -9,12 +9,12 @@ const APPROACHES = [
     tag: "Operasional Murni · Tanpa Biaya API AI",
     title: "Aplikasi Bisnis Standar (Non-AI)",
     description:
-      "Pilihan paling tepat untuk perusahaan yang fokus pada ketertiban data, kontrol hak akses multi-role, dan transparansi progres tanpa membutuhkan AI generatif di dalam alurnya.",
+      "Pilihan paling tepat untuk perusahaan yang fokus pada ketertiban data, kontrol hak akses multi-role, dan transparansi operasional lintas divisi tanpa ketergantungan AI generatif.",
     bullets: [
-      "Sistem manajemen proyek konstruksi & portal monitoring owner / funder",
-      "ERP internal terpadu: inventory gudang, absensi HRD, payroll, & kas finance",
-      "Integrasi payment gateway, Virtual Account, & pencatatan escrow / bagi hasil",
-      "Stabil, deterministik, dan bebas biaya token AI bulanan",
+      "Dashboard operasional & monitoring proyek, cabang, atau kinerja tim secara real-time",
+      "ERP internal terpadu: inventory gudang, procurement, absensi HRD, payroll, & keuangan",
+      "Sistem booking layanan, rekam histori pelanggan/klinik, & portal member atau mitra",
+      "Integrasi payment gateway, Virtual Account, penagihan, & pelaporan yang stabil",
     ],
   },
   {
@@ -22,12 +22,12 @@ const APPROACHES = [
     tag: "Otomasi Cerdas · Terhubung WA Cloud API",
     title: "Aplikasi Berbasis Agentic AI",
     description:
-      "Dirancang untuk bisnis yang ingin mempercepat respons penjualan dan memangkas pekerjaan berulang tim CS, sales, maupun estimator lewat AI yang terhubung ke database internal.",
+      "Dirancang untuk bisnis yang ingin mempercepat respons penjualan, memangkas input manual berulang, dan menyambungkan AI langsung dengan database perusahaan Anda.",
     bullets: [
-      "Inbox WhatsApp Cloud API resmi dengan AI Sales Agent 24 jam + handoff ke manusia",
-      "Ekstraksi kualifikasi prospek otomatis menjadi form penawaran & invoice PDF",
-      "Kalkulator HPP, simulasi margin, & Visual Estimator dengan AI remove background",
-      "Aturan bisnis & harga tetap dikontrol penuh oleh database perusahaan Anda",
+      "Inbox WhatsApp Cloud API resmi dengan AI Customer / Sales Agent 24 jam + handoff ke tim",
+      "Ekstraksi data percakapan menjadi kualifikasi prospek, penawaran harga, & invoice otomatis",
+      "Kalkulasi harga custom cerdas, pemrosesan dokumen/gambar AI, & asisten analitik laporan",
+      "Aturan bisnis, margin, dan hak akses tetap dikontrol penuh oleh database perusahaan Anda",
     ],
   },
 ];

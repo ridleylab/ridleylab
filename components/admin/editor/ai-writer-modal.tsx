@@ -36,7 +36,8 @@ const toneOptions = [
 
 const ctaOptions: Array<{ value: ArticleCtaTarget; label: string }> = [
   { value: "auto", label: "Otomatis sesuai topik" },
-  { value: "websiteSeo", label: "Website SEO & AI CMS (/services/website-seo)" },
+  { value: "websiteSeo", label: "Website SEO, GEO & AI CMS (/services/website-seo)" },
+  { value: "customApp", label: "Custom Web & Mobile App (/services/custom-app)" },
   { value: "onlineMentoring", label: "Online Mentoring (/services/online-mentoring)" },
   { value: "offlineMentoring", label: "Offline Mentoring (/services/offline-mentoring)" },
   { value: "onlineCourse", label: "Online Course (/services/online-course)" },

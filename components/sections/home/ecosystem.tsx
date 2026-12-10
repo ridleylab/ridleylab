@@ -28,7 +28,7 @@ const STAGES = [
     step: "Tahap 03",
     title: "Custom Web & Mobile App",
     description:
-      "Ketika prospek dan proyek makin banyak, spreadsheet manual mulai kewalahan. Kami bangun sistem ERP, manajemen proyek, portal owner/funder, hingga CRM WhatsApp Cloud API sesuai SOP Anda.",
+      "Ketika operasional, cabang, dan data pelanggan makin besar, spreadsheet manual mulai kewalahan. Kami bangun sistem web maupun mobile app (seperti dashboard operasional, CRM, ERP, booking, portal klien, hingga otomasi AI) sesuai SOP Anda.",
     outcome: "Operasional rapi, bisa Non-AI ataupun Agentic AI, bertahap sesuai prioritas.",
     href: customAppService.path,
     linkLabel: "Pelajari Custom App",

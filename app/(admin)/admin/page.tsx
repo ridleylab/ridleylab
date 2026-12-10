@@ -110,7 +110,8 @@ export default async function AdminDashboardPage() {
     },
     {
       title: "Kelola Portfolio",
-      description: "Tambah portofolio pelatihan AI atau website klien.",
+      description:
+        "Tambah portofolio pelatihan AI, website SEO, atau web/mobile app.",
       href: "/admin/portfolio/pelatihan-ai",
       icon: Briefcase,
     },
@@ -238,11 +239,10 @@ export default async function AdminDashboardPage() {
                   </td>
                   <td className="px-6 py-4">
                     <span
-                      className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${
-                        post.draft
+                      className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${post.draft
                           ? "bg-amber-50 text-amber-700 border border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-900"
                           : "bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-900"
-                      }`}
+                        }`}
                     >
                       {post.draft ? "Draft" : "Published"}
                     </span>

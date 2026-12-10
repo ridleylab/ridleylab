@@ -25,6 +25,7 @@ const articleCtaTargets = [
   "offlineMentoring",
   "onlineCourse",
   "websiteSeo",
+  "customApp",
 ] as const;
 
 export type ArticleCtaTarget = (typeof articleCtaTargets)[number];
@@ -43,7 +44,10 @@ function getCtaInstruction(ctaTarget: ArticleCtaTarget): string {
   switch (ctaTarget) {
     case "websiteSeo":
       return `7. Tutup "content" dengan ajakan bertindak (CTA) relevan dan sertakan persis 1 tombol CTA HTML semantik berikut:
-   <p><a data-type="cta-button" class="article-cta-btn" href="/services/website-seo" target="_blank" rel="noopener noreferrer">Pelajari Website SEO &amp; AI CMS</a></p>`;
+   <p><a data-type="cta-button" class="article-cta-btn" href="/services/website-seo" target="_blank" rel="noopener noreferrer">Pelajari Website SEO, GEO &amp; AI CMS</a></p>`;
+    case "customApp":
+      return `7. Tutup "content" dengan ajakan bertindak (CTA) relevan dan sertakan persis 1 tombol CTA HTML semantik berikut:
+   <p><a data-type="cta-button" class="article-cta-btn" href="/services/custom-app" target="_blank" rel="noopener noreferrer">Konsultasi Custom Web &amp; Mobile App</a></p>`;
     case "onlineMentoring":
       return `7. Tutup "content" dengan ajakan bertindak (CTA) relevan dan sertakan persis 1 tombol CTA HTML semantik berikut:
    <p><a data-type="cta-button" class="article-cta-btn" href="/services/online-mentoring" target="_blank" rel="noopener noreferrer">Konsultasi Online Mentoring RidleyLab</a></p>`;
@@ -56,8 +60,10 @@ function getCtaInstruction(ctaTarget: ArticleCtaTarget): string {
     case "auto":
     default:
       return `7. Tutup "content" dengan ajakan bertindak (CTA) relevan dan sertakan persis 1 tombol CTA HTML semantik yang paling cocok dengan topik artikel:
-   - Jika topik membahas SEO website, Google Search, Schema.org, Google Business Profile (GBP), PageSpeed, atau AI-CMS, gunakan:
-     <p><a data-type="cta-button" class="article-cta-btn" href="/services/website-seo" target="_blank" rel="noopener noreferrer">Pelajari Website SEO &amp; AI CMS</a></p>
+   - Jika topik membahas Custom Web App, Mobile App (Android/iOS), ERP internal, manajemen proyek, CRM WhatsApp Cloud API, atau Agentic AI, gunakan:
+     <p><a data-type="cta-button" class="article-cta-btn" href="/services/custom-app" target="_blank" rel="noopener noreferrer">Konsultasi Custom Web &amp; Mobile App</a></p>
+   - Jika topik membahas SEO website, GEO / AI SEO (Google AI Overviews, ChatGPT, Perplexity), Schema.org, Google Business Profile (GBP), PageSpeed, atau AI-CMS, gunakan:
+     <p><a data-type="cta-button" class="article-cta-btn" href="/services/website-seo" target="_blank" rel="noopener noreferrer">Pelajari Website SEO, GEO &amp; AI CMS</a></p>
    - Jika topik membahas social media, TikTok/Instagram, sistem konten tim, SOP produksi konten, atau AI marketing umum, gunakan:
      <p><a data-type="cta-button" class="article-cta-btn" href="/services/online-mentoring" target="_blank" rel="noopener noreferrer">Konsultasi Online Mentoring RidleyLab</a></p>`;
   }
@@ -92,7 +98,7 @@ export async function generateSEO(content: string, focusKeyword?: string) {
       ? `Sertakan focus keyword "${parsed.data.focusKeyword}" secara natural di awal judul maupun meta description.`
       : "";
 
-    const prompt = `Anda adalah spesialis SEO bahasa Indonesia untuk RidleyLab (platform pelatihan AI Social Media Marketing & layanan Website SEO + AI CMS untuk bisnis & brand di Indonesia).
+    const prompt = `Anda adalah spesialis SEO bahasa Indonesia untuk RidleyLab (AI & Digital Systems Lab untuk bisnis & brand di Indonesia: pelatihan AI Social Media Marketing, Website SEO & GEO AI-CMS, serta Custom Web & Mobile App).
 Berdasarkan konten artikel berikut, buat:
 1. "title": Judul artikel SEO-friendly maksimal 60 karakter.
 2. "description": Meta description persuasif antara 120 hingga 155 karakter.
@@ -218,7 +224,7 @@ export async function generateFullArticle(input: string | ArticleBriefInput) {
 
     const ctaInstruction = getCtaInstruction(ctaTarget);
 
-    const prompt = `Anda adalah senior content strategist & SEO specialist berbahasa Indonesia untuk RidleyLab (platform pelatihan AI Social Media Marketing & layanan Website SEO + AI CMS untuk bisnis & brand di Indonesia).
+    const prompt = `Anda adalah senior content strategist & SEO specialist berbahasa Indonesia untuk RidleyLab (AI & Digital Systems Lab untuk bisnis & brand di Indonesia: pelatihan AI Social Media Marketing, Website SEO & GEO AI-CMS, serta Custom Web & Mobile App).
 
 Susun artikel blog SEO yang mendalam dan komprehensif dari brief berikut:
 - Topik Utama: "${topic}"
@@ -230,7 +236,7 @@ Ketentuan Kualitas & Struktur (WAJIB DIPATUHI):
 1. Panjang artikel antara 1.200 hingga 1.600 kata. Tulis substansial, konkret, tidak normatif/klise.
 2. Paragraf pembuka langsung menjawab kebutuhan audiens dan menyebut focus keyword secara natural.
 3. Gunakan struktur heading HTML rapi: 4 sampai 5 heading <h2> serta beberapa <h3> pendukung di dalamnya. Jangan pakai tag <h1>.
-4. Sertakan contoh nyata penerapan untuk bisnis & brand di Indonesia (sesuai topik: misalnya alur riset ide & prompt AI di dalam <blockquote>, SOP tim konten, funnel DM/WA, atau checklist audit SEO teknikal, Schema.org, Google Business Profile, dan AI-CMS).
+4. Sertakan contoh nyata penerapan untuk bisnis & brand di Indonesia (sesuai topik: misalnya alur riset ide & prompt AI di dalam <blockquote>, SOP tim konten, funnel DM/WA, checklist audit SEO & GEO AI Search, atau arsitektur ERP/CRM, WhatsApp Cloud API, dan Custom Web & Mobile App).
 5. Gunakan daftar poin (<ul><li> atau <ol><li>) dan penebalan (<strong>) agar artikel nyaman dipindai pembaca.
 6. JANGAN masukkan bagian FAQ ke dalam "content" HTML. Sebagai gantinya, susun tepat 3 tanya-jawab ringkas dan praktis di field JSON "faqs" (yang otomatis dirender sebagai Accordion FAQ + Schema FAQPage).
 ${ctaInstruction}

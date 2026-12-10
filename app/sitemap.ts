@@ -1,10 +1,10 @@
 import { MetadataRoute } from "next";
 import { getAllPosts, getCategoryList } from "@/lib/posts";
 import { siteConfig } from "@/config/site";
-import { programs, websiteSeoService } from "@/config/programs";
+import { customAppService, programs, websiteSeoService } from "@/config/programs";
 import { locations } from "@/config/locations";
 
-const STATIC_LAST_UPDATED = new Date("2026-11-30T00:00:00Z");
+const STATIC_LAST_UPDATED = new Date("2026-12-10T00:00:00Z");
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteUrl = siteConfig.url;
@@ -21,6 +21,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: programs.onlineMentoring.path, priority: 0.9, changeFrequency: "weekly" as const },
     { path: programs.offlineMentoring.path, priority: 0.9, changeFrequency: "weekly" as const },
     { path: websiteSeoService.path, priority: 0.9, changeFrequency: "weekly" as const },
+    { path: customAppService.path, priority: 0.9, changeFrequency: "weekly" as const },
     { path: "/portfolio", priority: 0.8, changeFrequency: "monthly" as const },
     { path: "/about", priority: 0.8, changeFrequency: "monthly" as const },
     { path: "/blog", priority: 0.8, changeFrequency: "daily" as const },

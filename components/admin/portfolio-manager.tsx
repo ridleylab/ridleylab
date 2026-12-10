@@ -23,7 +23,10 @@ import {
   togglePortfolioPublishAction,
 } from "@/app/(admin)/admin/portfolio/actions";
 import type { AdminPortfolioRecord, PortfolioKind } from "@/lib/portfolio";
-import { PORTFOLIO_INDUSTRY_OPTIONS } from "@/config/portfolio";
+import {
+  PORTFOLIO_INDUSTRY_OPTIONS,
+  type AppPortfolioGalleryItem,
+} from "@/config/portfolio";
 import MediaPickerModal, {
   type MediaAssetItem,
 } from "@/components/admin/editor/media-picker-modal";
@@ -57,12 +60,57 @@ interface PortfolioFormState {
   highlightsText: string;
   domain: string;
   websiteUrl: string;
+  videoUrl: string;
+  badgeLabel: string;
+  galleryText: string;
   sortOrder: number;
   published: boolean;
 }
 
 const MAX_UPLOAD_BYTES = 4 * 1024 * 1024;
 const CUSTOM_INDUSTRY_VALUE = "__custom__";
+const APP_BADGE_OPTIONS = [
+  "Agentic AI",
+  "Non-AI System",
+  "Custom ERP",
+  "Web & Mobile App",
+] as const;
+
+function serializeGalleryText(gallery: AppPortfolioGalleryItem[]): string {
+  return gallery
+    .map((item) =>
+      [item.module || "", item.title || "", item.src || "", item.caption || ""]
+        .join(" | ")
+        .trim()
+    )
+    .filter((line) => line.length > 0)
+    .join("\n");
+}
+
+function parseGalleryText(text: string): AppPortfolioGalleryItem[] {
+  return text
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => line.length > 0)
+    .map((line) => {
+      const parts = line.split("|").map((p) => p.trim());
+      if (parts.length >= 3) {
+        const [mod, title, src, ...rest] = parts;
+        const caption = rest.join(" | ").trim();
+        return {
+          src,
+          title: title || "Screenshot Layar",
+          ...(mod ? { module: mod } : {}),
+          ...(caption ? { caption } : {}),
+        };
+      }
+      if (parts.length === 2) {
+        return { src: parts[1], title: parts[0] || "Screenshot Layar" };
+      }
+      return { src: parts[0], title: "Screenshot Layar" };
+    })
+    .filter((item) => item.src.length > 0);
+}
 
 function toSlug(value: string): string {
   return value
@@ -89,7 +137,9 @@ function createEmptyForm(
     program:
       type === "mentoring"
         ? "Offline Mentoring 8x Pertemuan"
-        : "Website SEO & AI CMS",
+        : type === "app"
+          ? "Custom Web & Mobile App"
+          : "Website SEO & AI CMS",
     period: type === "mentoring" ? "" : "Live Production",
     image: "",
     imageAlt: "",
@@ -98,6 +148,9 @@ function createEmptyForm(
     highlightsText: "",
     domain: "",
     websiteUrl: "",
+    videoUrl: "",
+    badgeLabel: type === "app" ? "Agentic AI" : "",
+    galleryText: "",
     sortOrder: nextSortOrder,
     published: true,
   };
@@ -123,6 +176,9 @@ function formFromRecord(record: AdminPortfolioRecord): PortfolioFormState {
     highlightsText: record.highlights.join("\n"),
     domain: record.domain,
     websiteUrl: record.websiteUrl,
+    videoUrl: record.videoUrl,
+    badgeLabel: record.badgeLabel || (record.type === "app" ? "Agentic AI" : ""),
+    galleryText: serializeGalleryText(record.gallery),
     sortOrder: record.sortOrder,
     published: record.published,
   };
@@ -287,6 +343,11 @@ export default function PortfolioManager({
       highlights,
       domain: formState.domain,
       websiteUrl: formState.websiteUrl,
+      videoUrl: formState.videoUrl,
+      badgeLabel: formState.badgeLabel,
+      ...(formState.type === "app"
+        ? { gallery: parseGalleryText(formState.galleryText) }
+        : {}),
       sortOrder: Number.isFinite(formState.sortOrder)
         ? Math.max(0, Math.round(formState.sortOrder))
         : 0,
@@ -378,7 +439,9 @@ export default function PortfolioManager({
             placeholder={
               mode === "mentoring"
                 ? "Cari klien, kategori, kota..."
-                : "Cari klien, domain, industri..."
+                : mode === "app"
+                  ? "Cari aplikasi, klien, industri..."
+                  : "Cari klien, domain, industri..."
             }
             className="w-full pl-9 pr-4 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-sm text-zinc-950 dark:text-zinc-50 placeholder-zinc-400 outline-none focus:border-zinc-950 dark:focus:border-zinc-400"
           />
@@ -498,13 +561,32 @@ export default function PortfolioManager({
                       </span>
                     </>
                   )}
+                  {item.type === "app" && (
+                    <>
+                      {item.badgeLabel && (
+                        <>
+                          <span>·</span>
+                          <span className="font-mono text-zinc-700 dark:text-zinc-300">
+                            {item.badgeLabel}
+                          </span>
+                        </>
+                      )}
+                      {item.gallery.length > 0 && (
+                        <>
+                          <span>·</span>
+                          <span>{item.gallery.length} layar</span>
+                        </>
+                      )}
+                    </>
+                  )}
                 </div>
 
-                {item.type === "mentoring" && item.resultMetric && (
-                  <p className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 px-3 py-2">
-                    {item.resultMetric}
-                  </p>
-                )}
+                {(item.type === "mentoring" || item.type === "app") &&
+                  item.resultMetric && (
+                    <p className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 px-3 py-2">
+                      {item.resultMetric}
+                    </p>
+                  )}
 
                 <p className="text-xs text-zinc-600 dark:text-zinc-400 line-clamp-2 leading-relaxed flex-1">
                   {item.details}
@@ -564,7 +646,9 @@ export default function PortfolioManager({
             ? `Edit: ${formState.name}`
             : mode === "mentoring"
               ? "Tambah Portofolio Pelatihan AI"
-              : "Tambah Portofolio Website SEO"
+              : mode === "app"
+                ? "Tambah Portofolio Web & Mobile App"
+                : "Tambah Portofolio Website SEO"
         }
         description="Perubahan langsung tersimpan ke Neon DB dan diperbarui di halaman /portfolio serta layanan terkait."
         size="lg"
@@ -817,6 +901,107 @@ export default function PortfolioManager({
                   />
                 </div>
               </>
+            ) : formState.type === "app" ? (
+              <>
+                <div>
+                  <label
+                    htmlFor="pf-badge-label"
+                    className="block text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1.5"
+                  >
+                    Tipe Teknologi Sistem
+                  </label>
+                  <div className="relative">
+                    <select
+                      id="pf-badge-label"
+                      value={formState.badgeLabel}
+                      onChange={(e) =>
+                        setFormState((prev) => ({
+                          ...prev,
+                          badgeLabel: e.target.value,
+                        }))
+                      }
+                      className="w-full appearance-none pl-3.5 pr-10 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-sm text-zinc-950 dark:text-zinc-50 outline-none focus:border-zinc-950 dark:focus:border-zinc-400 cursor-pointer"
+                    >
+                      {APP_BADGE_OPTIONS.map((opt) => (
+                        <option key={opt} value={opt}>
+                          {opt}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown
+                      size={15}
+                      aria-hidden="true"
+                      className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-zinc-400"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="pf-app-metric"
+                    className="block text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1.5"
+                  >
+                    Ringkasan Skala / Modul
+                  </label>
+                  <input
+                    id="pf-app-metric"
+                    type="text"
+                    value={formState.resultMetric}
+                    onChange={(e) =>
+                      setFormState((prev) => ({
+                        ...prev,
+                        resultMetric: e.target.value,
+                      }))
+                    }
+                    placeholder="Contoh: 5 Modul ERP · 20 Layar + WA Cloud AI"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-sm text-zinc-950 dark:text-zinc-50 outline-none focus:border-zinc-950 dark:focus:border-zinc-400"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="pf-video-url"
+                    className="block text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1.5"
+                  >
+                    Link Video Demo YouTube (Opsional)
+                  </label>
+                  <input
+                    id="pf-video-url"
+                    type="text"
+                    value={formState.videoUrl}
+                    onChange={(e) =>
+                      setFormState((prev) => ({
+                        ...prev,
+                        videoUrl: e.target.value,
+                      }))
+                    }
+                    placeholder="https://youtu.be/..."
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-sm font-mono text-zinc-950 dark:text-zinc-50 outline-none focus:border-zinc-950 dark:focus:border-zinc-400"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="pf-app-website-url"
+                    className="block text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1.5"
+                  >
+                    URL Website / App Terkait (Opsional)
+                  </label>
+                  <input
+                    id="pf-app-website-url"
+                    type="text"
+                    value={formState.websiteUrl}
+                    onChange={(e) =>
+                      setFormState((prev) => ({
+                        ...prev,
+                        websiteUrl: e.target.value,
+                      }))
+                    }
+                    placeholder="https://..."
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-sm font-mono text-zinc-950 dark:text-zinc-50 outline-none focus:border-zinc-950 dark:focus:border-zinc-400"
+                  />
+                </div>
+              </>
             ) : (
               <>
                 <div>
@@ -873,12 +1058,14 @@ export default function PortfolioManager({
                 <p className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
                   {formState.type === "mentoring"
                     ? "Foto Dokumentasi Kelas / Bukti Hasil"
-                    : "Screenshot Website (Opsional)"}
+                    : formState.type === "app"
+                      ? "Gambar Cover Utama Aplikasi"
+                      : "Screenshot Website (Opsional)"}
                 </p>
                 <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
-                  {formState.type === "mentoring"
-                    ? "Upload langsung ke folder Portfolio atau pilih dari galeri."
-                    : "Kosongkan untuk menampilkan preview bingkai browser otomatis."}
+                  {formState.type === "website"
+                    ? "Kosongkan untuk menampilkan preview bingkai browser otomatis."
+                    : "Upload langsung ke folder Portfolio atau pilih dari galeri."}
                 </p>
               </div>
 
@@ -950,6 +1137,30 @@ export default function PortfolioManager({
               </div>
             )}
           </div>
+
+          {formState.type === "app" && (
+            <div>
+              <label
+                htmlFor="pf-gallery-text"
+                className="block text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1.5"
+              >
+                Daftar Galeri Layar Explorer (1 baris per layar: Modul | Judul | Path/URL | Keterangan)
+              </label>
+              <textarea
+                id="pf-gallery-text"
+                rows={4}
+                value={formState.galleryText}
+                onChange={(e) =>
+                  setFormState((prev) => ({
+                    ...prev,
+                    galleryText: e.target.value,
+                  }))
+                }
+                placeholder="Sales | Inbox WhatsApp Cloud AI | /images/portfolio/citilex-app/00-salesmodule-wa-cloud-ai-agent.png | Deskripsi singkat layar"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-xs font-mono text-zinc-950 dark:text-zinc-50 outline-none focus:border-zinc-950 dark:focus:border-zinc-400"
+              />
+            </div>
+          )}
 
           {/* Description & Highlights */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

@@ -13,11 +13,11 @@ const ORBITS = [
 ];
 
 const NODES = [
-  { label: ["AI", "Marketing"], orbit: 2, angle: 5.55, speed: 0.04, r: 9 },
-  { label: ["Website", "SEO & GEO"], orbit: 0, angle: 1.35, speed: -0.032, r: 11 },
-  { label: ["Custom", "Web App"], orbit: 1, angle: 3.1, speed: 0.028, r: 13 },
-  { label: ["Mobile", "Apps"], orbit: 3, angle: 4.35, speed: -0.036, r: 12 },
-  { label: ["Agentic", "AI"], orbit: 0, angle: 0.25, speed: 0.03, r: 11 },
+  { label: ["AI", "Marketing"], orbit: 4, angle: 3.3, speed: 0.028, r: 11 },
+  { label: ["Website", "SEO & GEO"], orbit: 0, angle: 0.35, speed: 0.025, r: 11 },
+  { label: ["Custom", "Web App"], orbit: 1, angle: 1.55, speed: 0.026, r: 12 },
+  { label: ["Mobile", "App"], orbit: 3, angle: 4.5, speed: 0.029, r: 12 },
+  { label: ["Agentic", "AI"], orbit: 2, angle: 5.7, speed: 0.024, r: 11 },
 ];
 
 // Pseudo-random deterministik supaya tampilan konsisten tiap load.
@@ -157,9 +157,16 @@ export default function OrbitField() {
       ctx.strokeStyle = col(fg, 0.35);
       ctx.stroke();
 
-      // Node berlabel
+      // Node berlabel dengan anti-tabrakan label
       ctx.font = '12px ui-monospace, SFMono-Regular, Menlo, monospace';
       ctx.textBaseline = "middle";
+      const placedBoxes: Array<{
+        x1: number;
+        y1: number;
+        x2: number;
+        y2: number;
+      }> = [];
+
       pts.forEach(({ n, x, y }) => {
         const g = ctx.createRadialGradient(x, y, 0, x, y, n.r);
         g.addColorStop(0, col(fg, 0.95));
@@ -170,25 +177,53 @@ export default function OrbitField() {
         ctx.fillStyle = g;
         ctx.fill();
 
-        if (n.r > 9) {
-          ctx.beginPath();
-          ctx.arc(x, y, n.r * 1.85, 0, Math.PI * 2);
-          ctx.strokeStyle = col(fg, 0.2);
-          ctx.stroke();
-        }
+        ctx.beginPath();
+        ctx.arc(x, y, n.r * 1.8, 0, Math.PI * 2);
+        ctx.strokeStyle = col(fg, 0.22);
+        ctx.stroke();
 
         const textW = Math.max(...n.label.map((l) => ctx.measureText(l).width));
-        const gap = n.r * (n.r > 9 ? 1.85 : 1) + 10;
+        const textH = n.label.length * 14 + 6;
+        const gap = n.r * 1.8 + 10;
         let right = x >= cx;
-        if (right && x + gap + textW > w - 4) right = false;
-        if (!right && x - gap - textW < 4) right = true;
+        if (right && x + gap + textW > w - 6) right = false;
+        if (!right && x - gap - textW < 6) right = true;
+
+        const boxX1 = right ? x + gap : x - gap - textW;
+        const boxX2 = boxX1 + textW;
+        let labelCenterY = y;
+
+        const overlaps = (cyTest: number) => {
+          const y1 = cyTest - textH / 2;
+          const y2 = cyTest + textH / 2;
+          return placedBoxes.some(
+            (b) => boxX1 < b.x2 + 6 && boxX2 + 6 > b.x1 && y1 < b.y2 + 4 && y2 + 4 > b.y1
+          );
+        };
+
+        for (let step = 1; step <= 4 && overlaps(labelCenterY); step++) {
+          const dir = step % 2 === 1 ? 1 : -1;
+          const shift = Math.ceil(step / 2) * 22 * dir;
+          const candidate = y + shift;
+          if (candidate - textH / 2 >= 8 && candidate + textH / 2 <= h - 8) {
+            labelCenterY = candidate;
+          }
+        }
+
+        placedBoxes.push({
+          x1: boxX1,
+          y1: labelCenterY - textH / 2,
+          x2: boxX2,
+          y2: labelCenterY + textH / 2,
+        });
+
         ctx.textAlign = right ? "left" : "right";
         ctx.fillStyle = col(fg, 0.78);
         n.label.forEach((line, i) => {
           ctx.fillText(
             line,
             x + (right ? gap : -gap),
-            y + (i - (n.label.length - 1) / 2) * 14
+            labelCenterY + (i - (n.label.length - 1) / 2) * 14
           );
         });
       });
@@ -271,7 +306,7 @@ export default function OrbitField() {
       ref={hostRef}
       className="relative w-full h-full select-none"
       role="img"
-      aria-label="Diagram orbit sistem RidleyLab: AI Marketing, Website SEO dan GEO, Custom Web App, Mobile Apps, dan Agentic AI"
+      aria-label="Diagram orbit sistem RidleyLab: AI Marketing, Website SEO dan GEO, Custom Web App, Mobile App, dan Agentic AI"
     >
       <canvas ref={canvasRef} className="h-full w-full block" />
       <div className="pointer-events-none absolute inset-0 grid place-items-center">

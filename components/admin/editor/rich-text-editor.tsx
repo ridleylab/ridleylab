@@ -32,7 +32,7 @@ import {
   UploadCloud,
 } from "lucide-react";
 import { getWhatsAppUrl } from "@/config/site";
-import { programs, websiteSeoService } from "@/config/programs";
+import { customAppService, programs, websiteSeoService } from "@/config/programs";
 import { uploadFiles } from "@/utils/uploadthing";
 import { Button } from "@/components/ui/button";
 import { Modal } from "@/components/ui/modal";
@@ -548,7 +548,12 @@ function MenuBar({ editor, onOpenMediaGallery }: MenuBarProps) {
               {
                 label: "Website SEO & AI CMS",
                 href: websiteSeoService.path,
-                text: "Pelajari Website SEO & AI CMS",
+                text: "Pelajari Website SEO, GEO & AI CMS",
+              },
+              {
+                label: "Custom Web & Mobile App",
+                href: customAppService.path,
+                text: "Konsultasi Custom Web & Mobile App",
               },
               {
                 label: "WhatsApp",

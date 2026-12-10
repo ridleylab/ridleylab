@@ -49,7 +49,7 @@ const portfolioInputSchema = z.object({
   websiteUrl: z.string().trim().max(500).optional().default(""),
   videoUrl: z.string().trim().max(500).optional().default(""),
   badgeLabel: z.string().trim().max(80).optional().default(""),
-  gallery: z.array(galleryItemSchema).max(12).optional(),
+  gallery: z.array(galleryItemSchema).max(30).optional(),
   sortOrder: z.number().int().min(0).max(9999).optional().default(0),
   published: z.boolean().optional().default(true),
 });

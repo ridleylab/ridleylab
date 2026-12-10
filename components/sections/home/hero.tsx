@@ -29,10 +29,11 @@ export default function HomeHero() {
               className="rise text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-xl mb-8"
               style={{ animationDelay: "90ms" }}
             >
-              Kami membantu Bisnis &amp; Brand bertumbuh lewat tiga pilar terhubung:
-              Pelatihan AI Social Media Marketing (Instagram &amp; TikTok), Website
-              SEO &amp; GEO (AI Search) AI-CMS, serta pembuatan Custom Web &amp;
-              Mobile App (Non-AI maupun Agentic AI) sesuai SOP tim Anda.
+              Kami membantu Bisnis &amp; Brand bertumbuh lewat tiga layanan
+              utama: Pelatihan AI Social Media Marketing (Instagram &amp;
+              TikTok), Website SEO &amp; GEO (AI Search) AI-CMS, serta pembuatan
+              Custom Web &amp; Mobile App (Non-AI maupun Agentic AI) sesuai SOP
+              tim Anda.
             </p>
 
             <div
@@ -40,7 +41,7 @@ export default function HomeHero() {
               style={{ animationDelay: "150ms" }}
             >
               <ButtonLink href="#pillars" variant="primary" size="lg">
-                <span>Eksplorasi 3 Pilar</span>
+                <span>Lihat 3 Layanan</span>
                 <ArrowRight size={17} />
               </ButtonLink>
               <ButtonLink

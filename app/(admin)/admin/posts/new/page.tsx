@@ -12,6 +12,7 @@ const validCtaTargets: ReadonlySet<string> = new Set<ArticleCtaTarget>([
   "offlineMentoring",
   "onlineCourse",
   "websiteSeo",
+  "customApp",
 ]);
 
 export const metadata = {

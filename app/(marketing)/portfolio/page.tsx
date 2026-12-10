@@ -41,7 +41,9 @@ export default async function PortfolioPage() {
 
   return (
     <>
-      <JsonLd data={getPortfolioSchemaGraph(mentoringItems, websiteItems)} />
+      <JsonLd
+        data={getPortfolioSchemaGraph(mentoringItems, websiteItems, appItems)}
+      />
 
       <Section
         variant="default"

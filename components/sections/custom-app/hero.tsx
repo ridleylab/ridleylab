@@ -114,8 +114,9 @@ export default function CustomAppHero() {
                     </span>
                   </div>
                   <p className="text-xs text-zinc-600 dark:text-zinc-400">
-                    Manajemen proyek, portal owner &amp; funder, inventory, HRD,
-                    finance, dan escrow sesuai SOP.
+                    Dashboard operasional, ERP, inventory, manajemen proyek,
+                    sistem booking, HRD, finance, hingga portal klien &amp;
+                    cabang.
                   </p>
                 </div>
 
@@ -130,8 +131,9 @@ export default function CustomAppHero() {
                     </span>
                   </div>
                   <p className="text-xs text-zinc-600 dark:text-zinc-400">
-                    AI Sales Agent di WhatsApp, ekstraksi prospek otomatis,
-                    kalkulator HPP, dan Visual Estimator AI.
+                    AI Customer &amp; Sales Agent di WhatsApp, ekstraksi data
+                    &amp; dokumen otomatis, kalkulasi penawaran cerdas, dan
+                    asisten analitik.
                   </p>
                 </div>
 

@@ -15,9 +15,9 @@ export default function CustomAppPricing() {
             Dua Skema Kerja Sama Sesuai Kesiapan Tim Anda
           </h2>
           <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
-            Pilih layanan terkelola lengkap dengan maintenance server harian,
-            atau pengembangan custom penuh yang dapat dipecah bertahap sesuai
-            prioritas modul perusahaan.
+            Pilih sistem siap pakai dari modul RidleyLab yang tinggal
+            disesuaikan dengan bisnis Anda, atau bangun aplikasi dari nol secara
+            bertahap untuk alur kerja unik perusahaan.
           </p>
         </div>
 
@@ -52,15 +52,41 @@ export default function CustomAppPricing() {
                     </span>
                   </div>
 
-                  <p
+                  <div
                     className={
                       isHighlighted
-                        ? "text-sm text-zinc-300 leading-relaxed pb-6 border-b border-zinc-800"
-                        : "text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed pb-6 border-b border-zinc-200 dark:border-zinc-800"
+                        ? "pb-6 border-b border-zinc-800 space-y-4"
+                        : "pb-6 border-b border-zinc-200 dark:border-zinc-800 space-y-4"
                     }
                   >
-                    {scheme.audience}
-                  </p>
+                    <p
+                      className={
+                        isHighlighted
+                          ? "text-sm text-zinc-300 leading-relaxed"
+                          : "text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed"
+                      }
+                    >
+                      {scheme.audience}
+                    </p>
+
+                    {scheme.readyModules && scheme.readyModules.length > 0 && (
+                      <div>
+                        <p className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2">
+                          Modul siap pakai (tinggal disesuaikan):
+                        </p>
+                        <div className="flex flex-wrap gap-1.5">
+                          {scheme.readyModules.map((mod) => (
+                            <span
+                              key={mod}
+                              className="rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 px-2.5 py-1 text-xs font-medium text-zinc-800 dark:text-zinc-200"
+                            >
+                              {mod}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
 
                   {/* Setup / Development */}
                   <div
@@ -160,13 +186,13 @@ export default function CustomAppPricing() {
         <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/60 p-6 sm:p-8 mb-8">
           <div className="max-w-2xl mb-6">
             <h3 className="text-xl sm:text-2xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 mb-2">
-              Contoh Skema Pengerjaan Bertahap untuk Aplikasi Besar
+              Contoh Skema Pengerjaan Bertahap untuk Full Custom Development
             </h3>
             <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-              Jika perusahaan Anda membutuhkan platform besar dengan banyak role
-              user, pengembangan tidak harus dibayar langsung di depan. Kita
-              bisa mulai dari modul paling prioritas di Tahap 1, lalu buka
-              tahap berikutnya saat bisnis sudah berjalan.
+              Pada skema Full Custom Development, proyek berskala besar dengan
+              banyak role user tidak harus dibayar sekaligus di depan. Anda
+              bisa memulai dari modul prioritas di Tahap 1 agar sistem langsung
+              dipakai tim, lalu membuka modul lanjutan saat bisnis bertumbuh.
             </p>
           </div>
 

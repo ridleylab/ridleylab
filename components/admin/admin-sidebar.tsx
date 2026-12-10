@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   BookOpen,
   ChevronsUpDown,
+  Code2,
   ExternalLink,
   FileText,
   Folder,
@@ -59,6 +60,11 @@ const navPortfolio = [
     name: "Website SEO AI CMS",
     href: "/admin/portfolio/website-seo",
     icon: Globe,
+  },
+  {
+    name: "Web & Mobile App",
+    href: "/admin/portfolio/custom-app",
+    icon: Code2,
   },
 ];
 

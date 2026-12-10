@@ -8,14 +8,28 @@ export const size = {
 };
 
 export const contentType = "image/png";
-export const alt =
-  "RidleyLab - Pelatihan AI Social Media Marketing & Pembuatan Website SEO AI CMS";
+export const alt = "RidleyLab - AI & Digital Systems Lab untuk Bisnis & Brand";
 
 export default async function OpenGraphImage() {
   const logoBuffer = await readFile(
     path.join(process.cwd(), "public", "images", "brand", "ridleylab-logo-white.png")
   );
   const logoSrc = `data:image/png;base64,${logoBuffer.toString("base64")}`;
+
+  const services = [
+    {
+      title: "Pelatihan AI Social Media Marketing",
+      subtitle: "Online Course · Online Mentoring · Offline Mentoring",
+    },
+    {
+      title: "Website SEO, GEO & AI-CMS",
+      subtitle: "Domain Sendiri · Google SEO & AI Search · Maintenance Bulanan",
+    },
+    {
+      title: "Custom Web & Mobile App",
+      subtitle: "Non-AI & Agentic AI · Terima Beres & Full Custom Bertahap",
+    },
+  ];
 
   return new ImageResponse(
     (
@@ -28,16 +42,16 @@ export default async function OpenGraphImage() {
           justifyContent: "space-between",
           backgroundColor: "#09090b",
           color: "#fafafa",
-          padding: "56px 72px",
+          padding: "46px 64px",
           fontFamily: "sans-serif",
           position: "relative",
         }}
       >
-        {/* Subtle monochrome grid accent */}
+        {/* Subtle monochrome frame border */}
         <div
           style={{
             position: "absolute",
-            inset: "24px",
+            inset: "22px",
             border: "1px solid rgba(255,255,255,0.12)",
             borderRadius: "24px",
             display: "flex",
@@ -63,8 +77,8 @@ export default async function OpenGraphImage() {
             <img
               src={logoSrc}
               alt="RidleyLab"
-              width={210}
-              height={70}
+              width={195}
+              height={65}
               style={{ objectFit: "contain" }}
             />
           </div>
@@ -75,96 +89,77 @@ export default async function OpenGraphImage() {
               padding: "8px 18px",
               borderRadius: "9999px",
               border: "1px solid rgba(255,255,255,0.2)",
-              fontSize: "16px",
+              fontSize: "15px",
               color: "#d4d4d8",
               letterSpacing: "0.08em",
               textTransform: "uppercase",
             }}
           >
-            AI Marketing Lab
+            AI &amp; Digital Systems Lab
           </div>
         </div>
 
-        {/* Main copy: 2 equal service pillars */}
+        {/* Main copy: 3 services */}
         <div
           style={{
             display: "flex",
             flexDirection: "column",
-            gap: "24px",
-            maxWidth: "1020px",
+            gap: "16px",
+            maxWidth: "1040px",
             position: "relative",
           }}
         >
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              gap: "8px",
-            }}
-          >
+          {services.map((item, idx) => (
             <div
+              key={item.title}
               style={{
                 display: "flex",
-                fontSize: "40px",
-                fontWeight: 700,
-                lineHeight: 1.15,
-                letterSpacing: "-0.025em",
-                color: "#ffffff",
+                flexDirection: "column",
+                gap: "16px",
               }}
             >
-              Pelatihan AI Social Media Marketing
+              {idx > 0 && (
+                <div
+                  style={{
+                    display: "flex",
+                    width: "100%",
+                    height: "1px",
+                    backgroundColor: "rgba(255,255,255,0.12)",
+                  }}
+                />
+              )}
+              <div
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "6px",
+                }}
+              >
+                <div
+                  style={{
+                    display: "flex",
+                    fontSize: "32px",
+                    fontWeight: 700,
+                    lineHeight: 1.15,
+                    letterSpacing: "-0.02em",
+                    color: "#ffffff",
+                  }}
+                >
+                  {item.title}
+                </div>
+                <div
+                  style={{
+                    display: "flex",
+                    fontSize: "19px",
+                    color: "#a1a1aa",
+                    lineHeight: 1.35,
+                  }}
+                >
+                  {item.subtitle}
+                </div>
+              </div>
             </div>
-            <div
-              style={{
-                display: "flex",
-                fontSize: "21px",
-                color: "#a1a1aa",
-                lineHeight: 1.4,
-              }}
-            >
-              Online Course · Online Mentoring · Offline Mentoring
-            </div>
-          </div>
-
-          <div
-            style={{
-              display: "flex",
-              width: "100%",
-              height: "1px",
-              backgroundColor: "rgba(255,255,255,0.12)",
-            }}
-          />
-
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              gap: "8px",
-            }}
-          >
-            <div
-              style={{
-                display: "flex",
-                fontSize: "40px",
-                fontWeight: 700,
-                lineHeight: 1.15,
-                letterSpacing: "-0.025em",
-                color: "#ffffff",
-              }}
-            >
-              Pembuatan &amp; Pengelolaan Website SEO AI-CMS
-            </div>
-            <div
-              style={{
-                display: "flex",
-                fontSize: "21px",
-                color: "#a1a1aa",
-                lineHeight: 1.4,
-              }}
-            >
-              Domain Sendiri · Technical SEO · Maintenance Bulanan
-            </div>
-          </div>
+          ))}
         </div>
 
         {/* Footer */}
@@ -174,13 +169,13 @@ export default async function OpenGraphImage() {
             alignItems: "center",
             justifyContent: "space-between",
             borderTop: "1px solid rgba(255,255,255,0.12)",
-            paddingTop: "24px",
-            fontSize: "20px",
+            paddingTop: "20px",
+            fontSize: "19px",
             color: "#a1a1aa",
             position: "relative",
           }}
         >
-          <span>Sistem Konten, SOP Tim &amp; Infrastruktur Website SEO Organik</span>
+          <span>AI &amp; Digital Systems Lab untuk Bisnis &amp; Brand</span>
           <span style={{ color: "#ffffff", fontWeight: 600 }}>ridleylab.com</span>
         </div>
       </div>

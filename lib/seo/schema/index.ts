@@ -8,7 +8,9 @@ import {
   type ProgramItem,
 } from "@/config/programs";
 import {
+  appPortfolioItems,
   websitePortfolioItems,
+  type AppPortfolioItem,
   type PortfolioItem,
   type WebsitePortfolioItem,
 } from "@/config/portfolio";
@@ -380,6 +382,20 @@ export function getHomeSchemaGraph() {
       description: siteConfig.description,
     }),
     buildBreadcrumbNode("/", [{ name: "Home", path: "/" }]),
+    buildItemListNode("/", `Layanan Utama ${siteConfig.name}`, [
+      {
+        name: "Pelatihan AI Social Media Marketing (Online Course & Mentoring)",
+        url: "/services",
+      },
+      {
+        name: `${websiteSeoService.name} (GEO, AI Search & Technical SEO)`,
+        url: websiteSeoService.path,
+      },
+      {
+        name: `${customAppService.name} (Non-AI & Agentic AI)`,
+        url: customAppService.path,
+      },
+    ]),
   ]);
 }
 
@@ -395,9 +411,9 @@ export function getServicesHubSchemaGraph() {
     buildWebsiteNode(),
     buildWebPageNode({
       path: "/services",
-      name: `Program Pelatihan AI Marketing & Layanan Website SEO | ${siteConfig.name}`,
+      name: `Layanan Pelatihan AI Marketing, Website SEO & Custom App | ${siteConfig.name}`,
       description:
-        "Bandingkan 3 program pelatihan AI Social Media Marketing RidleyLab (Online Course Rp199rb, Online Mentoring Rp4jt/tim, Offline Mentoring Rp4,5jt/tim) serta layanan Website SEO & AI CMS.",
+        "Eksplorasi layanan utama RidleyLab: Pelatihan AI Social Media Marketing (Online Course Rp199rb, Online & Offline Mentoring), Website SEO & GEO AI-CMS, serta Custom Web & Mobile App.",
       pageType: "CollectionPage",
     }),
     buildBreadcrumbNode("/services", [
@@ -412,6 +428,10 @@ export function getServicesHubSchemaGraph() {
       {
         name: `${websiteSeoService.name} (Setup ${websiteSeoService.setupPriceRange} · ${websiteSeoService.monthlyStartingLabel})`,
         url: websiteSeoService.path,
+      },
+      {
+        name: `${customAppService.name} (Terima Beres ${customAppService.schemes[0].setupPriceRange} · Full Custom ${customAppService.schemes[1].setupPriceRange})`,
+        url: customAppService.path,
       },
     ]),
   ]);
@@ -604,7 +624,7 @@ export function getAboutSchemaGraph() {
     buildWebPageNode({
       path: "/about",
       name: `Tentang ${siteConfig.name} & Founder`,
-      description: `Pelajari lebih lanjut tentang misi ${siteConfig.name} dan founder ${siteConfig.founder.name} dalam membantu bisnis & brand membangun sistem konten & konversi berbasis AI.`,
+      description: `Pelajari lebih lanjut tentang ${siteConfig.name}, AI & Digital Systems Lab bersama founder ${siteConfig.founder.name} lewat Pelatihan AI Marketing, Website SEO & GEO AI-CMS, dan Custom Web & Mobile App.`,
       pageType: "AboutPage",
     }),
     buildBreadcrumbNode("/about", [
@@ -616,7 +636,8 @@ export function getAboutSchemaGraph() {
 
 export function getPortfolioSchemaGraph(
   items: PortfolioItem[],
-  websiteItems: WebsitePortfolioItem[] = websitePortfolioItems
+  websiteItems: WebsitePortfolioItem[] = websitePortfolioItems,
+  appItems: AppPortfolioItem[] = appPortfolioItems
 ) {
   const pageUrl = toAbsoluteUrl("/portfolio");
   return createSchemaGraph([
@@ -624,8 +645,8 @@ export function getPortfolioSchemaGraph(
     buildWebsiteNode(),
     buildWebPageNode({
       path: "/portfolio",
-      name: `Portfolio Klien Mentoring & Website SEO ${siteConfig.name}`,
-      description: `Lihat dokumentasi hasil mentoring dan portofolio klien ${siteConfig.name} untuk berbagai bisnis & brand di Indonesia.`,
+      name: `Portfolio Klien Pelatihan AI, Website SEO & Custom App ${siteConfig.name}`,
+      description: `Lihat dokumentasi hasil mentoring AI, Website SEO & GEO, serta Custom Web App ${siteConfig.name} untuk berbagai bisnis & brand di Indonesia.`,
       pageType: "CollectionPage",
     }),
     buildBreadcrumbNode("/portfolio", [
@@ -680,6 +701,33 @@ export function getPortfolioSchemaGraph(
         },
       })),
     },
+    ...(appItems.length > 0
+      ? [
+          {
+            "@type": "ItemList",
+            "@id": `${pageUrl}#apps`,
+            name: `Portfolio Custom Web & Mobile App ${siteConfig.name}`,
+            numberOfItems: appItems.length,
+            itemListElement: appItems.map((appItem, index) => ({
+              "@type": "ListItem",
+              position: index + 1,
+              item: {
+                "@type": "SoftwareApplication",
+                "@id": `${pageUrl}#${appItem.slug}`,
+                name: appItem.name,
+                applicationCategory: "BusinessApplication",
+                operatingSystem: "Web",
+                description: appItem.summary,
+                image: toAbsoluteUrl(appItem.image),
+                url: `${pageUrl}#custom-app`,
+                creator: {
+                  "@id": SCHEMA_IDS.organization,
+                },
+              },
+            })),
+          },
+        ]
+      : []),
   ]);
 }
 

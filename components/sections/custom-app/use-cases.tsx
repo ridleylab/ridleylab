@@ -7,30 +7,30 @@ const USE_CASES = [
   {
     icon: Building2,
     type: "Non-AI System · Web & Mobile App",
-    title: "Manajemen Proyek Konstruksi & Portal Funder",
+    title: "Portal Operasional, Proyek & Monitoring Cabang",
     description:
-      "Portal login terpisah untuk Owner, Funder, Kontraktor, dan Admin. Mengelola jadwal proyek, nilai kontrak/RAB, upload foto progres lapangan, hingga modul escrow & bagi hasil bertahap.",
+      "Login terpisah untuk Owner, Manajemen, Mitra/Klien, dan Admin lapangan. Mengelola jadwal kerja, progres berkala, upload bukti foto, dokumen kontrak, hingga laporan antar cabang.",
   },
   {
     icon: MessageSquareCode,
     type: "Agentic AI · WhatsApp Cloud API",
-    title: "CRM Penjualan & AI Sales Agent",
+    title: "CRM Penjualan & Otomasi Customer Service AI",
     description:
-      "Menyatukan chat masuk WhatsApp Cloud API dengan asisten AI yang melayani pertanyaan katalog & harga awal, mengisi form kualifikasi leads, lalu menerbitkan SPH dan Invoice otomatis.",
+      "Menyatukan chat masuk WhatsApp Cloud API dengan asisten AI yang menjawab katalog & estimasi awal, mengisi kualifikasi prospek ke pipeline, lalu menerbitkan penawaran dan tagihan otomatis.",
   },
   {
     icon: PackageCheck,
     type: "ERP Modular · Lintas Divisi",
-    title: "Inventory, Vendor, HRD & Finance Terpusat",
+    title: "Inventory, Procurement, HRD & Keuangan Terpusat",
     description:
-      "Menggantikan file Excel terpisah antar divisi menjadi satu database: stok bahan baku, database pabrik/vendor, absensi & penggajian karyawan, hingga arus kas serta pajak.",
+      "Menggantikan spreadsheet terpisah antar divisi menjadi satu sistem: stok gudang, database supplier/vendor, absensi & payroll karyawan, hingga arus kas serta laporan pajak.",
   },
   {
     icon: CalendarCheck2,
-    type: "Web & Mobile Service Portal",
-    title: "Sistem Booking, Klinik & Layanan Berulang",
+    type: "Web & Mobile Portal",
+    title: "Sistem Booking, Member Portal & Aplikasi Mobile",
     description:
-      "Jadwal terapis/dokter/teknisi, riwayat kunjungan pelanggan, notifikasi pengingat jadwal via WhatsApp, serta laporan performa cabang yang bisa dipantau owner secara real-time.",
+      "Cocok untuk klinik, jasa berulang, edukasi, rental, maupun distribusi: jadwal layanan, riwayat transaksi pelanggan, pengingat otomatis via WhatsApp, serta aplikasi Android dan iOS.",
   },
 ];
 

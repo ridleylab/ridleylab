@@ -15,7 +15,7 @@ export default function TopikPage() {
         </h1>
         <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
           Pilih salah satu dari {TOTAL_TOPIC_IDEAS} ide konten di{" "}
-          {topicCategories.length} pilar utama {siteConfig.name} lalu klik{" "}
+          {topicCategories.length} kategori utama {siteConfig.name} lalu klik{" "}
           <strong>Tulis Artikel</strong> untuk langsung membuka AI Brief Modal.
         </p>
       </div>
