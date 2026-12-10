@@ -1,6 +1,11 @@
 import "dotenv/config";
 import { prisma } from "@/lib/db/prisma";
-import { portfolioItems, websitePortfolioItems } from "@/config/portfolio";
+import { Prisma } from "@prisma/client";
+import {
+  appPortfolioItems,
+  portfolioItems,
+  websitePortfolioItems,
+} from "@/config/portfolio";
 
 export async function seedPortfolios() {
   await prisma.portfolio.updateMany({
@@ -72,6 +77,47 @@ export async function seedPortfolios() {
         highlights: site.highlights,
         domain: site.domain,
         websiteUrl: site.url,
+        sortOrder: index,
+        published: true,
+      },
+    });
+  }
+
+  for (const [index, appItem] of appPortfolioItems.entries()) {
+    await prisma.portfolio.upsert({
+      where: { slug: appItem.slug },
+      update: {
+        image: appItem.image,
+        imageAlt: appItem.imageAlt,
+        resultMetric: appItem.resultMetric,
+        details: appItem.summary,
+        highlights: appItem.highlights,
+        websiteUrl: appItem.websiteUrl || null,
+        videoUrl: appItem.videoUrl || null,
+        badgeLabel: appItem.badgeLabel || null,
+        galleryJson:
+          appItem.gallery as unknown as Prisma.InputJsonValue,
+      },
+      create: {
+        id: appItem.id,
+        slug: appItem.slug,
+        type: "app",
+        name: appItem.name,
+        category: appItem.industry,
+        businessType: appItem.industry,
+        location: appItem.location,
+        program: appItem.program,
+        period: appItem.period,
+        image: appItem.image,
+        imageAlt: appItem.imageAlt,
+        resultMetric: appItem.resultMetric,
+        details: appItem.summary,
+        highlights: appItem.highlights,
+        websiteUrl: appItem.websiteUrl || null,
+        videoUrl: appItem.videoUrl || null,
+        badgeLabel: appItem.badgeLabel || null,
+        galleryJson:
+          appItem.gallery as unknown as Prisma.InputJsonValue,
         sortOrder: index,
         published: true,
       },

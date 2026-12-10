@@ -245,3 +245,199 @@ export const websitePortfolioItems: WebsitePortfolioItem[] = [
     ],
   },
 ];
+
+export interface AppPortfolioGalleryItem {
+  src: string;
+  title: string;
+  caption?: string;
+  module?: string;
+}
+
+export interface AppPortfolioItem {
+  id: string;
+  slug: string;
+  name: string;
+  industry: string;
+  location: string;
+  badgeLabel: string;
+  program: string;
+  period: string;
+  image: string;
+  imageAlt: string;
+  resultMetric: string;
+  summary: string;
+  highlights: string[];
+  videoUrl?: string;
+  websiteUrl?: string;
+  gallery: AppPortfolioGalleryItem[];
+}
+
+export const appPortfolioItems: AppPortfolioItem[] = [
+  {
+    id: "app-1",
+    slug: "citilexasia-workspace",
+    name: "CITILEXASIA Workspace",
+    industry: "Konveksi, Garment & Apparel",
+    location: "Jakarta",
+    badgeLabel: "Agentic AI",
+    program: "Custom Web App (ERP, CRM & Agentic AI)",
+    period: "Live Production",
+    image: "/images/portfolio/citilex-app/00-salesmodule-wa-cloud-ai-agent.png",
+    imageAlt:
+      "Tampilan aplikasi custom CITILEXASIA Workspace dengan WhatsApp Cloud API dan AI Sales Agent",
+    resultMetric: "5 Modul ERP · 20 Layar + WA Cloud AI Agent",
+    summary:
+      "Aplikasi workspace internal custom untuk manufaktur apparel B2B yang menyatukan modul Sales, CRM, Materials, HRD, dan Finance dengan WhatsApp Cloud API serta AI Sales Agent otomatis, lengkap dengan kalkulator HPP, Visual Estimator, generator SPH dan Invoice PDF, hingga manajemen absensi, payroll, dan pajak.",
+    highlights: [
+      "Sales Module: Inbox WhatsApp Cloud API + AI Sales Agent, Leads Dashboard, Leads DB, Kalkulator HPP, Visual Estimator, SPH, Invoice, dan Sales Report",
+      "CRM Module: Database klien beserta riwayat order serta Pipelines Kanban untuk memantau progres setiap proyek",
+      "Materials Module: Database pabrik/vendor produksi dan pemantauan inventory bahan baku secara terpusat",
+      "HRD Module: Employee Directory, Absensi & Cuti, Payroll otomatis, pipeline Rekrutmen, hingga administrasi Terminasi",
+      "Finance Module: Pemantauan arus kas (Cashflow), pencatatan pengeluaran (Expenses), dan pengelolaan pajak (Tax)",
+    ],
+    videoUrl: "https://youtu.be/7aFSacnPGHs",
+    websiteUrl: "https://citilex.asia/",
+    gallery: [
+      {
+        src: "/images/portfolio/citilex-app/00-salesmodule-wa-cloud-ai-agent.png",
+        module: "Sales",
+        title: "Inbox WhatsApp Cloud API & AI Sales Agent",
+        caption:
+          "Inbox terpusat WhatsApp Cloud API dengan AI Sales Agent otomatis serta handoff mulus ke tim CS dan CRM.",
+      },
+      {
+        src: "/images/portfolio/citilex-app/01-salesmodule-leads-dashboard.png",
+        module: "Sales",
+        title: "Sales & Leads Dashboard",
+        caption:
+          "Pantauan response time tim CS dan CRM, rasio konversi SPH ke Invoice, serta ringkasan pipeline leads bulanan.",
+      },
+      {
+        src: "/images/portfolio/citilex-app/02-salesmodule-leads-database.png",
+        module: "Sales",
+        title: "Leads Database Terpusat",
+        caption:
+          "Basis data seluruh calon buyer beserta sumber prospek, status kualifikasi, dan riwayat tindak lanjut tim.",
+      },
+      {
+        src: "/images/portfolio/citilex-app/03-salesmodule-kalkulator-hpp-hargajual.png",
+        module: "Sales",
+        title: "Kalkulator HPP & Simulasi Margin",
+        caption:
+          "Perhitungan biaya bahan baku, aksesoris, sablon/bordir, extra size, hingga rekomendasi harga jual berdasarkan target margin.",
+      },
+      {
+        src: "/images/portfolio/citilex-app/04-salesmodule-kalkulator-visual-estimator-modal.png",
+        module: "Sales",
+        title: "Visual Estimator & AI Remove Background",
+        caption:
+          "Kanvas mockup produk multi-sisi dengan pemilih warna, scale ruler real-time, dan hapus latar gambar berbasis AI.",
+      },
+      {
+        src: "/images/portfolio/citilex-app/05-salesmodule-SPH-quotations-form.png",
+        module: "Sales",
+        title: "Generator SPH / Quotations",
+        caption:
+          "Penyusunan Surat Penawaran Harga otomatis dari hasil kalkulasi kualifikasi leads menjadi PDF siap kirim.",
+      },
+      {
+        src: "/images/portfolio/citilex-app/06-salesmodule-invoice-form.png",
+        module: "Sales",
+        title: "Generator Invoice & Tagihan",
+        caption:
+          "Pembuatan dokumen tagihan DP maupun pelunasan yang terhubung langsung dengan data transaksi klien.",
+      },
+      {
+        src: "/images/portfolio/citilex-app/07-salesmodule-sales-report.png",
+        module: "Sales",
+        title: "Laporan Performa Penjualan",
+        caption:
+          "Rekapitulasi nilai omzet, jumlah penawaran masuk, dan efektivitas konversi setiap periode.",
+      },
+      {
+        src: "/images/portfolio/citilex-app/08-crmmodule-client-database.png",
+        module: "CRM",
+        title: "Client Database & Riwayat Order",
+        caption:
+          "Direktori pelanggan aktif beserta detail perusahaan, kontak penanggung jawab, dan histori transaksi.",
+      },
+      {
+        src: "/images/portfolio/citilex-app/09-crmmodule-pipelines-kanban.png",
+        module: "CRM",
+        title: "Pipelines Kanban Proyek",
+        caption:
+          "Papan kanban visual untuk memantau perpindahan status order dari tahap Sales hingga Delivery.",
+      },
+      {
+        src: "/images/portfolio/citilex-app/10-materialsmodule-factory-database.png",
+        module: "Materials",
+        title: "Factory & Vendor Database",
+        caption:
+          "Daftar pabrik dan mitra produksi lengkap dengan kapasitas, spesialisasi pengerjaan, dan status kerja sama.",
+      },
+      {
+        src: "/images/portfolio/citilex-app/11-materialsmodule-inventory.png",
+        module: "Materials",
+        title: "Manajemen Inventory & Stok Bahan",
+        caption:
+          "Pemantauan ketersediaan stok kain dan material produksi secara real-time agar bebas selisih.",
+      },
+      {
+        src: "/images/portfolio/citilex-app/12-hrdmodule-employee.png",
+        module: "HRD",
+        title: "Employee Directory",
+        caption:
+          "Pusat data profil karyawan, jabatan, divisi, dan masa kerja seluruh anggota tim perusahaan.",
+      },
+      {
+        src: "/images/portfolio/citilex-app/13-hrdmodule-attendance-leave.png",
+        module: "HRD",
+        title: "Absensi & Pengajuan Cuti",
+        caption:
+          "Pencatatan kehadiran harian, rekap keterlambatan, serta alur persetujuan cuti dan izin tim.",
+      },
+      {
+        src: "/images/portfolio/citilex-app/14-hrdmodule-payroll.png",
+        module: "HRD",
+        title: "Penggajian (Payroll) Karyawan",
+        caption:
+          "Perhitungan gaji bulanan, komponen tunjangan, serta slip gaji yang terintegrasi dengan data absensi.",
+      },
+      {
+        src: "/images/portfolio/citilex-app/15-hrdmodule-recruitment.png",
+        module: "HRD",
+        title: "Pipeline Rekrutmen Tim",
+        caption:
+          "Pelacakan kandidat pelamar kerja mulai dari tahap seleksi berkas hingga wawancara dan onboarding.",
+      },
+      {
+        src: "/images/portfolio/citilex-app/16-hrdmodule-termination.png",
+        module: "HRD",
+        title: "Administrasi Offboarding & Terminasi",
+        caption:
+          "Dokumentasi proses pengunduran diri maupun penyelesaian masa kontrak karyawan secara tertib.",
+      },
+      {
+        src: "/images/portfolio/citilex-app/17-financemodule-cashflow.png",
+        module: "Finance",
+        title: "Pemantauan Arus Kas (Cashflow)",
+        caption:
+          "Ringkasan pemasukan, arus keluar dana, dan posisi kas operasional perusahaan per periode.",
+      },
+      {
+        src: "/images/portfolio/citilex-app/18-financemodule-expenses.png",
+        module: "Finance",
+        title: "Pencatatan Pengeluaran Operasional",
+        caption:
+          "Log pengeluaran harian dan biaya operasional per kategori lengkap dengan bukti dan persetujuan.",
+      },
+      {
+        src: "/images/portfolio/citilex-app/19-financemodule-tax.png",
+        module: "Finance",
+        title: "Manajemen Pajak & Kepatuhan (Tax)",
+        caption:
+          "Pencatatan dan rekap kewajiban pajak perusahaan agar pelaporan keuangan siap diaudit kapan saja.",
+      },
+    ],
+  },
+];

@@ -93,20 +93,23 @@ model Media {
 model Portfolio {
   id           String   @id @default(cuid())
   slug         String   @unique
-  type         String   @default("mentoring") // "mentoring" | "website"
+  type         String   @default("mentoring") // "mentoring" | "website" | "app"
   name         String
   category     String   // Industry / filter category
   businessType String   @default("")
   location     String   @default("Indonesia")
   program      String   @default("")
   period       String   @default("")
-  image        String   @default("") // Cover photo (mentoring) or optional screenshot (website)
+  image        String   @default("") // Cover photo (mentoring) or optional screenshot (website/app)
   imageAlt     String   @default("")
   resultMetric String   @default("")
-  details      String   @default("") // mentoringDetails or website summary
+  details      String   @default("") // mentoringDetails or website/app summary
   highlights   Json     @default("[]") // string[]
   domain       String?  // e.g. "architextrue.com" (website type)
-  websiteUrl   String?  // e.g. "https://architextrue.com/" (website type)
+  websiteUrl   String?  // e.g. "https://architextrue.com/" (website/app type)
+  videoUrl     String?  // e.g. YouTube demo URL for custom app portfolios
+  galleryJson  Json?    // Optional gallery array [{ src, title, caption? }]
+  badgeLabel   String?  // e.g. "Agentic AI" | "Non-AI System"
   sortOrder    Int      @default(0)
   published    Boolean  @default(true)
   createdAt    DateTime @default(now())

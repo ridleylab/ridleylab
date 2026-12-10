@@ -7,9 +7,9 @@ export const siteConfig = {
   shortName: "RidleyLab",
   alternateNames: ["Ridley Lab", "RIDLEY"] as const,
   url: "https://ridleylab.com",
-  titleDefault: "RidleyLab - Pelatihan AI Marketing & Website SEO AI-CMS",
+  titleDefault: "RidleyLab - AI & Digital Systems Lab untuk Bisnis & Brand",
   description:
-    "Pelatihan AI Social Media Marketing (Course & Mentoring) serta pembuatan dan pengelolaan Website SEO AI-CMS untuk bisnis & brand di Indonesia.",
+    "AI & Digital Systems Lab untuk bisnis & brand di Indonesia: Pelatihan AI Social Media Marketing, Website SEO & GEO AI-CMS, serta Custom Web & Mobile App.",
   locale: "id_ID",
   language: "id-ID",
   legalLastUpdated: "23 November 2026",

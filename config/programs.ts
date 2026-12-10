@@ -283,7 +283,7 @@ export const programs: Record<ProgramItem["key"], ProgramItem> = {
   },
 };
 
-export const priceRangeLabel = "Rp199.000 - Rp10.000.000+";
+export const priceRangeLabel = "Rp199.000 - Rp100.000.000+";
 
 export interface WebsiteSeoMonthlyPlan {
   key: "fondasi" | "fondasiAi" | "pertumbuhan";
@@ -340,9 +340,9 @@ export const websiteSeoService: WebsiteSeoServiceConfig = {
   fullName: "Website SEO & AI CMS untuk Bisnis & Brand",
   serviceType: "Managed SEO Website & AI CMS",
   tagline:
-    "Website yang dikelola, dioptimasi, dan terus bertumbuh bersama AI.",
+    "Website yang dikelola, dioptimasi untuk Google Search & AI Search (GEO), dan terus bertumbuh bersama AI.",
   description:
-    "Layanan pembuatan dan pengelolaan website profesional berfondasi Technical SEO, Schema.org, Local SEO dasar, serta CMS berbasis AI yang dipasang langsung di domain milik perusahaan Anda.",
+    "Layanan pembuatan dan pengelolaan website profesional berfondasi Technical SEO, GEO / AI SEO (Google AI Overviews, ChatGPT, Gemini, Perplexity), Schema.org, Local SEO dasar, serta CMS berbasis AI yang dipasang langsung di domain milik perusahaan Anda.",
   ogImage: "/images/og/offline-mentoring.jpg",
   setupPriceMin: 5000000,
   setupPriceMax: 10000000,
@@ -354,6 +354,7 @@ export const websiteSeoService: WebsiteSeoServiceConfig = {
     "Instalasi penuh di domain milik perusahaan Anda dengan arsitektur modern yang cepat & mobile-first",
     "Riset struktur halaman layanan, metadata terpusat, sitemap XML, robots.txt, & /llms.txt",
     "Pemasangan Schema.org @graph valid (Organization, Service, ItemList, FAQPage, BreadcrumbList, BlogPosting)",
+    "Optimasi GEO / AI SEO: struktur jawaban, kejelasan entitas brand, & /llms.txt agar mudah dipahami dan dikutip oleh Google AI Overviews, ChatGPT, Gemini, dan Perplexity",
     "Instalasi AI-CMS (editor artikel, Live SERP Preview, SEO Health Checklist, manajemen media & taksonomi)",
     "Integrasi Google Search Console, Google Analytics / GTM, dan funnel konversi ke WhatsApp",
     "Setup Local SEO dasar: pengaturan Google Business Profile, konsistensi data bisnis (NAP), schema LocalBusiness di website, tautan ber-UTM, serta embed peta & tombol kontak",
@@ -496,6 +497,12 @@ export const websiteSeoService: WebsiteSeoServiceConfig = {
     },
     {
       question:
+        "Apakah layanan ini sudah mencakup AI SEO / GEO agar muncul di ChatGPT dan Google AI Overviews?",
+      answer:
+        "Ya. Selain Technical SEO tradisional untuk Google Search, arsitektur website RidleyLab dilengkapi struktur entitas Schema.org @graph, kejelasan layanan, format jawaban terstruktur, dan file /llms.txt (Generative Engine Optimization / GEO) agar brand Anda lebih mudah dipahami dan dikutip oleh Google AI Overviews, ChatGPT, Gemini, dan Perplexity.",
+    },
+    {
+      question:
         "Apakah layanan ini bisa digabungkan dengan Offline atau Online Mentoring AI Social Media?",
       answer:
         "Sangat bisa. Banyak klien menggabungkan keduanya agar media sosial (TikTok & Instagram) membangun awareness dan website SEO menangkap pencari aktif di Google maupun AI Search, lalu seluruh leads bermuara ke saluran WhatsApp bisnis Anda.",
@@ -535,3 +542,199 @@ export const programComparisonRows: ProgramComparisonRow[] = [
     offlineMentoring: "Yogyakarta & in-house luar kota",
   },
 ];
+
+export interface CustomAppPricingScheme {
+  key: "managed" | "custom";
+  name: string;
+  badge: string;
+  audience: string;
+  setupPriceMin: number;
+  setupPriceMax: number;
+  setupPriceRange: string;
+  setupPriceLabel: string;
+  setupNote: string;
+  monthlyPriceMin: number;
+  monthlyPriceMax: number;
+  monthlyPriceRange: string;
+  monthlyPriceLabel: string;
+  monthlyNote: string;
+  highlighted: boolean;
+  features: string[];
+  whatsappMessage: string;
+}
+
+export interface CustomAppPhaseExample {
+  phase: string;
+  scope: string;
+  estimate: string;
+}
+
+export interface CustomAppServiceConfig {
+  slug: "custom-app";
+  path: "/services/custom-app";
+  name: string;
+  fullName: string;
+  serviceType: string;
+  tagline: string;
+  description: string;
+  ogImage: string;
+  youtubeDemoUrl: string;
+  youtubeDemoId: string;
+  schemes: CustomAppPricingScheme[];
+  phasedExamples: CustomAppPhaseExample[];
+  goodToKnow: string[];
+  whatsappMessage: string;
+  faqs: ProgramFaq[];
+}
+
+export const customAppService: CustomAppServiceConfig = {
+  slug: "custom-app",
+  path: "/services/custom-app",
+  name: "Custom Web & Mobile App",
+  fullName: "Jasa Pembuatan Custom Web & Mobile App (Non-AI & Agentic AI)",
+  serviceType: "Custom Web & Mobile Application Development",
+  tagline:
+    "Aplikasi web dan mobile custom sesuai SOP bisnis Anda, baik sistem operasional standar maupun berbasis Agentic AI.",
+  description:
+    "Layanan pengembangan Web App dan Mobile App (Android & iOS) yang dibangun khusus mengikuti alur kerja perusahaan Anda. Tersedia dalam pilihan aplikasi operasional standar Non-AI (manajemen proyek, ERP, portal owner/funder, inventory) maupun aplikasi berbasis Agentic AI (CRM WhatsApp Cloud API + AI Sales Agent, kalkulator HPP, Visual Estimator).",
+  ogImage: "/images/portfolio/citilex-app/00-salesmodule-wa-cloud-ai-agent.png",
+  youtubeDemoUrl: "https://youtu.be/7aFSacnPGHs",
+  youtubeDemoId: "7aFSacnPGHs",
+  schemes: [
+    {
+      key: "managed",
+      name: "Terima Beres",
+      badge: "Managed",
+      audience:
+        "Cocok untuk perusahaan tanpa tim IT yang tidak ingin memikirkan server, dan hanya ingin modul inti aplikasinya langsung berjalan lancar.",
+      setupPriceMin: 12000000,
+      setupPriceMax: 15000000,
+      setupPriceRange: "Rp12 - 15 juta",
+      setupPriceLabel: "Setup awal (sekali bayar)",
+      setupNote:
+        "Instalasi modul inti di domain perusahaan Anda (estimasi pengerjaan 6-8 minggu)",
+      monthlyPriceMin: 2000000,
+      monthlyPriceMax: 3000000,
+      monthlyPriceRange: "Rp2 - 3 juta / bulan",
+      monthlyPriceLabel: "Maintenance bulanan",
+      monthlyNote: "Termasuk server, domain, database & support teknis",
+      highlighted: false,
+      features: [
+        "Hosting, domain & server produksi disiapkan",
+        "Uptime sistem & keamanan database dijaga",
+        "Backup data rutin dan monitoring performa",
+        "Perbaikan bug & support teknis tanpa biaya tambahan",
+      ],
+      whatsappMessage:
+        "Halo RidleyLab, saya tertarik dengan layanan Custom Web & Mobile App skema Terima Beres (Setup Rp12-15jt + Maintenance Rp2-3jt/bulan). Boleh konsultasi alur kebutuhan tim saya?",
+    },
+    {
+      key: "custom",
+      name: "Full Custom Development",
+      badge: "Custom",
+      audience:
+        "Cocok untuk perusahaan dengan alur kerja kompleks yang membutuhkan Web & Mobile App dibangun khusus sesuai SOP, baik Non-AI maupun Agentic AI.",
+      setupPriceMin: 40000000,
+      setupPriceMax: 100000000,
+      setupPriceRange: "Rp40 - 100 juta+",
+      setupPriceLabel: "Pengembangan sistem (dapat bertahap)",
+      setupNote:
+        "Tergantung jumlah modul, tingkat kustomisasi, dan dapat dipecah bertahap per fase",
+      monthlyPriceMin: 2000000,
+      monthlyPriceMax: 3000000,
+      monthlyPriceRange: "Rp2 - 3 juta / bulan",
+      monthlyPriceLabel: "Maintenance setelah garansi (opsional)",
+      monthlyNote: "Opsional setelah masa garansi perbaikan bug selesai",
+      highlighted: true,
+      features: [
+        "Kustomisasi arsitektur & fitur penuh sesuai SOP perusahaan",
+        "Opsi pengerjaan bertahap (Tahap 1 hingga skala penuh / Mobile App)",
+        "Garansi perbaikan bug gratis 1-3 bulan pertama",
+        "Maintenance bulanan opsional dapat dilanjutkan setelah masa garansi",
+      ],
+      whatsappMessage:
+        "Halo RidleyLab, saya ingin mendiskusikan pembuatan aplikasi Full Custom Development (Web / Mobile App) bertahap untuk perusahaan saya. Boleh jadwalkan diskusi SOP?",
+    },
+  ],
+  phasedExamples: [
+    {
+      phase: "Tahap 1",
+      scope:
+        "Sistem Inti / Web Monitoring (login multi-role, manajemen data utama, progres lapangan & panel admin)",
+      estimate: "Rp12 - 15 juta",
+    },
+    {
+      phase: "Tahap 2",
+      scope:
+        "Operasional & Kerja Sama (alur order baru, project sharing / JO, akses mitra & tim operasional)",
+      estimate: "Rp15 - 25 juta",
+    },
+    {
+      phase: "Tahap 3",
+      scope:
+        "Keuangan & Escrow (integrasi payment gateway / Virtual Account, pencatatan saldo & bagi hasil)",
+      estimate: "Rp20 - 30 juta",
+    },
+    {
+      phase: "Tahap 4",
+      scope:
+        "Marketplace & Layanan Terhubung (katalog vendor/supplier, pemanggilan teknis & modul konsultasi)",
+      estimate: "Rp15 - 20 juta",
+    },
+    {
+      phase: "Tahap 5",
+      scope:
+        "Aplikasi Mobile Android & iOS (terhubung real-time dengan database sistem web utama)",
+      estimate: "Rp25 - 35 juta",
+    },
+  ],
+  goodToKnow: [
+    "Harga di atas merupakan kisaran acuan. Angka final ditentukan setelah kita memetakan kebutuhan modul dan alur kerja (SOP) perusahaan Anda.",
+    "Pengerjaan Full Custom tidak harus dibayar sekaligus di awal: fitur dapat dibagi per tahap agar sistem inti bisa langsung dipakai tim terlebih dahulu.",
+    "Untuk aplikasi berbasis AI (seperti AI Sales Agent atau pemrosesan gambar AI), biaya penggunaan API AI pihak ketiga mengikuti pemakaian aktual akun bisnis Anda secara transparan.",
+  ],
+  whatsappMessage:
+    "Halo RidleyLab, saya tertarik berkonsultasi untuk pembuatan Custom Web / Mobile App bagi perusahaan kami. Boleh bahas kebutuhan modul dan estimasi tahapannya?",
+  faqs: [
+    {
+      question:
+        "Apakah semua aplikasi yang dibuat RidleyLab harus memakai AI?",
+      answer:
+        "Tidak. Anda bebas memilih sesuai kebutuhan operasional. Banyak klien memesan aplikasi bisnis standar Non-AI seperti sistem manajemen proyek konstruksi, portal owner/funder, inventory, HRD, dan finance yang fokus pada ketertiban data dan tanpa biaya API AI. Jika tim sales Anda membutuhkan AI Sales Agent di WhatsApp atau otomasi kalkulator cerdas, barulah modul Agentic AI kami pasang di titik yang relevan.",
+    },
+    {
+      question:
+        "Apa perbedaan skema Terima Beres dan Full Custom Development?",
+      answer:
+        "Terima Beres (Setup Rp12-15 juta + Maintenance Rp2-3 juta/bulan) cocok jika Anda ingin sistem modul inti cepat live dalam 6-8 minggu di domain perusahaan tanpa memikirkan server dan urusan teknis. Sementara Full Custom Development (Rp40-100 juta+) dirancang untuk sistem multi-role kompleks atau ekosistem Web + Mobile App yang dapat dikerjakan bertahap sesuai prioritas bisnis.",
+    },
+    {
+      question:
+        "Bisakah proyek aplikasi besar dicicil pengerjaannya secara bertahap?",
+      answer:
+        "Bisa. Contohnya untuk platform manajemen proyek atau ERP kompleks, Anda dapat memulai dari Tahap 1 (modul inti monitoring dan admin di kisaran Rp12-15 juta) agar tim bisa langsung menggunakannya, lalu menambah modul operasional, keuangan, marketplace, hingga aplikasi Mobile Android & iOS di tahap berikutnya.",
+    },
+    {
+      question:
+        "Apakah aplikasi seperti CITILEXASIA Workspace bisa disesuaikan untuk industri lain?",
+      answer:
+        "Sangat bisa. Arsitektur modul Sales, CRM, inbox WhatsApp Cloud API, kualifikasi leads, kalkulator harga, hingga cetak SPH/Invoice PDF di CITILEXASIA Workspace dapat diadaptasi untuk industri kontraktor, properti, klinik, distribusi B2B, percetakan, maupun jasa korporat lainnya.",
+    },
+    {
+      question:
+        "Apakah RidleyLab juga mengerjakan aplikasi mobile Android & iOS?",
+      answer:
+        "Ya. Selain Web App berbasis browser yang responsif, kami mengembangkan aplikasi mobile Android dan iOS yang tersambung langsung dengan database sistem web utama Anda.",
+    },
+    {
+      question: "Apakah saya harus menyediakan dokumen teknis yang rumit?",
+      answer:
+        "Tidak perlu. Cukup ceritakan alur kerja tim Anda saat ini (atau tunjukkan referensi tampilan/spreadsheet yang sedang dipakai), tim kami akan membantu menyusun peta fitur, alur hak akses role, dan rincian tahap pengerjaannya.",
+    },
+    {
+      question: "Bagaimana sistem maintenance setelah aplikasi selesai dibuat?",
+      answer:
+        "Untuk proyek Full Custom Development tersedia garansi perbaikan bug gratis 1-3 bulan pertama. Setelah itu, Anda bebas memilih melanjutkan Maintenance bulanan (Rp2-3 juta/bulan) yang mencakup server, database, backup rutin, monitoring uptime, dan support teknis.",
+    },
+  ],
+};

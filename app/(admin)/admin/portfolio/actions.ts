@@ -7,9 +7,16 @@ import { prisma } from "@/lib/db/prisma";
 import { requireAdminSession } from "@/lib/auth/require-admin";
 import { locations } from "@/config/locations";
 
+const galleryItemSchema = z.object({
+  src: z.string().trim().min(1).max(1000),
+  title: z.string().trim().max(160).optional().default(""),
+  caption: z.string().trim().max(300).optional().default(""),
+  module: z.string().trim().max(60).optional().default(""),
+});
+
 const portfolioInputSchema = z.object({
   id: z.string().trim().optional(),
-  type: z.enum(["mentoring", "website"]),
+  type: z.enum(["mentoring", "website", "app"]),
   name: z
     .string()
     .trim()
@@ -40,11 +47,14 @@ const portfolioInputSchema = z.object({
     .default([]),
   domain: z.string().trim().max(180).optional().default(""),
   websiteUrl: z.string().trim().max(500).optional().default(""),
+  videoUrl: z.string().trim().max(500).optional().default(""),
+  badgeLabel: z.string().trim().max(80).optional().default(""),
+  gallery: z.array(galleryItemSchema).max(12).optional(),
   sortOrder: z.number().int().min(0).max(9999).optional().default(0),
   published: z.boolean().optional().default(true),
 });
 
-export type PortfolioInput = z.infer<typeof portfolioInputSchema>;
+export type PortfolioInput = z.input<typeof portfolioInputSchema>;
 
 function cleanSlug(value: string): string {
   return value
@@ -79,9 +89,12 @@ function revalidatePortfolioPaths() {
   revalidatePath("/admin/portfolio");
   revalidatePath("/admin/portfolio/pelatihan-ai");
   revalidatePath("/admin/portfolio/website-seo");
+  revalidatePath("/admin/portfolio/custom-app");
   revalidatePath("/admin");
+  revalidatePath("/");
   revalidatePath("/portfolio");
   revalidatePath("/services/website-seo");
+  revalidatePath("/services/custom-app");
   revalidatePath("/services/online-mentoring");
   revalidatePath("/llms.txt");
   for (const loc of locations) {
@@ -120,7 +133,9 @@ export async function savePortfolioAction(input: PortfolioInput) {
     const normalizedUrl =
       data.type === "website"
         ? normalizeWebsiteUrl(data.websiteUrl, normalizedDomain)
-        : "";
+        : data.type === "app" && data.websiteUrl.trim()
+          ? normalizeWebsiteUrl(data.websiteUrl, "")
+          : "";
 
     if (data.type === "website" && !normalizedDomain && !normalizedUrl) {
       return {
@@ -141,6 +156,22 @@ export async function savePortfolioAction(input: PortfolioInput) {
       };
     }
 
+    const defaultProgram =
+      data.type === "website"
+        ? "Website SEO & AI CMS"
+        : data.type === "app"
+          ? "Custom Web & Mobile App"
+          : "";
+    const defaultPeriod =
+      data.type === "website" || data.type === "app" ? "Live Production" : "";
+
+    const cleanedGallery = data.gallery?.map((item) => ({
+      src: item.src,
+      title: item.title || data.name,
+      ...(item.caption ? { caption: item.caption } : {}),
+      ...(item.module ? { module: item.module } : {}),
+    }));
+
     const payload = {
       slug: finalSlug,
       type: data.type,
@@ -148,18 +179,22 @@ export async function savePortfolioAction(input: PortfolioInput) {
       category: data.category,
       businessType: data.businessType || data.category,
       location: data.location || "Indonesia",
-      program:
-        data.program ||
-        (data.type === "website" ? "Website SEO & AI CMS" : ""),
-      period:
-        data.period || (data.type === "website" ? "Live Production" : ""),
+      program: data.program || defaultProgram,
+      period: data.period || defaultPeriod,
       image: data.image,
       imageAlt: data.imageAlt || `${data.name} - ${data.category}`,
       resultMetric: data.resultMetric,
       details: data.details,
       highlights: cleanedHighlights,
       domain: data.type === "website" ? normalizedDomain || null : null,
-      websiteUrl: data.type === "website" ? normalizedUrl || null : null,
+      websiteUrl:
+        data.type === "website" || data.type === "app"
+          ? normalizedUrl || null
+          : null,
+      videoUrl:
+        data.type === "app" ? data.videoUrl.trim() || null : null,
+      badgeLabel: data.badgeLabel.trim() || null,
+      ...(cleanedGallery !== undefined ? { galleryJson: cleanedGallery } : {}),
       sortOrder: data.sortOrder,
       published: data.published,
     };

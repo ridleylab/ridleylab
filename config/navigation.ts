@@ -1,4 +1,4 @@
-import { programs, websiteSeoService } from "./programs";
+import { customAppService, programs, websiteSeoService } from "./programs";
 import { locations } from "./locations";
 
 export interface NavDropdownItem {
@@ -25,7 +25,7 @@ export const headerNavLinks: NavLinkItem[] = [
       {
         name: "Semua Layanan",
         path: "/services",
-        description: "Pelatihan AI & Website SEO",
+        description: "3 Pilar: Pelatihan AI, Website SEO & Custom App",
       },
       {
         name: programs.onlineCourse.name,
@@ -47,6 +47,11 @@ export const headerNavLinks: NavLinkItem[] = [
         path: websiteSeoService.path,
         description: "Setup Rp5–10jt · Mulai Rp1jt/bln",
         dividerBefore: true,
+      },
+      {
+        name: customAppService.name,
+        path: customAppService.path,
+        description: "Web & Mobile App · Mulai Rp12jt",
       },
     ],
   },
@@ -73,6 +78,10 @@ export const footerLinks = {
     {
       name: websiteSeoService.name,
       path: websiteSeoService.path,
+    },
+    {
+      name: customAppService.name,
+      path: customAppService.path,
     },
   ],
   locations: locations.map((loc) => ({
