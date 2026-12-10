@@ -85,7 +85,7 @@ export default function AboutPage() {
               </strong>
               ,{" "}
               <strong className="font-semibold text-zinc-950 dark:text-zinc-100">
-                Website SEO &amp; GEO AI-CMS
+                Pembuatan Website SEO &amp; GEO AI-CMS
               </strong>
               , serta{" "}
               <strong className="font-semibold text-zinc-950 dark:text-zinc-100">

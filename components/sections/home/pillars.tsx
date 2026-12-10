@@ -21,7 +21,7 @@ const PILLARS = [
   {
     number: "02",
     icon: Globe,
-    title: "Website SEO, GEO & AI-CMS",
+    title: "Pembuatan Website SEO, GEO & AI-CMS",
     subtitle:
       "Bangun rumah digital berfondasi Technical SEO, AI-CMS, dan GEO / AI Search Optimization agar brand Anda muncul di Google, AI Overviews, ChatGPT, hingga Perplexity.",
     href: websiteSeoService.path,

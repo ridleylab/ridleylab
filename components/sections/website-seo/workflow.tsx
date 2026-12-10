@@ -15,7 +15,7 @@ const steps = [
     number: "02",
     title: "Arsitektur Website, Technical SEO & GBP Dasar",
     description:
-      "Membangun halaman cepat mobile-first, metadata kanonikal, Schema.org @graph, sitemap, /llms.txt, redirect URL lama jika ada, serta perapian Google Business Profile.",
+      "Membangun halaman cepat mobile-first, metadata canonical, Schema.org @graph, sitemap, /llms.txt, redirect URL lama jika ada, serta perapian Google Business Profile.",
   },
   {
     number: "03",

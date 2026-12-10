@@ -26,8 +26,9 @@ export default function Footer() {
             </Link>
             <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 mb-6 max-w-xs">
               AI &amp; Digital Systems Lab untuk Bisnis &amp; Brand: Pelatihan
-              AI Social Media Marketing (Instagram &amp; TikTok), Website SEO
-              &amp; GEO AI-CMS, serta Custom Web &amp; Mobile App sesuai SOP tim.
+              AI Social Media Marketing (Instagram &amp; TikTok), Pembuatan
+              Website SEO &amp; GEO AI-CMS, serta pengembangan Custom Web &amp;
+              Mobile App sesuai SOP tim.
             </p>
             <div className="flex items-center gap-3">
               <a

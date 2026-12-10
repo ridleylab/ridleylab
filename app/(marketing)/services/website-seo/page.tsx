@@ -16,7 +16,7 @@ import { getWebsiteSeoSchemaGraph } from "@/lib/seo/schema";
 export const revalidate = 60;
 
 export const metadata: Metadata = buildMetadata({
-  title: "Website SEO, GEO (AI Search) & AI CMS untuk Bisnis & Brand",
+  title: "Pembuatan Website SEO, GEO (AI Search) & AI CMS untuk Bisnis & Brand",
   description:
     "Jasa pembuatan dan pengelolaan website SEO & GEO (AI Search Optimization untuk Google AI Overviews, ChatGPT, Gemini, dan Perplexity) dengan AI-CMS di domain milik perusahaan Anda. Setup awal Rp5 - 10 juta dan maintenance bulanan mulai Rp1 juta/bulan.",
   path: websiteSeoService.path,

@@ -15,7 +15,7 @@ export default function HomeHero() {
     <Section
       variant="default"
       spacing="none"
-      className="pt-6 pb-12 md:pt-8 md:pb-16"
+      className="pt-8 pb-16 md:pt-12 md:pb-24"
     >
       <Container size="xl">
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
@@ -31,9 +31,9 @@ export default function HomeHero() {
             >
               Kami membantu Bisnis &amp; Brand bertumbuh lewat tiga layanan
               utama: Pelatihan AI Social Media Marketing (Instagram &amp;
-              TikTok), Website SEO &amp; GEO (AI Search) AI-CMS, serta pembuatan
-              Custom Web &amp; Mobile App (Non-AI maupun Agentic AI) sesuai SOP
-              tim Anda.
+              TikTok), Pembuatan Website SEO &amp; GEO (AI Search) AI-CMS, serta
+              pengembangan Custom Web &amp; Mobile App (Non-AI maupun Agentic
+              AI) sesuai SOP tim Anda.
             </p>
 
             <div
@@ -88,7 +88,7 @@ export default function HomeHero() {
 
           {/* RIGHT: Interactive HTML5 Canvas OrbitField */}
           <div className="lg:col-span-6">
-            <div className="relative w-full h-[340px] sm:h-[420px] lg:h-[480px] xl:h-[510px]">
+            <div className="relative w-full h-[360px] sm:h-[430px] lg:h-[510px] xl:h-[540px]">
               <OrbitField />
             </div>
           </div>

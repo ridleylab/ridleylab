@@ -22,7 +22,7 @@ export default async function OpenGraphImage() {
       subtitle: "Online Course · Online Mentoring · Offline Mentoring",
     },
     {
-      title: "Website SEO, GEO & AI-CMS",
+      title: "Pembuatan Website SEO, GEO & AI-CMS",
       subtitle: "Domain Sendiri · Google SEO & AI Search · Maintenance Bulanan",
     },
     {

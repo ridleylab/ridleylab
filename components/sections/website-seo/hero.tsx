@@ -30,7 +30,7 @@ export default function WebsiteSeoHero() {
           {/* LEFT */}
           <div className="min-w-0 lg:col-span-7">
             <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.08] text-zinc-950 dark:text-zinc-50 mb-5">
-              Website SEO, GEO &amp; AI CMS untuk Bisnis &amp; Brand.
+              Pembuatan Website SEO, GEO &amp; AI CMS untuk Bisnis &amp; Brand.
             </h1>
 
             <p className="text-base sm:text-lg font-medium text-zinc-900 dark:text-zinc-200 mb-3">
@@ -110,7 +110,7 @@ export default function WebsiteSeoHero() {
                     </span>
                   </div>
                   <p className="text-xs text-zinc-600 dark:text-zinc-400">
-                    Metadata kanonikal, Sitemap XML, /llms.txt, dan struktur
+                    Metadata canonical, Sitemap XML, /llms.txt, dan struktur
                     jawaban ramah AI Overviews, ChatGPT, Gemini, dan Perplexity.
                   </p>
                 </div>

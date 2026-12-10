@@ -9,7 +9,7 @@ export const siteConfig = {
   url: "https://ridleylab.com",
   titleDefault: "RidleyLab - AI & Digital Systems Lab untuk Bisnis & Brand",
   description:
-    "AI & Digital Systems Lab untuk bisnis & brand di Indonesia: Pelatihan AI Social Media Marketing, Website SEO & GEO AI-CMS, serta Custom Web & Mobile App.",
+    "AI & Digital Systems Lab untuk bisnis & brand di Indonesia: Pelatihan AI Social Media Marketing, Pembuatan Website SEO & GEO AI-CMS, serta pengembangan Custom Web & Mobile App.",
   locale: "id_ID",
   language: "id-ID",
   legalLastUpdated: "23 November 2026",
