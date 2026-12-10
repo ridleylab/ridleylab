@@ -59,7 +59,7 @@ export default function CustomAppHero() {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-zinc-200 dark:border-zinc-800 text-xs">
               <div>
                 <p className="text-zinc-500 dark:text-zinc-400">
-                  Skema Terima Beres
+                  Terima Beres (Siap Pakai)
                 </p>
                 <p className="font-semibold text-zinc-950 dark:text-zinc-100 mt-0.5 text-sm">
                   Setup Rp12 - 15 juta
@@ -67,7 +67,7 @@ export default function CustomAppHero() {
               </div>
               <div>
                 <p className="text-zinc-500 dark:text-zinc-400">
-                  Full Custom (Bertahap)
+                  Full Custom (Dari Nol)
                 </p>
                 <p className="font-semibold text-zinc-950 dark:text-zinc-100 mt-0.5 text-sm">
                   Rp40 - 100 juta+

@@ -38,7 +38,7 @@ const PILLARS = [
       "Kembangkan sistem internal sesuai SOP perusahaan: mulai aplikasi operasional standar (Non-AI) hingga workspace Agentic AI dan WhatsApp Cloud API.",
     href: customAppService.path,
     ctaLabel: "Lihat Solusi & Demo",
-    priceLabel: "Terima Beres Rp12 - 15jt · Full Custom Bertahap",
+    priceLabel: "Siap Pakai Rp12 - 15jt · Full Custom Bertahap",
     chips: ["Non-AI & ERP", "Agentic AI", "Web App", "Android & iOS"],
     motif: "orbit" as const,
   },

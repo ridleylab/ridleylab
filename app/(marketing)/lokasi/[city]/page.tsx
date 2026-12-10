@@ -319,7 +319,7 @@ export default async function LocationPage({ params }: LocationPageProps) {
                 </p>
                 <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-1">
                   Aplikasi operasional Non-AI maupun Agentic AI sesuai SOP
-                  (Terima Beres mulai Rp12 - 15 juta).
+                  (Sistem siap pakai mulai Rp12 - 15 juta).
                 </p>
               </div>
               <ArrowRight

@@ -244,10 +244,10 @@ export default async function PostPage({ params }: PostPageProps) {
                         Bangun aplikasi internal Non-AI maupun Agentic AI
                         (dashboard operasional, ERP, sistem booking, portal
                         klien/cabang, hingga CRM WhatsApp Cloud API). Skema Terima
-                        Beres {customAppService.schemes[0].setupPriceRange} (+
-                        maintenance{" "}
+                        Beres (siap pakai) {customAppService.schemes[0].setupPriceRange}{" "}
+                        (+ maintenance{" "}
                         {customAppService.schemes[0].monthlyPriceRange}) atau
-                        Full Custom bertahap.
+                        Full Custom dari nol.
                       </>
                     ) : isWebsiteSeoTopic ? (
                       <>

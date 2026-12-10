@@ -15,7 +15,7 @@ export default function HomeHero() {
     <Section
       variant="default"
       spacing="none"
-      className="pt-10 pb-14 md:pt-16 md:pb-24"
+      className="pt-6 pb-12 md:pt-8 md:pb-16"
     >
       <Container size="xl">
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
@@ -88,7 +88,7 @@ export default function HomeHero() {
 
           {/* RIGHT: Interactive HTML5 Canvas OrbitField */}
           <div className="lg:col-span-6">
-            <div className="relative w-full h-[360px] sm:h-[440px] lg:h-[540px] xl:h-[580px]">
+            <div className="relative w-full h-[340px] sm:h-[420px] lg:h-[480px] xl:h-[510px]">
               <OrbitField />
             </div>
           </div>
