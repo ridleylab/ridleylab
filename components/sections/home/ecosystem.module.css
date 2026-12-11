@@ -13,7 +13,7 @@
   background: conic-gradient(
     from 0deg,
     transparent 0deg,
-    rgba(9, 9, 11, 0.38) 38deg,
+    rgba(9, 9, 11, 0.42) 38deg,
     transparent 82deg,
     transparent 360deg
   );
@@ -25,7 +25,7 @@
   background: conic-gradient(
     from 0deg,
     transparent 0deg,
-    rgba(255, 255, 255, 0.52) 38deg,
+    rgba(255, 255, 255, 0.58) 38deg,
     transparent 82deg,
     transparent 360deg
   );
@@ -43,30 +43,55 @@
   overflow: hidden;
 }
 
+.stageBorderPulse {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: 15;
+  pointer-events: none;
+  border: 1.5px solid transparent;
+  animation: borderPulseLight 850ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+:global(.dark) .stageBorderPulse {
+  animation: borderPulseDark 850ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.stageSweepTop,
 .stageSweepBottom {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 0;
   height: 2px;
   z-index: 20;
   pointer-events: none;
   background: linear-gradient(
     90deg,
-    transparent 0%,
-    rgba(9, 9, 11, 0.55) 50%,
-    transparent 100%
+    transparent 12%,
+    rgba(9, 9, 11, 0.8) 50%,
+    transparent 88%
   );
-  animation: sweepLine 620ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
+:global(.dark) .stageSweepTop,
 :global(.dark) .stageSweepBottom {
   background: linear-gradient(
     90deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.65) 50%,
-    transparent 100%
+    transparent 12%,
+    rgba(255, 255, 255, 0.95) 50%,
+    transparent 88%
   );
+  box-shadow: 0 0 14px rgba(255, 255, 255, 0.55);
+}
+
+.stageSweepTop {
+  top: 0;
+  animation: sweepRight 850ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.stageSweepBottom {
+  bottom: 0;
+  animation: sweepLeft 850ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .panelReveal {
@@ -79,17 +104,55 @@
   }
 }
 
-@keyframes sweepLine {
+@keyframes sweepRight {
   0% {
     opacity: 0;
-    transform: translateX(-70%);
+    transform: translateX(-85%);
   }
-  30% {
+  20% {
     opacity: 1;
   }
   100% {
     opacity: 0;
-    transform: translateX(70%);
+    transform: translateX(85%);
+  }
+}
+
+@keyframes sweepLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(85%);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-85%);
+  }
+}
+
+@keyframes borderPulseLight {
+  0% {
+    border-color: rgba(9, 9, 11, 0);
+  }
+  25% {
+    border-color: rgba(9, 9, 11, 0.45);
+  }
+  100% {
+    border-color: rgba(9, 9, 11, 0);
+  }
+}
+
+@keyframes borderPulseDark {
+  0% {
+    border-color: rgba(255, 255, 255, 0);
+  }
+  25% {
+    border-color: rgba(255, 255, 255, 0.48);
+  }
+  100% {
+    border-color: rgba(255, 255, 255, 0);
   }
 }
 
@@ -106,6 +169,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .tabShell::before,
+  .stageBorderPulse,
+  .stageSweepTop,
   .stageSweepBottom,
   .panelReveal {
     animation: none !important;

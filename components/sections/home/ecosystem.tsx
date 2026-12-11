@@ -393,13 +393,13 @@ export default function HomeEcosystem() {
                     aria-selected={isActive}
                     onClick={() => setActiveIndex(idx)}
                     className={cn(
-                      "relative z-10 cursor-pointer rounded-xl px-2 py-2.5 sm:px-4 sm:py-3 text-center sm:text-left transition-colors min-w-0",
+                      "relative z-10 cursor-pointer rounded-xl px-2 py-2.5 sm:px-4 sm:py-3 text-center transition-colors min-w-0",
                       isActive
                         ? "text-zinc-950 dark:text-zinc-50"
                         : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100"
                     )}
                   >
-                    <div className="flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 min-w-0">
+                    <div className="flex items-center justify-center gap-1.5 sm:gap-2 min-w-0">
                       <span
                         className={cn(
                           "text-[11px] font-mono font-semibold shrink-0",
@@ -426,7 +426,11 @@ export default function HomeEcosystem() {
 
         {/* Interactive Stage Panel with Tab-Switch Border Sweep */}
         <div className={styles.stageWrap}>
-          <div key={`sweep-${activeIndex}`} className={styles.stageSweepBottom} />
+          <div key={`sweep-${activeIndex}`} aria-hidden="true">
+            <div className={styles.stageBorderPulse} />
+            <div className={styles.stageSweepTop} />
+            <div className={styles.stageSweepBottom} />
+          </div>
           <Card
             variant="default"
             padding="none"
