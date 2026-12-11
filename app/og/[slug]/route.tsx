@@ -5,6 +5,7 @@ import { ImageResponse } from "next/og";
 export const revalidate = 86400;
 
 const VALID_SLUGS = [
+  "home",
   "custom-app",
   "website-seo",
   "online-mentoring",
@@ -32,6 +33,11 @@ interface OgSpec {
 }
 
 const OG_META: Record<OgSlug, OgSpec> = {
+  home: {
+    pill: "AI & DIGITAL SYSTEMS LAB",
+    footerLeft: "AI & Digital Systems Lab untuk Bisnis & Brand",
+    footerRight: "ridleylab.com",
+  },
   "custom-app": {
     pill: "CUSTOM SYSTEMS LAB",
     footerLeft: "Yogyakarta & Seluruh Indonesia",
@@ -73,6 +79,73 @@ const OG_META: Record<OgSlug, OgSpec> = {
     footerRight: "ridleylab.com/blog",
   },
 };
+
+function renderHomeBody() {
+  const services = [
+    {
+      title: "Pelatihan AI Social Media Marketing",
+      subtitle: "Online Course · Online Mentoring · Offline Mentoring",
+    },
+    {
+      title: "Pembuatan Website SEO, GEO & AI-CMS",
+      subtitle: "Domain Sendiri · Google SEO & AI Search · Maintenance Bulanan",
+    },
+    {
+      title: "Custom Web & Mobile App",
+      subtitle: "Non-AI & Agentic AI · Terima Beres & Full Custom Bertahap",
+    },
+  ];
+
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: "16px", maxWidth: "1040px" }}>
+      {services.map((item, idx) => (
+        <div
+          key={item.title}
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            gap: "16px",
+          }}
+        >
+          {idx > 0 && (
+            <div
+              style={{
+                display: "flex",
+                width: "100%",
+                height: "1px",
+                backgroundColor: "rgba(255,255,255,0.12)",
+              }}
+            />
+          )}
+          <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+            <div
+              style={{
+                display: "flex",
+                fontSize: "32px",
+                fontWeight: 700,
+                lineHeight: 1.15,
+                letterSpacing: "-0.02em",
+                color: "#ffffff",
+              }}
+            >
+              {item.title}
+            </div>
+            <div
+              style={{
+                display: "flex",
+                fontSize: "19px",
+                color: "#a1a1aa",
+                lineHeight: 1.35,
+              }}
+            >
+              {item.subtitle}
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
 
 function renderCustomAppBody() {
   const schemes = [
@@ -802,6 +875,8 @@ function renderBlogBody() {
 
 function renderSlugBody(slug: OgSlug) {
   switch (slug) {
+    case "home":
+      return renderHomeBody();
     case "custom-app":
       return renderCustomAppBody();
     case "website-seo":

@@ -53,7 +53,7 @@ export const siteConfig = {
   brandAssets: {
     logo: "/images/brand/ridleylab-logo.png",
     icon: "/images/brand/icon.png",
-    ogDefault: "/opengraph-image",
+    ogDefault: "/og/home",
   },
 } as const;
 

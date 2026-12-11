@@ -53,7 +53,7 @@ export default function AdminSettingsPage() {
     { label: "Robots Policy", path: "/robots.txt" },
     { label: "LLMs Discovery", path: "/llms.txt" },
     { label: "Blog RSS Feed", path: "/blog/rss" },
-    { label: "Default OG Image", path: "/opengraph-image" },
+    { label: "OG: Homepage (Default)", path: "/og/home" },
     { label: "OG: Services Hub", path: "/og/services" },
     { label: "OG: Website SEO", path: "/og/website-seo" },
     { label: "OG: Custom App", path: "/og/custom-app" },
