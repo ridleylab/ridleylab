@@ -111,11 +111,11 @@ export default function HomePillars() {
   return (
     <Section id="pillars" variant="subtle" spacing="lg" borderTop>
       <Container size="xl">
-        <div className="max-w-2xl mb-12">
+        <div className="mb-12">
           <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 mb-4">
             Tiga Fondasi Sistem Digital dalam Satu Lab
           </h2>
-          <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed">
+          <p className="max-w-2xl text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed">
             Pilih titik mulai sesuai kebutuhan Bisnis &amp; Brand Anda saat ini,
             dari melatih tim konten hingga membangun sistem aplikasi perusahaan.
           </p>
