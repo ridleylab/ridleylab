@@ -194,7 +194,7 @@ function SearchCitationVisual() {
   const signals = [
     { label: "Schema.org @graph", status: "Entitas Valid" },
     { label: "/llms.txt & Sitemap", status: "Siap Dikutip AI" },
-    { label: "AI-CMS & GBP", status: "Domain Sendiri" },
+    { label: "AI-CMS & GBP", status: "Artikel AI & Local SEO" },
   ];
 
   return (

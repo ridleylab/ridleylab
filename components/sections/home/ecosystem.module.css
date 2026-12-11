@@ -50,11 +50,11 @@
   z-index: 15;
   pointer-events: none;
   border: 1.5px solid transparent;
-  animation: borderPulseLight 850ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: borderPulseLight 1800ms ease-in-out forwards;
 }
 
 :global(.dark) .stageBorderPulse {
-  animation: borderPulseDark 850ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: borderPulseDark 1800ms ease-in-out forwards;
 }
 
 .stageSweepTop,
@@ -86,12 +86,12 @@
 
 .stageSweepTop {
   top: 0;
-  animation: sweepRight 850ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: sweepRight 1500ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .stageSweepBottom {
   bottom: 0;
-  animation: sweepLeft 850ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: sweepLeft 1500ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .panelReveal {
@@ -109,7 +109,8 @@
     opacity: 0;
     transform: translateX(-85%);
   }
-  20% {
+  18%,
+  65% {
     opacity: 1;
   }
   100% {
@@ -123,7 +124,8 @@
     opacity: 0;
     transform: translateX(85%);
   }
-  20% {
+  18%,
+  65% {
     opacity: 1;
   }
   100% {
@@ -136,8 +138,9 @@
   0% {
     border-color: rgba(9, 9, 11, 0);
   }
-  25% {
-    border-color: rgba(9, 9, 11, 0.45);
+  25%,
+  45% {
+    border-color: rgba(9, 9, 11, 0.55);
   }
   100% {
     border-color: rgba(9, 9, 11, 0);
@@ -148,8 +151,9 @@
   0% {
     border-color: rgba(255, 255, 255, 0);
   }
-  25% {
-    border-color: rgba(255, 255, 255, 0.48);
+  25%,
+  45% {
+    border-color: rgba(255, 255, 255, 0.62);
   }
   100% {
     border-color: rgba(255, 255, 255, 0);
