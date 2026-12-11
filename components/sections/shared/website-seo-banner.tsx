@@ -34,7 +34,7 @@ export default function WebsiteSeoBanner({
             {websiteSeoService.tagline}{" "}
             {compact
               ? "Banyak peserta mentoring juga sekalian merapikan website mereka agar kuat di Google SEO dan AI Search (GEO), lengkap dengan Schema.org, Google Business Profile, serta CMS berbasis AI."
-              : "Layanan pembuatan dan pengelolaan website berfondasi Technical SEO, GEO / AI Search (Google AI Overviews, ChatGPT, Gemini, Perplexity), Schema.org, Local SEO dasar, serta AI-CMS di domain perusahaan Anda."}
+              : "Layanan pembuatan dan pengelolaan website berfondasi Technical SEO, GEO / AI Search (Google AI Overviews, ChatGPT, Claude, Gemini, DeepSeek, dan Perplexity), Schema.org, Local SEO dasar, serta AI-CMS di domain perusahaan Anda."}
           </p>
 
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-zinc-700 dark:text-zinc-300">

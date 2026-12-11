@@ -120,15 +120,15 @@ export const portfolioItems: PortfolioItem[] = [
   {
     id: "4",
     slug: "umkm-fashion-lokal",
-    name: "Klien UMKM Fashion Lokal",
+    name: "Klien Brand Fashion Lokal",
     category: "Konveksi & Fashion",
-    businessType: "UMKM Fashion & Apparel",
+    businessType: "Brand Fashion & Apparel",
     location: "Indonesia",
     program: "Sistem Konten & Funnel AI",
     period: "50 Hari Implementasi",
     image: "/images/home/proof-2.png",
     imageAlt:
-      "Bukti pertambahan 283 leads baru dalam 50 hari pada klien UMKM Fashion binaan RidleyLab",
+      "Bukti pertambahan 283 leads baru dalam 50 hari pada klien Brand Fashion Lokal binaan RidleyLab",
     resultMetric: "+283 leads baru dalam 50 hari",
     mentoringDetails:
       "Menyusun struktur skrip pendek yang memadukan storytelling produk dan penawaran jelas sehingga traffic dari FYP langsung terdorong mengirim pesan konsultasi.",

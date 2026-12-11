@@ -16,8 +16,8 @@ import { getCustomAppSchemaGraph } from "@/lib/seo/schema";
 export const revalidate = 60;
 
 export const metadata: Metadata = buildMetadata({
-  title: customAppService.fullName,
-  description: customAppService.description,
+  title: customAppService.metaTitle,
+  description: customAppService.metaDescription,
   path: customAppService.path,
   image: customAppService.ogImage,
 });

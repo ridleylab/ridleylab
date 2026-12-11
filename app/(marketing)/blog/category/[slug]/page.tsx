@@ -47,6 +47,7 @@ export async function generateMetadata({
     title: `Artikel Kategori ${name}`,
     description: `Kumpulan panduan dan wawasan terbaru untuk kategori ${name} dari ${siteConfig.name}.`,
     path: `/blog/category/${slug}`,
+    image: "/og/blog",
   });
 }
 

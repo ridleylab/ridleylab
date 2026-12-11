@@ -24,6 +24,7 @@ export const metadata: Metadata = buildMetadata({
   title: "Portfolio Klien Pelatihan AI, Website SEO & Custom App",
   description: `Lihat dokumentasi hasil nyata dan portofolio klien program mentoring AI, website SEO & GEO, serta Custom Web & Mobile App ${siteConfig.name} untuk bisnis & brand di Indonesia.`,
   path: "/portfolio",
+  image: "/og/portfolio",
 });
 
 export default async function PortfolioPage() {

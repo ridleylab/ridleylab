@@ -286,7 +286,7 @@ export function buildBlogPostingNode(
   const headline = post.metaTitle || post.title;
   const description = post.metaDescription || post.description;
   const image = toAbsoluteUrl(
-    post.ogImage || post.coverImage || programs.onlineCourse.ogImage
+    post.ogImage || post.coverImage || "/og/blog"
   );
   const keywords = Array.from(
     new Set([

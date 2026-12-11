@@ -27,7 +27,7 @@ export default function CourseProblem() {
             Sudah Konsisten Upload Konten, Tapi Closing Tetap Seret?
           </h2>
           <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
-            Banyak UMKM terjebak dalam kondisi &ldquo;viral tanpa konversi&rdquo;,
+            Banyak bisnis &amp; brand terjebak dalam kondisi &ldquo;viral tanpa konversi&rdquo;,
             ketika konten terus berjalan namun omzet belum ikut bertumbuh.
           </p>
         </div>

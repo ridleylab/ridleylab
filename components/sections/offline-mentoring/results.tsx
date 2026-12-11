@@ -19,10 +19,10 @@ const results = [
   },
   {
     icon: ShoppingBag,
-    title: "UMKM Fashion",
+    title: "Brand Fashion Lokal",
     metric: "Growth organik naik",
     src: "/images/services/offline-mentoring-result-2.png",
-    alt: "Hasil pertumbuhan konten organik UMKM fashion klien RidleyLab",
+    alt: "Hasil pertumbuhan konten organik brand fashion lokal klien RidleyLab",
     points: [
       "Konsistensi konten meningkat",
       "Followers bertumbuh",

@@ -41,6 +41,7 @@ export async function generateMetadata({
     title: `Artikel dengan Tag #${name}`,
     description: `Kumpulan panduan dan wawasan terbaru dengan tag #${name} dari ${siteConfig.name}.`,
     path: `/blog/tag/${slug}`,
+    image: "/og/blog",
     noIndex: true,
   });
 }

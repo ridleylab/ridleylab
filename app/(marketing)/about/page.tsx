@@ -27,6 +27,7 @@ export const metadata: Metadata = buildMetadata({
   title: `Tentang ${siteConfig.name} & Founder`,
   description: `Pelajari lebih lanjut tentang ${siteConfig.name}, AI & Digital Systems Lab yang didirikan ${siteConfig.founder.name} untuk membantu bisnis & brand lewat Pelatihan AI Marketing, Website SEO & GEO AI-CMS, serta Custom Web & Mobile App.`,
   path: "/about",
+  image: "/og/about",
 });
 
 const metrics = [
@@ -79,7 +80,7 @@ export default function AboutPage() {
             </h1>
             <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed">
               AI &amp; Digital Systems Lab untuk bisnis &amp; brand (jasa, produk
-              lokal, UMKM, hingga B2B) melalui{" "}
+              lokal, hingga B2B) melalui{" "}
               <strong className="font-semibold text-zinc-950 dark:text-zinc-100">
                 Pelatihan AI Social Media Marketing
               </strong>

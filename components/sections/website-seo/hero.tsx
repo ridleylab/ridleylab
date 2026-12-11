@@ -39,9 +39,9 @@ export default function WebsiteSeoHero() {
             <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-2xl mb-8">
               Kami membangun website cepat di domain milik perusahaan Anda
               dengan fondasi Technical SEO, Schema.org, GEO / AI SEO (agar mudah
-              dikutip oleh Google AI Overviews, ChatGPT, Gemini, dan Perplexity),
-              setup Local SEO dasar (Google Business Profile), serta CMS
-              berbasis AI disertai maintenance rutin setiap bulan.
+              dikutip oleh Google AI Overviews, ChatGPT, Claude, Gemini, DeepSeek,
+              dan Perplexity), setup Local SEO dasar (Google Business Profile),
+              serta CMS berbasis AI disertai maintenance rutin setiap bulan.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3.5 mb-8">
@@ -111,7 +111,8 @@ export default function WebsiteSeoHero() {
                   </div>
                   <p className="text-xs text-zinc-600 dark:text-zinc-400">
                     Metadata canonical, Sitemap XML, /llms.txt, dan struktur
-                    jawaban ramah AI Overviews, ChatGPT, Gemini, dan Perplexity.
+                    jawaban ramah Google AI Overviews, ChatGPT, Claude, Gemini,
+                    DeepSeek, dan Perplexity.
                   </p>
                 </div>
 

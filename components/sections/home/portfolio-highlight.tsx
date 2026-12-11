@@ -45,7 +45,7 @@ export default function HomePortfolioHighlight({
         {flagshipApp && (
           <Card variant="default" padding="none" className="overflow-hidden mb-8">
             <div className="grid lg:grid-cols-12 items-stretch">
-              <div className="lg:col-span-7 bg-zinc-100 dark:bg-zinc-900/90 p-4 sm:p-6 flex flex-col justify-center border-b lg:border-b-0 lg:border-r border-zinc-200 dark:border-zinc-800">
+              <div className="min-w-0 lg:col-span-7 bg-zinc-100 dark:bg-zinc-900/90 p-4 sm:p-6 flex flex-col justify-center border-b lg:border-b-0 lg:border-r border-zinc-200 dark:border-zinc-800">
                 <div className="rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 shadow-sm">
                   <div className="flex items-center justify-between px-3.5 py-2 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900">
                     <div className="flex items-center gap-1.5">
@@ -72,7 +72,7 @@ export default function HomePortfolioHighlight({
                 </div>
               </div>
 
-              <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between">
+              <div className="min-w-0 lg:col-span-5 p-5 sm:p-8 flex flex-col justify-between">
                 <div>
                   <p className="text-xs font-mono text-zinc-500 dark:text-zinc-400 mb-2">
                     {flagshipApp.badgeLabel} · 5 Modul ·{" "}
@@ -130,14 +130,14 @@ export default function HomePortfolioHighlight({
         {/* Secondary Cross-Pillar Proof: Website SEO & Pelatihan AI */}
         <div className="grid lg:grid-cols-2 gap-6">
           {/* Live Websites */}
-          <Card variant="default" padding="lg">
+          <Card variant="default" padding="none" className="min-w-0 p-5 sm:p-8">
             <div className="flex items-center justify-between gap-3 mb-5">
-              <h3 className="text-lg font-semibold text-zinc-950 dark:text-zinc-50">
+              <h3 className="text-lg font-semibold text-zinc-950 dark:text-zinc-50 min-w-0">
                 Website SEO &amp; AI-CMS Aktif
               </h3>
               <Link
                 href="/services/website-seo"
-                className="text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:underline"
+                className="shrink-0 text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:underline whitespace-nowrap"
               >
                 Detail layanan
               </Link>
@@ -150,7 +150,7 @@ export default function HomePortfolioHighlight({
                   href={site.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center justify-between gap-4 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/50 px-4 py-3 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors"
+                  className="group min-w-0 flex items-center justify-between gap-4 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/50 px-4 py-3 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors"
                 >
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
@@ -176,14 +176,14 @@ export default function HomePortfolioHighlight({
           </Card>
 
           {/* Pelatihan AI Mentoring Proof */}
-          <Card variant="default" padding="lg">
+          <Card variant="default" padding="none" className="min-w-0 p-5 sm:p-8">
             <div className="flex items-center justify-between gap-3 mb-5">
-              <h3 className="text-lg font-semibold text-zinc-950 dark:text-zinc-50">
+              <h3 className="text-lg font-semibold text-zinc-950 dark:text-zinc-50 min-w-0">
                 Portofolio Pelatihan AI Marketing
               </h3>
               <Link
                 href="/portfolio"
-                className="text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:underline"
+                className="shrink-0 text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:underline whitespace-nowrap"
               >
                 Lihat galeri
               </Link>
@@ -194,7 +194,7 @@ export default function HomePortfolioHighlight({
                 <Link
                   key={item.id}
                   href="/portfolio"
-                  className="group flex items-center gap-3.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/50 p-2.5 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors"
+                  className="group min-w-0 flex items-center gap-3.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/50 p-2.5 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors"
                 >
                   <div className="relative h-14 w-20 shrink-0 rounded-lg overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900">
                     <Image

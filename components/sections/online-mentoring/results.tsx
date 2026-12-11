@@ -20,7 +20,7 @@ const resultCards = [
   },
   {
     src: "/images/services/offline-mentoring-result-2.png",
-    title: "UMKM Fashion",
+    title: "Brand Fashion Lokal",
     metric: "Growth organik naik",
     points: ["Konsistensi upload terjaga", "Followers bertumbuh", "Penjualan ikut meningkat"],
   },

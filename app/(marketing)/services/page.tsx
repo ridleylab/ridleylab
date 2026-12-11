@@ -22,6 +22,7 @@ export const metadata: Metadata = buildMetadata({
   description:
     "Eksplorasi 3 layanan utama RidleyLab untuk Bisnis & Brand: Pelatihan AI Social Media Marketing (Online Course Rp199rb, Online & Offline Mentoring), Website SEO & GEO AI-CMS, serta Custom Web & Mobile App.",
   path: "/services",
+  image: "/og/services",
 });
 
 export default function ServicesHubPage() {
@@ -54,8 +55,8 @@ export default function ServicesHubPage() {
               Layanan Pelatihan AI, Website SEO &amp; Custom App untuk Bisnis &amp; Brand
             </h1>
             <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed">
-              Pilih titik mulai paling relevan untuk bisnis jasa, brand produk,
-              UMKM, hingga B2B Anda: mulai dari pelatihan tim konten AI di
+              Pilih titik mulai paling relevan untuk bisnis jasa, brand produk
+              lokal, hingga B2B Anda: mulai dari pelatihan tim konten AI di
               Instagram &amp; TikTok, pembangunan Website SEO &amp; GEO AI-CMS,
               hingga pengembangan Custom Web &amp; Mobile App sesuai SOP tim.
             </p>

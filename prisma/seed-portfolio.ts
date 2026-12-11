@@ -31,6 +31,18 @@ export async function seedPortfolios() {
     },
   });
 
+  await prisma.portfolio.updateMany({
+    where: {
+      slug: "umkm-fashion-lokal",
+    },
+    data: {
+      name: "Klien Brand Fashion Lokal",
+      businessType: "Brand Fashion & Apparel",
+      imageAlt:
+        "Bukti pertambahan 283 leads baru dalam 50 hari pada klien Brand Fashion Lokal binaan RidleyLab",
+    },
+  });
+
   for (const [index, item] of portfolioItems.entries()) {
     await prisma.portfolio.upsert({
       where: { slug: item.slug },

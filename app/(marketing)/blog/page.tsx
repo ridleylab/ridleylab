@@ -32,6 +32,7 @@ export async function generateMetadata({
       title: `Hasil Pencarian "${searchVal}" di Blog`,
       description: `Menampilkan hasil pencarian artikel AI Social Media Marketing untuk kata kunci "${searchVal}".`,
       path: "/blog",
+      image: "/og/blog",
       noIndex: true,
     });
   }
@@ -44,6 +45,7 @@ export async function generateMetadata({
     description:
       "Wawasan praktis penerapan AI untuk social media marketing, strategi Website SEO & GEO (AI Search), serta pengembangan sistem Web & Mobile App untuk bisnis dan brand.",
     path: pageNum > 1 ? `/blog?page=${pageNum}` : "/blog",
+    image: "/og/blog",
   });
 }
 

@@ -19,7 +19,7 @@ const STAGES = [
     step: "Tahap 02",
     title: "Infrastruktur Website SEO & GEO",
     description:
-      "Saat calon klien mencari solusi di Google maupun bertanya langsung ke ChatGPT, Gemini, dan Google AI Overviews, website perusahaan Anda tampil kredibel dengan dukungan AI-CMS mandiri.",
+      "Saat calon klien mencari solusi di Google maupun bertanya ke Google AI Overviews, ChatGPT, Claude, Gemini, DeepSeek, dan Perplexity, website perusahaan Anda tampil kredibel dengan dukungan AI-CMS mandiri.",
     outcome: "Menangkap buyer berintent tinggi dari pencarian organik & AI.",
     href: websiteSeoService.path,
     linkLabel: "Pelajari Website SEO & GEO",
@@ -58,7 +58,7 @@ export default function HomeEcosystem() {
               key={stage.step}
               variant="subtle"
               padding="lg"
-              className="flex flex-col justify-between"
+              className="min-w-0 flex flex-col justify-between"
             >
               <div>
                 <p className="text-xs font-mono font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-4">

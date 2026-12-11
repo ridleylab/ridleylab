@@ -145,7 +145,7 @@ export const topicCategories: TopicCategoryGroup[] = [
       "Sinergi TikTok & Instagram dengan Website SEO untuk Menangkap Prospek Aktif",
       "Kesalahan Umum Website Agen Properti & Vendor B2B yang Membuat Google Sulit Mengindeks",
       "Apa Itu GEO (Generative Engine Optimization) dan Bagaimana Bisnis Muncul di ChatGPT?",
-      "Strategi Optimasi Website Agar Dikutip oleh Google AI Overviews, Gemini, dan Perplexity",
+      "Strategi Optimasi Website Agar Dikutip oleh Google AI Overviews, ChatGPT, Claude, Gemini, DeepSeek, dan Perplexity",
       "Jasa AI SEO vs SEO Tradisional: Perbedaan Pendekatan untuk Website Bisnis Modern",
       "Cara Menyusun Struktur Jawaban & FAQ Schema Agar Terbaca Mesin AI Search",
       "Audit Kesiapan Entitas Brand agar Direkomendasikan oleh AI Assistant di 2026",
@@ -155,7 +155,7 @@ export const topicCategories: TopicCategoryGroup[] = [
     name: "Custom Web & Mobile App",
     defaultCta: "customApp",
     topics: [
-      "Kapan Bisnis UMKM & B2B Harus Pindah dari Google Sheets ke Custom Web App?",
+      "Kapan Bisnis & Brand Harus Pindah dari Google Sheets ke Custom Web App?",
       "Aplikasi Bisnis Non-AI vs Agentic AI: Mana yang Lebih Cocok untuk Perusahaan Anda?",
       "Cara Merancang Sistem Manajemen Proyek & Portal Monitoring Klien / Cabang",
       "Integrasi WhatsApp Cloud API + AI Sales Agent untuk Mempercepat Respon Leads B2B",

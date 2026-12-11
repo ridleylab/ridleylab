@@ -56,7 +56,7 @@ export async function generateMetadata({
     title: meta.metaTitle || meta.title,
     description: meta.metaDescription || meta.description,
     path: `/blog/${meta.slug}`,
-    image: meta.ogImage || meta.coverImage || programs.onlineCourse.ogImage,
+    image: meta.ogImage || meta.coverImage || "/og/blog",
     type: "article",
     publishedTime: meta.publishedAt,
     modifiedTime: meta.updatedAt,
@@ -117,7 +117,7 @@ export default async function PostPage({ params }: PostPageProps) {
 
   const isWebsiteSeoTopic =
     !isCustomAppTopic &&
-    /\b(seo|geo|aeo|ai overviews|perplexity|website|schema|google business|gbp|pagespeed|sitemap|llms|cms|keyword|backlink|serp)\b/i.test(
+    /\b(seo|geo|aeo|ai overviews|chatgpt|claude|gemini|deepseek|perplexity|website|schema|google business|gbp|pagespeed|sitemap|llms|cms|keyword|backlink|serp)\b/i.test(
       topicContextText
     );
 
@@ -252,10 +252,11 @@ export default async function PostPage({ params }: PostPageProps) {
                     ) : isWebsiteSeoTopic ? (
                       <>
                         Pasang fondasi Technical SEO, GEO / AI Search (Google AI
-                        Overviews, ChatGPT, Gemini, Perplexity), Schema.org,
-                        Local SEO (GBP), dan AI-CMS di domain perusahaan Anda (
-                        Setup Awal {websiteSeoService.setupPriceRange},
-                        maintenance {websiteSeoService.monthlyStartingLabel}).
+                        Overviews, ChatGPT, Claude, Gemini, DeepSeek, dan
+                        Perplexity), Schema.org, Local SEO (GBP), dan AI-CMS di
+                        domain perusahaan Anda (Setup Awal{" "}
+                        {websiteSeoService.setupPriceRange}, maintenance{" "}
+                        {websiteSeoService.monthlyStartingLabel}).
                       </>
                     ) : (
                       <>

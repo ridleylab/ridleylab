@@ -49,7 +49,7 @@ export const programs: Record<ProgramItem["key"], ProgramItem> = {
     priceDisplayNumber: "199.000",
     priceUnit: "",
     courseMode: "online",
-    ogImage: "/images/og/online-course.jpg",
+    ogImage: "/og/online-course",
     badge: "BELAJAR MANDIRI",
     ctaLabel: "Download Online Course",
     whatsappMessage:
@@ -76,9 +76,9 @@ export const programs: Record<ProgramItem["key"], ProgramItem> = {
           "Ya. Materi dirancang agar mudah dipahami oleh pemula maupun pelaku bisnis yang ingin membangun sistem kerja yang lebih baik.",
       },
       {
-        question: "Apakah online course cocok untuk pemilik UMKM?",
+        question: "Apakah online course cocok untuk pemilik bisnis & brand?",
         answer:
-          "Ya. Materi sangat relevan untuk UMKM yang ingin membangun sistem konten, SOP, workflow, dan operasional yang lebih efisien.",
+          "Ya. Materi sangat relevan untuk bisnis & brand yang ingin membangun sistem konten, SOP, workflow, dan operasional yang lebih efisien.",
       },
       {
         question: "Apakah saya harus memiliki tim terlebih dahulu?",
@@ -151,7 +151,7 @@ export const programs: Record<ProgramItem["key"], ProgramItem> = {
     priceUnit: "/ tim",
     sessions: "8x sesi live via Google Meet",
     courseMode: "online",
-    ogImage: "/images/og/offline-mentoring.jpg",
+    ogImage: "/og/online-mentoring",
     badge: "REMOTE LIVE",
     ctaLabel: "Cek Jadwal Online Mentoring",
     whatsappMessage:
@@ -176,7 +176,7 @@ export const programs: Record<ProgramItem["key"], ProgramItem> = {
       {
         question: "Apakah tim dari luar Yogyakarta bisa ikut Online Mentoring?",
         answer:
-          "Ya, sangat cocok. Online Mentoring dirancang khusus untuk bisnis & brand (jasa, produk lokal, UMKM, hingga B2B) di Jakarta, Bandung, Semarang, Surabaya, Malang, dan seluruh Indonesia.",
+          "Ya, sangat cocok. Online Mentoring dirancang khusus untuk bisnis & brand (jasa, produk lokal, hingga B2B) di Jakarta, Bandung, Semarang, Surabaya, Malang, dan seluruh Indonesia.",
       },
       {
         question: "Apakah tim langsung praktek saat sesi Google Meet?",
@@ -204,7 +204,7 @@ export const programs: Record<ProgramItem["key"], ProgramItem> = {
     priceUnit: "/ tim",
     sessions: "8x sesi tatap muka langsung",
     courseMode: "onsite",
-    ogImage: "/images/og/offline-mentoring.jpg",
+    ogImage: "/images/og/og-offmen.png",
     badge: "DONE-WITH-YOU",
     ctaLabel: "Cek Ketersediaan Jadwal",
     whatsappMessage:
@@ -234,7 +234,7 @@ export const programs: Record<ProgramItem["key"], ProgramItem> = {
       {
         question: "Siapa yang cocok mengikuti program ini?",
         answer:
-          "Program ini cocok untuk pemilik bisnis, UMKM, agency, personal brand, dan perusahaan yang ingin membangun sistem kerja yang lebih terstruktur.",
+          "Program ini cocok untuk pemilik bisnis & brand, agency, personal brand, dan perusahaan yang ingin membangun sistem kerja yang lebih terstruktur.",
       },
       {
         question: "Apakah bisnis yang masih kecil bisa mengikuti mentoring?",
@@ -342,8 +342,8 @@ export const websiteSeoService: WebsiteSeoServiceConfig = {
   tagline:
     "Website yang dikelola, dioptimasi untuk Google Search & AI Search (GEO), dan terus bertumbuh bersama AI.",
   description:
-    "Layanan pembuatan dan pengelolaan website profesional berfondasi Technical SEO, GEO / AI SEO (Google AI Overviews, ChatGPT, Gemini, Perplexity), Schema.org, Local SEO dasar, serta CMS berbasis AI yang dipasang langsung di domain milik perusahaan Anda.",
-  ogImage: "/images/og/offline-mentoring.jpg",
+    "Layanan pembuatan dan pengelolaan website profesional berfondasi Technical SEO, GEO / AI SEO (Google AI Overviews, ChatGPT, Claude, Gemini, DeepSeek, dan Perplexity), Schema.org, Local SEO dasar, serta CMS berbasis AI yang dipasang langsung di domain milik perusahaan Anda.",
+  ogImage: "/og/website-seo",
   setupPriceMin: 5000000,
   setupPriceMax: 10000000,
   setupPriceRange: "Rp5.000.000 – Rp10.000.000",
@@ -354,7 +354,7 @@ export const websiteSeoService: WebsiteSeoServiceConfig = {
     "Instalasi penuh di domain milik perusahaan Anda dengan arsitektur modern yang cepat & mobile-first",
     "Riset struktur halaman layanan, metadata terpusat, sitemap XML, robots.txt, & /llms.txt",
     "Pemasangan Schema.org @graph valid (Organization, Service, ItemList, FAQPage, BreadcrumbList, BlogPosting)",
-    "Optimasi GEO / AI SEO: struktur jawaban, kejelasan entitas brand, & /llms.txt agar mudah dipahami dan dikutip oleh Google AI Overviews, ChatGPT, Gemini, dan Perplexity",
+    "Optimasi GEO / AI SEO: struktur jawaban, kejelasan entitas brand, & /llms.txt agar mudah dipahami dan dikutip oleh Google AI Overviews, ChatGPT, Claude, Gemini, DeepSeek, dan Perplexity",
     "Instalasi AI-CMS (editor artikel, Live SERP Preview, SEO Health Checklist, manajemen media & taksonomi)",
     "Integrasi Google Search Console, Google Analytics / GTM, dan funnel konversi ke WhatsApp",
     "Setup Local SEO dasar: pengaturan Google Business Profile, konsistensi data bisnis (NAP), schema LocalBusiness di website, tautan ber-UTM, serta embed peta & tombol kontak",
@@ -497,9 +497,9 @@ export const websiteSeoService: WebsiteSeoServiceConfig = {
     },
     {
       question:
-        "Apakah layanan ini sudah mencakup AI SEO / GEO agar muncul di ChatGPT dan Google AI Overviews?",
+        "Apakah layanan ini sudah mencakup AI SEO / GEO agar dikutip oleh Google AI Overviews, ChatGPT, Claude, Gemini, DeepSeek, dan Perplexity?",
       answer:
-        "Ya. Selain Technical SEO tradisional untuk Google Search, arsitektur website RidleyLab dilengkapi struktur entitas Schema.org @graph, kejelasan layanan, format jawaban terstruktur, dan file /llms.txt (Generative Engine Optimization / GEO) agar brand Anda lebih mudah dipahami dan dikutip oleh Google AI Overviews, ChatGPT, Gemini, dan Perplexity.",
+        "Ya. Selain Technical SEO tradisional untuk Google Search, arsitektur website RidleyLab dilengkapi struktur entitas Schema.org @graph, kejelasan layanan, format jawaban terstruktur, dan file /llms.txt (Generative Engine Optimization / GEO) agar brand Anda lebih mudah dipahami dan dikutip oleh Google AI Overviews, ChatGPT, Claude, Gemini, DeepSeek, dan Perplexity.",
     },
     {
       question:
@@ -575,6 +575,8 @@ export interface CustomAppServiceConfig {
   path: "/services/custom-app";
   name: string;
   fullName: string;
+  metaTitle: string;
+  metaDescription: string;
   serviceType: string;
   tagline: string;
   description: string;
@@ -593,12 +595,15 @@ export const customAppService: CustomAppServiceConfig = {
   path: "/services/custom-app",
   name: "Custom Web & Mobile App",
   fullName: "Jasa Pembuatan Custom Web & Mobile App (Non-AI & Agentic AI)",
+  metaTitle: "Custom Web & Mobile App (Non-AI & Agentic AI)",
+  metaDescription:
+    "Jasa pembuatan Custom Web & Mobile App (Non-AI & Agentic AI) sesuai SOP bisnis & brand. Skema Terima Beres siap pakai Rp12-15jt atau Full Custom bertahap.",
   serviceType: "Custom Web & Mobile Application Development",
   tagline:
     "Aplikasi web dan mobile custom sesuai SOP bisnis Anda, baik sistem operasional standar maupun berbasis Agentic AI.",
   description:
     "Layanan pengembangan Web App dan Mobile App (Android & iOS) yang dibangun khusus mengikuti alur kerja perusahaan Anda. Tersedia dalam pilihan aplikasi operasional standar Non-AI (dashboard operasional, ERP, inventory, manajemen proyek, booking, HRD, finance) maupun aplikasi berbasis Agentic AI (CRM WhatsApp Cloud API + AI Sales Agent, otomasi dokumen & penawaran, kalkulasi harga cerdas).",
-  ogImage: "/images/portfolio/citilex-app/00-salesmodule-wa-cloud-ai-agent.png",
+  ogImage: "/og/custom-app",
   youtubeDemoUrl: "https://youtu.be/7aFSacnPGHs",
   youtubeDemoId: "7aFSacnPGHs",
   schemes: [

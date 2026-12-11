@@ -23,7 +23,7 @@ const PILLARS = [
     icon: Globe,
     title: "Pembuatan Website SEO, GEO & AI-CMS",
     subtitle:
-      "Bangun rumah digital berfondasi Technical SEO, AI-CMS, dan GEO / AI Search Optimization agar brand Anda muncul di Google, AI Overviews, ChatGPT, hingga Perplexity.",
+      "Bangun rumah digital berfondasi Technical SEO, AI-CMS, dan GEO / AI Search Optimization agar brand Anda muncul di Google Search serta dikutip oleh Google AI Overviews, ChatGPT, Claude, Gemini, DeepSeek, dan Perplexity.",
     href: websiteSeoService.path,
     ctaLabel: "Lihat Paket Website",
     priceLabel: "Setup Rp5 - 10jt · Maintenance Rp1 - 2,5jt/bln",
@@ -128,13 +128,13 @@ export default function HomePillars() {
               <Link
                 key={pillar.number}
                 href={pillar.href}
-                className="group block h-full"
+                className="group block h-full min-w-0"
               >
                 <Card
                   variant="default"
                   padding="lg"
                   interactive
-                  className="h-full flex flex-col justify-between"
+                  className="h-full min-w-0 flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-4 mb-6">

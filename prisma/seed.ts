@@ -93,7 +93,7 @@ async function main() {
 </ol>
 <h3>Langkah 2: Gunakan Prompt AI untuk Ideasi</h3>
 <p>Berikut adalah contoh prompt ChatGPT / Claude untuk mencari ide konten:</p>
-<pre><code>Kamu adalah content strategist untuk brand UMKM Jasa Interior. 
+<pre><code>Kamu adalah content strategist untuk brand Jasa Interior. 
 Buat 5 ide konten edukatif yang membahas masalah utama calon customer yang ingin renovasi rumah dengan budget terbatas.</code></pre>
 `,
       readingTime: "5 min read",

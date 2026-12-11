@@ -62,7 +62,7 @@ function getCtaInstruction(ctaTarget: ArticleCtaTarget): string {
       return `7. Tutup "content" dengan ajakan bertindak (CTA) relevan dan sertakan persis 1 tombol CTA HTML semantik yang paling cocok dengan topik artikel:
    - Jika topik membahas Custom Web App, Mobile App (Android/iOS), ERP internal, manajemen proyek, CRM WhatsApp Cloud API, atau Agentic AI, gunakan:
      <p><a data-type="cta-button" class="article-cta-btn" href="/services/custom-app" target="_blank" rel="noopener noreferrer">Konsultasi Custom Web &amp; Mobile App</a></p>
-   - Jika topik membahas SEO website, GEO / AI SEO (Google AI Overviews, ChatGPT, Perplexity), Schema.org, Google Business Profile (GBP), PageSpeed, atau AI-CMS, gunakan:
+   - Jika topik membahas SEO website, GEO / AI SEO (Google AI Overviews, ChatGPT, Claude, Gemini, DeepSeek, dan Perplexity), Schema.org, Google Business Profile (GBP), PageSpeed, atau AI-CMS, gunakan:
      <p><a data-type="cta-button" class="article-cta-btn" href="/services/website-seo" target="_blank" rel="noopener noreferrer">Pelajari Website SEO, GEO &amp; AI CMS</a></p>
    - Jika topik membahas social media, TikTok/Instagram, sistem konten tim, SOP produksi konten, atau AI marketing umum, gunakan:
      <p><a data-type="cta-button" class="article-cta-btn" href="/services/online-mentoring" target="_blank" rel="noopener noreferrer">Konsultasi Online Mentoring RidleyLab</a></p>`;
@@ -217,7 +217,7 @@ export async function generateFullArticle(input: string | ArticleBriefInput) {
     const {
       topic,
       focusKeyword = "",
-      audience = "Pemilik bisnis & brand (jasa, produk lokal, UMKM, hingga B2B) dan tim marketing di Indonesia",
+      audience = "Pemilik bisnis & brand (jasa, produk lokal, hingga B2B) dan tim marketing di Indonesia",
       tone = "Praktis, terstruktur, dan mudah dipraktekkan",
       ctaTarget = "auto",
     } = parsed.data;

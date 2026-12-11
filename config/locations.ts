@@ -23,7 +23,7 @@ export const locations: LocationItem[] = [
     region: "Daerah Istimewa Yogyakarta",
     title: "Pelatihan AI Social Media Marketing Yogyakarta",
     metaDescription:
-      "Pelatihan AI Social Media Marketing & Offline Mentoring langsung di Yogyakarta untuk bisnis jasa, brand produk, klinik, dan UMKM bersama RidleyLab.",
+      "Pelatihan AI Social Media Marketing & Offline Mentoring langsung di Yogyakarta untuk bisnis & brand (jasa, produk lokal, klinik, hingga B2B) bersama RidleyLab.",
     heroHeadline: "Pelatihan AI Social Media Marketing Bisnis & Brand di Yogyakarta",
     heroSubheadline:
       "Pendampingan tatap muka langsung dari basecamp RidleyLab di Sleman, DIY. Bangun sistem konten AI dan funnel konten penarik leads bersama tim Anda tanpa biaya akomodasi.",
@@ -257,7 +257,7 @@ export const locations: LocationItem[] = [
     targetIndustries: [
       "Hospitality, Villa & Jasa Pariwisata",
       "Lembaga Kursus, Edukasi & Coaching",
-      "UMKM Jasa & Perawatan Diri",
+      "Bisnis Jasa & Perawatan Diri",
       "Studio Desain & Jasa Lokal",
     ],
     logisticsNote:
@@ -273,7 +273,7 @@ export const locations: LocationItem[] = [
       {
         question: "Apakah tools AI yang diajarkan harus berbayar mahal?",
         answer:
-          "Tidak. Kurikulum difokuskan pada pemanfaatan AI yang praktis dan ekonomis (termasuk versi gratis atau paket standar yang umum dipakai UMKM) dengan teknik prompting yang tepat.",
+          "Tidak. Kurikulum difokuskan pada pemanfaatan AI yang praktis dan ekonomis (termasuk versi gratis atau paket standar yang umum dipakai bisnis & brand) dengan teknik prompting yang tepat.",
       },
       {
         question: "Apakah materi Online Mentoring Malang sama dengan Offline Mentoring Jogja?",

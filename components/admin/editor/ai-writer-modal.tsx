@@ -54,7 +54,7 @@ export default function AiWriterModal({
   const [topic, setTopic] = useState(initialTopic);
   const [focusKeyword, setFocusKeyword] = useState("");
   const [audience, setAudience] = useState(
-    "Pemilik bisnis & brand (jasa, produk lokal, UMKM, hingga B2B) dan tim marketing di Indonesia"
+    "Pemilik bisnis & brand (jasa, produk lokal, hingga B2B) dan tim marketing di Indonesia"
   );
   const [tone, setTone] = useState(toneOptions[0]);
   const [ctaTarget, setCtaTarget] =
