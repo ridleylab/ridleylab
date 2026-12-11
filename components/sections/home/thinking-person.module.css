@@ -1,0 +1,300 @@
+.frame {
+  position: relative;
+  width: 252px;
+  height: 280px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.stage {
+  position: relative;
+  width: 360px;
+  height: 400px;
+  transform: scale(0.7);
+  transform-origin: top left;
+}
+
+.ground {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 385px;
+  height: 2px;
+  background: var(--fg);
+  opacity: 0.35;
+}
+
+/* Titik pinggul = jangkar badan */
+.pivot {
+  position: absolute;
+  left: 100px;
+  top: 315px;
+  width: 0;
+  height: 0;
+}
+
+.part {
+  position: absolute;
+  background: var(--fg);
+  border-radius: 8px;
+  transform-origin: 50% 0;
+  box-shadow: 0 0 0 2px var(--bg);
+}
+
+.far {
+  background: var(--fg-subtle);
+}
+
+.rock {
+  left: -60px;
+  top: 8px;
+  width: 95px;
+  height: 62px;
+  border-radius: 14px 14px 4px 4px;
+  transform-origin: 50% 50%;
+  background: var(--border-strong);
+}
+
+:global(.dark) .rock {
+  background: #27272a;
+}
+
+/* Kaki: paha ke depan, betis ke bawah */
+.thigh {
+  left: -7px;
+  top: 0;
+  width: 14px;
+  height: 70px;
+  transform: rotate(-90deg);
+}
+
+.shin {
+  left: 0;
+  top: 63px;
+  width: 14px;
+  height: 62px;
+  transform: rotate(90deg);
+}
+
+.shin::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 24px;
+  height: 8px;
+  border-radius: 6px;
+  background: inherit;
+}
+
+.legFar {
+  transform: translateX(12px);
+}
+
+.legNear .shin {
+  animation: tap 1.4s ease-in-out infinite;
+}
+
+@keyframes tap {
+  0%,
+  55%,
+  100% {
+    transform: rotate(90deg);
+  }
+  65%,
+  85% {
+    transform: rotate(82deg);
+  }
+  75%,
+  95% {
+    transform: rotate(90deg);
+  }
+}
+
+/* Badan condong ke depan */
+.torso {
+  left: -9px;
+  top: -86px;
+  width: 18px;
+  height: 92px;
+  transform-origin: 50% 100%;
+  transform: rotate(25deg);
+}
+
+.head {
+  position: absolute;
+  left: 31px;
+  top: -105px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--fg);
+  box-shadow: 0 0 0 2px var(--bg);
+  animation: nod 5s ease-in-out infinite alternate;
+}
+
+@keyframes nod {
+  to {
+    transform: translate(-1px, 3px) rotate(8deg);
+  }
+}
+
+/* Lengan: siku di lutut, kepalan di dagu */
+.arm {
+  left: 27px;
+  top: -72px;
+  width: 13px;
+  height: 70px;
+  transform: rotate(-23.6deg);
+}
+
+.fore {
+  left: 56px;
+  top: -8px;
+  width: 12px;
+  height: 64px;
+  transform: rotate(173deg);
+}
+
+.fist {
+  left: 46px;
+  top: -82px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  animation: rub 2.6s ease-in-out infinite alternate;
+}
+
+@keyframes rub {
+  to {
+    transform: translate(3px, -2px);
+  }
+}
+
+/* Awan pikiran */
+.dot {
+  position: absolute;
+  border: 2px solid var(--fg);
+  border-radius: 50%;
+  background: var(--bg);
+  opacity: 0;
+  animation: pop 10s ease-in-out infinite;
+}
+
+.d1 {
+  left: 57px;
+  top: -125px;
+  width: 10px;
+  height: 10px;
+}
+
+.d2 {
+  left: 72px;
+  top: -148px;
+  width: 16px;
+  height: 16px;
+  animation-delay: 0.25s;
+}
+
+.d3 {
+  left: 84px;
+  top: -176px;
+  width: 22px;
+  height: 22px;
+  animation-delay: 0.5s;
+}
+
+.cloud {
+  position: absolute;
+  left: -10px;
+  top: -290px;
+  width: 260px;
+  height: 110px;
+  border: 2px solid var(--fg);
+  border-radius: 50%;
+  background: var(--bg);
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  animation: pop 10s ease-in-out infinite;
+  animation-delay: 0.75s;
+}
+
+@keyframes pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  5%,
+  92% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+.txt {
+  font: 600 15px/1.55 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    monospace;
+  width: 16ch;
+  color: var(--fg);
+}
+
+.t {
+  overflow: hidden;
+  white-space: nowrap;
+  width: 0;
+}
+
+.t1 {
+  animation: type1 10s steps(16, end) infinite;
+  animation-delay: 0.75s;
+}
+
+.t2 {
+  animation: type2 10s steps(13, end) infinite;
+  animation-delay: 0.75s;
+}
+
+@keyframes type1 {
+  0% {
+    width: 0;
+  }
+  28%,
+  100% {
+    width: 16ch;
+  }
+}
+
+@keyframes type2 {
+  0%,
+  30% {
+    width: 0;
+  }
+  56%,
+  100% {
+    width: 13ch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .legNear .shin,
+  .head,
+  .fist,
+  .dot,
+  .cloud {
+    animation-play-state: paused !important;
+  }
+  .dot,
+  .cloud {
+    opacity: 1;
+  }
+  .t1,
+  .t2 {
+    animation: none;
+    width: auto;
+  }
+}
