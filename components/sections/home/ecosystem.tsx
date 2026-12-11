@@ -20,6 +20,7 @@ import { Card } from "@/components/ui/card";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import ThinkingPerson from "@/components/sections/home/thinking-person";
+import styles from "./ecosystem.module.css";
 import { cn } from "@/lib/utils";
 
 interface GrowthPhase {
@@ -344,74 +345,98 @@ export default function HomeEcosystem() {
   return (
     <Section variant="default" spacing="lg" borderTop>
       <Container size="xl">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 lg:gap-10 mb-8 sm:mb-10">
-          <div className="min-w-0">
-            <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 mb-4">
-              Satu Lab, Bertumbuh Sesuai Fase Bisnis Anda
-            </h2>
-            <p className="max-w-2xl text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed">
-              Anda tidak harus mengambil semuanya sekaligus. Pilih fase yang
-              paling menggambarkan kondisi bisnis Anda saat ini untuk melihat
-              titik mulai yang tepat dan tahap naik level berikutnya.
-            </p>
-          </div>
-          <div className="flex justify-center lg:justify-end shrink-0">
+        {/* Centered Storytelling Intro */}
+        <div className="flex flex-col items-center text-center mb-8 sm:mb-10">
+          <div className="flex justify-center mb-2">
             <ThinkingPerson />
           </div>
+          <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 mb-4 max-w-3xl">
+            Satu Lab, Bertumbuh Sesuai Fase Bisnis Anda
+          </h2>
+          <p className="max-w-2xl mx-auto text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            Anda tidak harus mengambil semuanya sekaligus. Pilih fase yang
+            paling menggambarkan kondisi bisnis Anda saat ini untuk melihat
+            titik mulai yang tepat dan tahap naik level berikutnya.
+          </p>
         </div>
 
-        {/* ElevenLabs-style Segmented Phase Switcher */}
-        <div
-          role="tablist"
-          aria-label="Pilih fase pertumbuhan bisnis"
-          className="grid grid-cols-3 gap-1.5 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100/90 dark:bg-zinc-900/90 p-1.5 max-w-3xl mb-6 sm:mb-8"
-        >
-          {PHASES.map((phase, idx) => {
-            const isActive = idx === activeIndex;
-            return (
-              <button
-                key={phase.id}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                onClick={() => setActiveIndex(idx)}
-                className={cn(
-                  "cursor-pointer rounded-xl px-2.5 py-2.5 sm:px-4 sm:py-3 text-left transition-all min-w-0",
-                  isActive
-                    ? "bg-white text-zinc-950 shadow-sm border border-zinc-200/80 dark:bg-zinc-950 dark:text-zinc-50 dark:border-zinc-700"
-                    : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100 border border-transparent"
-                )}
+        {/* Centered Segmented Tab Pill with Subtle Monochrome Border Sheen */}
+        <div className="max-w-3xl mx-auto mb-8 sm:mb-10">
+          <div className={styles.tabShell}>
+            <div
+              role="tablist"
+              aria-label="Pilih fase pertumbuhan bisnis"
+              className={cn(
+                styles.tabInner,
+                "relative grid grid-cols-3 p-1.5 bg-zinc-100 dark:bg-zinc-900"
+              )}
+            >
+              {/* Sliding Active Indicator + Bottom Accent Line */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute top-1.5 bottom-1.5 left-1.5 rounded-xl bg-white dark:bg-zinc-950 border border-zinc-200/90 dark:border-zinc-700 shadow-sm transition-transform duration-300 ease-out"
+                style={{
+                  width: "calc((100% - 0.75rem) / 3)",
+                  transform: `translateX(${activeIndex * 100}%)`,
+                }}
               >
-                <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
-                  <span
+                <span className="absolute bottom-0 left-1/2 -translate-x-1/2 h-[2px] w-10 sm:w-14 rounded-full bg-zinc-950 dark:bg-zinc-100" />
+              </div>
+
+              {PHASES.map((phase, idx) => {
+                const isActive = idx === activeIndex;
+                return (
+                  <button
+                    key={phase.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setActiveIndex(idx)}
                     className={cn(
-                      "text-[11px] font-mono font-semibold shrink-0",
+                      "relative z-10 cursor-pointer rounded-xl px-2 py-2.5 sm:px-4 sm:py-3 text-center sm:text-left transition-colors min-w-0",
                       isActive
-                        ? "text-zinc-950 dark:text-zinc-100"
-                        : "text-zinc-400 dark:text-zinc-500"
+                        ? "text-zinc-950 dark:text-zinc-50"
+                        : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100"
                     )}
                   >
-                    {phase.step}
-                  </span>
-                  <span className="text-xs sm:text-sm font-semibold truncate">
-                    {phase.tabTitle}
-                  </span>
-                </div>
-                <p className="hidden sm:block text-[11px] text-zinc-500 dark:text-zinc-400 truncate mt-0.5">
-                  {phase.serviceLabel}
-                </p>
-              </button>
-            );
-          })}
+                    <div className="flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 min-w-0">
+                      <span
+                        className={cn(
+                          "text-[11px] font-mono font-semibold shrink-0",
+                          isActive
+                            ? "text-zinc-950 dark:text-zinc-100"
+                            : "text-zinc-400 dark:text-zinc-500"
+                        )}
+                      >
+                        {phase.step}
+                      </span>
+                      <span className="text-xs sm:text-sm font-semibold truncate">
+                        {phase.tabTitle}
+                      </span>
+                    </div>
+                    <p className="hidden sm:block text-[11px] text-zinc-500 dark:text-zinc-400 truncate mt-0.5">
+                      {phase.serviceLabel}
+                    </p>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         </div>
 
-        {/* Interactive Stage Panel */}
-        <Card
-          variant="default"
-          padding="none"
-          className="overflow-hidden min-w-0"
-        >
-          <div role="tabpanel" className="grid lg:grid-cols-12 items-stretch">
+        {/* Interactive Stage Panel with Tab-Switch Border Sweep */}
+        <div className={styles.stageWrap}>
+          <div key={`sweep-${activeIndex}`} className={styles.stageSweepBottom} />
+          <Card
+            variant="default"
+            padding="none"
+            className="overflow-hidden min-w-0"
+          >
+            <div
+              key={currentPhase.id}
+              role="tabpanel"
+              className={cn(styles.panelReveal, "grid lg:grid-cols-12 items-stretch")}
+            >
             {/* Left: Narrative & Escalation Controls */}
             <div className="min-w-0 lg:col-span-5 p-5 sm:p-8 lg:p-10 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-zinc-200 dark:border-zinc-800">
               <div className="space-y-5">
@@ -478,8 +503,9 @@ export default function HomeEcosystem() {
               {activeIndex === 1 && <SearchCitationVisual />}
               {activeIndex === 2 && <ModularWorkspaceVisual />}
             </div>
-          </div>
-        </Card>
+            </div>
+          </Card>
+        </div>
       </Container>
     </Section>
   );

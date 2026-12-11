@@ -1,7 +1,7 @@
 .frame {
   position: relative;
-  width: 252px;
-  height: 280px;
+  width: 288px;
+  height: 320px;
   overflow: hidden;
   flex-shrink: 0;
 }
@@ -10,8 +10,19 @@
   position: relative;
   width: 360px;
   height: 400px;
-  transform: scale(0.7);
+  transform: scale(0.8);
   transform-origin: top left;
+}
+
+@media (min-width: 640px) {
+  .frame {
+    width: 342px;
+    height: 380px;
+  }
+
+  .stage {
+    transform: scale(0.95);
+  }
 }
 
 .ground {

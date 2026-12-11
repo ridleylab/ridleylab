@@ -1,0 +1,113 @@
+.tabShell {
+  position: relative;
+  border-radius: 1.05rem;
+  padding: 1.5px;
+  overflow: hidden;
+  background: var(--border);
+}
+
+.tabShell::before {
+  content: "";
+  position: absolute;
+  inset: -160%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(9, 9, 11, 0.38) 38deg,
+    transparent 82deg,
+    transparent 360deg
+  );
+  animation: spinSheen 7.5s linear infinite;
+  pointer-events: none;
+}
+
+:global(.dark) .tabShell::before {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(255, 255, 255, 0.52) 38deg,
+    transparent 82deg,
+    transparent 360deg
+  );
+}
+
+.tabInner {
+  position: relative;
+  z-index: 1;
+  border-radius: calc(1.05rem - 1.5px);
+}
+
+.stageWrap {
+  position: relative;
+  border-radius: 1.5rem;
+  overflow: hidden;
+}
+
+.stageSweepBottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  z-index: 20;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(9, 9, 11, 0.55) 50%,
+    transparent 100%
+  );
+  animation: sweepLine 620ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+:global(.dark) .stageSweepBottom {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.65) 50%,
+    transparent 100%
+  );
+}
+
+.panelReveal {
+  animation: fadeRise 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes spinSheen {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sweepLine {
+  0% {
+    opacity: 0;
+    transform: translateX(-70%);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(70%);
+  }
+}
+
+@keyframes fadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tabShell::before,
+  .stageSweepBottom,
+  .panelReveal {
+    animation: none !important;
+  }
+}
