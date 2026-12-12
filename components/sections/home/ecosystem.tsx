@@ -27,6 +27,7 @@ interface GrowthPhase {
   id: string;
   step: string;
   tabTitle: string;
+  mobileTitle: string;
   serviceLabel: string;
   kicker: string;
   headline: string;
@@ -44,6 +45,7 @@ const PHASES: GrowthPhase[] = [
     id: "traffic",
     step: "01",
     tabTitle: "Tarik Traffic",
+    mobileTitle: "Traffic",
     serviceLabel: "Pelatihan AI Sosmed",
     kicker: "FASE 01 · PELATIHAN AI SOCIAL MEDIA MARKETING",
     headline: "Konten Rutin Jalan Tanpa Tergantung Owner",
@@ -62,6 +64,7 @@ const PHASES: GrowthPhase[] = [
     id: "search",
     step: "02",
     tabTitle: "Tangkap Pencari",
+    mobileTitle: "SEO & AI",
     serviceLabel: "Website SEO & GEO",
     kicker: "FASE 02 · WEBSITE SEO, GEO & AI-CMS",
     headline: "Muncul Saat Buyer Mencari di Google & AI Search",
@@ -80,6 +83,7 @@ const PHASES: GrowthPhase[] = [
     id: "system",
     step: "03",
     tabTitle: "Rapikan Sistem",
+    mobileTitle: "Sistem",
     serviceLabel: "Custom Web & Mobile App",
     kicker: "FASE 03 · CUSTOM WEB & MOBILE APP",
     headline: "Operasional & Data Tim Terpusat dalam Satu Sistem",
@@ -393,16 +397,16 @@ export default function HomeEcosystem() {
                     aria-selected={isActive}
                     onClick={() => setActiveIndex(idx)}
                     className={cn(
-                      "relative z-10 cursor-pointer rounded-xl px-2 py-2.5 sm:px-4 sm:py-3 text-center transition-colors min-w-0",
+                      "relative z-10 cursor-pointer rounded-xl px-1.5 py-2 sm:px-4 sm:py-3 text-center transition-colors min-w-0",
                       isActive
                         ? "text-zinc-950 dark:text-zinc-50"
                         : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100"
                     )}
                   >
-                    <div className="flex items-center justify-center gap-1.5 sm:gap-2 min-w-0">
+                    <div className="flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-2 min-w-0">
                       <span
                         className={cn(
-                          "text-[11px] font-mono font-semibold shrink-0",
+                          "text-[10px] sm:text-[11px] font-mono font-semibold leading-none shrink-0",
                           isActive
                             ? "text-zinc-950 dark:text-zinc-100"
                             : "text-zinc-400 dark:text-zinc-500"
@@ -410,7 +414,10 @@ export default function HomeEcosystem() {
                       >
                         {phase.step}
                       </span>
-                      <span className="text-xs sm:text-sm font-semibold truncate">
+                      <span className="sm:hidden text-xs font-semibold leading-tight whitespace-nowrap">
+                        {phase.mobileTitle}
+                      </span>
+                      <span className="hidden sm:inline text-sm font-semibold truncate">
                         {phase.tabTitle}
                       </span>
                     </div>
