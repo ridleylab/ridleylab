@@ -5,7 +5,7 @@ export default function AdminPortfolioWebsiteLoading() {
     <div
       role="status"
       aria-busy="true"
-      aria-label="Memuat daftar portofolio website SEO"
+      aria-label="Memuat daftar portofolio website SEO & GEO"
       className="space-y-6"
     >
       <span className="sr-only">Memuat...</span>

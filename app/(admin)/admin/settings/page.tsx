@@ -55,7 +55,7 @@ export default function AdminSettingsPage() {
     { label: "Blog RSS Feed", path: "/blog/rss" },
     { label: "OG: Homepage (Default)", path: "/og/home" },
     { label: "OG: Services Hub", path: "/og/services" },
-    { label: "OG: Website SEO", path: "/og/website-seo" },
+    { label: "OG: Website SEO & GEO", path: "/og/website-seo" },
     { label: "OG: Custom App", path: "/og/custom-app" },
     { label: "OG: Online Mentoring", path: "/og/online-mentoring" },
     { label: "OG: Online Course", path: "/og/online-course" },
@@ -64,7 +64,7 @@ export default function AdminSettingsPage() {
     { label: "OG: Blog", path: "/og/blog" },
     { label: "OG: Offline Mentoring", path: "/images/og/og-offmen.png" },
     { label: "Services Hub", path: "/services" },
-    { label: "Website SEO & AI CMS", path: websiteSeoService.path },
+    { label: "Website SEO, GEO & AI-CMS", path: websiteSeoService.path },
     { label: "Custom Web & Mobile App", path: customAppService.path },
   ];
 

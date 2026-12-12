@@ -411,7 +411,7 @@ export function getServicesHubSchemaGraph() {
     buildWebsiteNode(),
     buildWebPageNode({
       path: "/services",
-      name: `Layanan Pelatihan AI Marketing, Website SEO & Custom App | ${siteConfig.name}`,
+      name: `Layanan Pelatihan AI Marketing, Website SEO & GEO, dan Custom App | ${siteConfig.name}`,
       description:
         "Eksplorasi layanan utama RidleyLab: Pelatihan AI Social Media Marketing (Online Course Rp199rb, Online & Offline Mentoring), Website SEO & GEO AI-CMS, serta Custom Web & Mobile App.",
       pageType: "CollectionPage",
@@ -645,8 +645,8 @@ export function getPortfolioSchemaGraph(
     buildWebsiteNode(),
     buildWebPageNode({
       path: "/portfolio",
-      name: `Portfolio Klien Pelatihan AI, Website SEO & Custom App ${siteConfig.name}`,
-      description: `Lihat dokumentasi hasil mentoring AI, Website SEO & GEO, serta Custom Web App ${siteConfig.name} untuk berbagai bisnis & brand di Indonesia.`,
+      name: `Portfolio Klien Pelatihan AI, Website SEO & GEO, dan Custom App ${siteConfig.name}`,
+      description: `Lihat dokumentasi hasil mentoring AI, Website SEO & GEO, serta Custom Web & Mobile App ${siteConfig.name} untuk berbagai bisnis & brand di Indonesia.`,
       pageType: "CollectionPage",
     }),
     buildBreadcrumbNode("/portfolio", [
@@ -684,7 +684,7 @@ export function getPortfolioSchemaGraph(
     {
       "@type": "ItemList",
       "@id": `${pageUrl}#websites`,
-      name: `Portfolio Website SEO Klien ${siteConfig.name}`,
+      name: `Portfolio Website SEO, GEO & AI-CMS Klien ${siteConfig.name}`,
       numberOfItems: websiteItems.length,
       itemListElement: websiteItems.map((site, index) => ({
         "@type": "ListItem",

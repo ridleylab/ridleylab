@@ -158,7 +158,7 @@ export async function savePortfolioAction(input: PortfolioInput) {
 
     const defaultProgram =
       data.type === "website"
-        ? "Website SEO & AI CMS"
+        ? "Website SEO, GEO & AI-CMS"
         : data.type === "app"
           ? "Custom Web & Mobile App"
           : "";

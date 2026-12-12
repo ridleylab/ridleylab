@@ -18,7 +18,7 @@ import CustomAppBanner from "@/components/sections/shared/custom-app-banner";
 
 export const metadata: Metadata = buildMetadata({
   title:
-    "Layanan Pelatihan AI Marketing, Website SEO & Custom Web/Mobile App",
+    "Layanan Pelatihan AI Marketing, Website SEO & GEO, dan Custom App",
   description:
     "Eksplorasi 3 layanan utama RidleyLab untuk Bisnis & Brand: Pelatihan AI Social Media Marketing (Online Course Rp199rb, Online & Offline Mentoring), Website SEO & GEO AI-CMS, serta Custom Web & Mobile App.",
   path: "/services",
@@ -52,7 +52,8 @@ export default function ServicesHubPage() {
 
           <div className="max-w-3xl">
             <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-zinc-950 dark:text-zinc-50 mb-5">
-              Layanan Pelatihan AI, Website SEO &amp; Custom App untuk Bisnis &amp; Brand
+              Layanan Pelatihan AI, Website SEO &amp; GEO, dan Custom App untuk
+              Bisnis &amp; Brand
             </h1>
             <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed">
               Pilih titik mulai paling relevan untuk bisnis jasa, brand produk

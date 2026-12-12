@@ -139,7 +139,7 @@ function createEmptyForm(
         ? "Offline Mentoring 8x Pertemuan"
         : type === "app"
           ? "Custom Web & Mobile App"
-          : "Website SEO & AI CMS",
+          : "Website SEO, GEO & AI-CMS",
     period: type === "mentoring" ? "" : "Live Production",
     image: "",
     imageAlt: "",
@@ -648,7 +648,7 @@ export default function PortfolioManager({
               ? "Tambah Portofolio Pelatihan AI"
               : mode === "app"
                 ? "Tambah Portofolio Web & Mobile App"
-                : "Tambah Portofolio Website SEO"
+                : "Tambah Portofolio Website SEO & GEO"
         }
         description="Perubahan langsung tersimpan ke Neon DB dan diperbarui di halaman /portfolio serta layanan terkait."
         size="lg"

@@ -27,7 +27,7 @@ export default function WebsiteSeoBanner({
         <div className="lg:col-span-7 min-w-0">
           <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 mb-3 leading-snug">
             {compact
-              ? "Sekalian Bangun Website SEO & AI CMS di Domain Anda?"
+              ? "Sekalian Bangun Website SEO, GEO & AI-CMS di Domain Anda?"
               : websiteSeoService.name}
           </h3>
           <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed mb-5 max-w-2xl">
@@ -90,7 +90,7 @@ export default function WebsiteSeoBanner({
               fullWidth
               className="whitespace-nowrap"
             >
-              <span>Detail Website SEO</span>
+              <span>Detail Website SEO &amp; GEO</span>
               <ArrowRight size={15} />
             </ButtonLink>
             <ButtonLink

@@ -6,7 +6,7 @@ import { siteConfig } from "@/config/site";
 import PortfolioManager from "@/components/admin/portfolio-manager";
 
 export const metadata = {
-  title: `Portofolio Website SEO AI CMS - ${siteConfig.name} Admin`,
+  title: `Portofolio Website SEO, GEO & AI-CMS - ${siteConfig.name} Admin`,
 };
 
 export default async function AdminPortfolioWebsitePage() {
@@ -27,11 +27,11 @@ export default async function AdminPortfolioWebsitePage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
-            Portofolio Website SEO AI CMS
+            Portofolio Website SEO, GEO &amp; AI-CMS
           </h1>
           <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
             Kelola daftar portofolio website klien yang sudah live dengan
-            fondasi SEO &amp; AI CMS.
+            fondasi SEO, GEO &amp; AI-CMS.
           </p>
         </div>
 

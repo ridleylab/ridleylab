@@ -696,7 +696,7 @@ function renderPortfolioBody() {
       desc: "5 Modul · 20 Layar · Sales, CRM Kanban, WA Cloud AI Agent, HRD & Finance.",
     },
     {
-      tag: "WEBSITE SEO & AI-CMS",
+      tag: "WEBSITE SEO, GEO & AI-CMS",
       title: "Website Klien Live",
       desc: "architextrue.com, citilex.asia, dan garmento.id aktif berjalan di produksi.",
     },
@@ -843,7 +843,7 @@ function renderBlogBody() {
             color: "#ffffff",
           }}
         >
-          Blog AI Marketing, Website SEO &amp; Sistem Digital
+          Blog AI Marketing, Website SEO &amp; GEO, dan Sistem Digital
         </div>
         <div style={{ display: "flex", fontSize: "20px", color: "#a1a1aa", lineHeight: 1.4 }}>
           Wawasan praktis riset konten AI, Technical SEO &amp; GEO (AI Search), serta pengembangan Web &amp; Mobile App

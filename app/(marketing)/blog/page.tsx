@@ -40,8 +40,8 @@ export async function generateMetadata({
   return buildMetadata({
     title:
       pageNum > 1
-        ? `Blog AI Marketing, Website SEO & Sistem Digital - Halaman ${pageNum}`
-        : "Blog AI Marketing, Website SEO & Sistem Digital",
+        ? `Blog AI Marketing, Website SEO & GEO, dan Sistem Digital - Halaman ${pageNum}`
+        : "Blog AI Marketing, Website SEO & GEO, dan Sistem Digital",
     description:
       "Wawasan praktis penerapan AI untuk social media marketing, strategi Website SEO & GEO (AI Search), serta pengembangan sistem Web & Mobile App untuk bisnis dan brand.",
     path: pageNum > 1 ? `/blog?page=${pageNum}` : "/blog",

@@ -22,8 +22,8 @@ export default function WebsiteSeoLiveShowcase({
   items = websitePortfolioItems,
   variant = "subtle",
   borderTop = true,
-  title = "Website Klien yang Sudah Live & Terindeks Organik",
-  subtitle = "Contoh implementasi website bisnis & brand dengan struktur SEO yang rapi, cepat diakses, dan siap menangkap leads bisnis secara langsung.",
+  title = "Website Klien yang Sudah Live & Siap SEO + GEO",
+  subtitle = "Contoh implementasi website bisnis & brand dengan struktur SEO & GEO yang rapi, cepat diakses, dan siap menangkap leads bisnis secara langsung.",
   showRidleyLabNote = true,
   id = "showcase",
 }: WebsiteSeoLiveShowcaseProps) {
@@ -92,7 +92,7 @@ export default function WebsiteSeoLiveShowcase({
 
                     <div className="flex flex-wrap gap-1.5 text-[10px] text-zinc-500 dark:text-zinc-400 font-medium">
                       <span className="px-2 py-0.5 rounded border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950">
-                        SEO Ready
+                        SEO &amp; GEO Ready
                       </span>
                       <span className="px-2 py-0.5 rounded border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950">
                         Fast Load

@@ -12,7 +12,8 @@ export default function HomeCTA() {
     <Section variant="inverted" spacing="lg">
       <Container size="lg" className="text-center">
         <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-tight text-white max-w-3xl mx-auto mb-5">
-          Siap Mulai dari Pelatihan Tim, Website SEO, atau Aplikasi Custom?
+          Siap Mulai dari Pelatihan Tim, Website SEO &amp; GEO, atau Aplikasi
+          Custom?
         </h2>
 
         <p className="text-base sm:text-lg text-zinc-400 max-w-2xl mx-auto mb-10 leading-relaxed">

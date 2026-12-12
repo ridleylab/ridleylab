@@ -13,7 +13,7 @@ export default function WebsiteSeoLoading() {
         <div
           role="status"
           aria-busy="true"
-          aria-label="Memuat halaman Website SEO & AI CMS"
+          aria-label="Memuat halaman Website SEO, GEO & AI-CMS"
         >
           <span className="sr-only">Memuat...</span>
 

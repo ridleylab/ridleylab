@@ -325,7 +325,7 @@ export default async function PostPage({ params }: PostPageProps) {
                           size="md"
                           className="whitespace-nowrap"
                         >
-                          Cek Website SEO &amp; AI CMS
+                          Cek Website SEO, GEO &amp; AI-CMS
                         </ButtonLink>
                       </>
                     )}

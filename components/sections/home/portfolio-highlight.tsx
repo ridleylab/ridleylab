@@ -133,7 +133,7 @@ export default function HomePortfolioHighlight({
           <Card variant="default" padding="none" className="min-w-0 p-5 sm:p-8">
             <div className="flex items-center justify-between gap-3 mb-5">
               <h3 className="text-lg font-semibold text-zinc-950 dark:text-zinc-50 min-w-0">
-                Website SEO &amp; AI-CMS Aktif
+                Website SEO, GEO &amp; AI-CMS Aktif
               </h3>
               <Link
                 href="/services/website-seo"

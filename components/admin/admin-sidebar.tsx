@@ -57,7 +57,7 @@ const navPortfolio = [
     icon: GraduationCap,
   },
   {
-    name: "Website SEO AI CMS",
+    name: "Website SEO, GEO & AI-CMS",
     href: "/admin/portfolio/website-seo",
     icon: Globe,
   },

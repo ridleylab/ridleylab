@@ -111,7 +111,7 @@ export default async function AdminDashboardPage() {
     {
       title: "Kelola Portfolio",
       description:
-        "Tambah portofolio pelatihan AI, website SEO, atau web/mobile app.",
+        "Tambah portofolio pelatihan AI, website SEO & GEO, atau web/mobile app.",
       href: "/admin/portfolio/pelatihan-ai",
       icon: Briefcase,
     },

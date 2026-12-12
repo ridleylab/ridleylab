@@ -25,7 +25,7 @@ export const headerNavLinks: NavLinkItem[] = [
       {
         name: "Semua Layanan",
         path: "/services",
-        description: "Pelatihan AI, Website SEO & Custom App",
+        description: "Pelatihan AI, Website SEO & GEO, Custom App",
       },
       {
         name: programs.onlineCourse.name,

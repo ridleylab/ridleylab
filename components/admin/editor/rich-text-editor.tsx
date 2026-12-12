@@ -546,9 +546,9 @@ function MenuBar({ editor, onOpenMediaGallery }: MenuBarProps) {
                 text: "Pelajari Online Course",
               },
               {
-                label: "Website SEO & AI CMS",
+                label: "Website SEO, GEO & AI-CMS",
                 href: websiteSeoService.path,
-                text: "Pelajari Website SEO, GEO & AI CMS",
+                text: "Pelajari Website SEO, GEO & AI-CMS",
               },
               {
                 label: "Custom Web & Mobile App",

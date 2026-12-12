@@ -90,7 +90,7 @@ export default function WebsiteSeoHero() {
                 <div className="flex items-center gap-2 min-w-0">
                   <Globe size={16} className="shrink-0 text-zinc-700 dark:text-zinc-300" />
                   <span className="text-xs font-semibold uppercase tracking-wider text-zinc-700 dark:text-zinc-300 truncate">
-                    Arsitektur Website SEO + AI CMS
+                    Arsitektur Website SEO, GEO &amp; AI-CMS
                   </span>
                 </div>
                 <span className="text-[11px] font-medium text-emerald-700 dark:text-emerald-400 shrink-0">

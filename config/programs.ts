@@ -336,8 +336,8 @@ export interface WebsiteSeoServiceConfig {
 export const websiteSeoService: WebsiteSeoServiceConfig = {
   slug: "website-seo",
   path: "/services/website-seo",
-  name: "Website SEO & AI CMS",
-  fullName: "Website SEO & AI CMS untuk Bisnis & Brand",
+  name: "Website SEO, GEO & AI-CMS",
+  fullName: "Website SEO, GEO & AI-CMS untuk Bisnis & Brand",
   serviceType: "Managed SEO Website & AI CMS",
   tagline:
     "Website yang dikelola, dioptimasi untuk Google Search & AI Search (GEO), dan terus bertumbuh bersama AI.",
@@ -372,7 +372,7 @@ export const websiteSeoService: WebsiteSeoServiceConfig = {
       audience: "Cocok untuk website yang ingin sehat, aman, dan terawat.",
       highlighted: false,
       whatsappMessage:
-        "Halo RidleyLab, saya tertarik dengan Website SEO & AI CMS (Setup Awal + Paket Fondasi Rp1.000.000/bulan). Boleh konsultasi kebutuhannya?",
+        "Halo RidleyLab, saya tertarik dengan Website SEO, GEO & AI-CMS (Setup Awal + Paket Fondasi Rp1.000.000/bulan). Boleh konsultasi kebutuhannya?",
       features: [
         "Hosting, SSL, dan backup rutin",
         "Update keamanan dan maintenance CMS",
@@ -393,7 +393,7 @@ export const websiteSeoService: WebsiteSeoServiceConfig = {
       highlighted: true,
       highlightNote: "Paling Populer",
       whatsappMessage:
-        "Halo RidleyLab, saya tertarik dengan Website SEO & AI CMS (Setup Awal + Paket Fondasi + AI Rp1.750.000/bulan). Boleh konsultasi alurnya?",
+        "Halo RidleyLab, saya tertarik dengan Website SEO, GEO & AI-CMS (Setup Awal + Paket Fondasi + AI Rp1.750.000/bulan). Boleh konsultasi alurnya?",
       features: [
         "Semua isi Paket Fondasi",
         "Akses fitur AI-CMS untuk membuat draf artikel, dengan pemakaian wajar (fair use)",
@@ -410,7 +410,7 @@ export const websiteSeoService: WebsiteSeoServiceConfig = {
         "Cocok untuk bisnis yang ingin SEO berjalan aktif dengan pendampingan.",
       highlighted: false,
       whatsappMessage:
-        "Halo RidleyLab, saya tertarik dengan Website SEO & AI CMS (Setup Awal + Paket Pertumbuhan Rp2.500.000/bulan). Boleh jadwalkan pembahasan?",
+        "Halo RidleyLab, saya tertarik dengan Website SEO, GEO & AI-CMS (Setup Awal + Paket Pertumbuhan Rp2.500.000/bulan). Boleh jadwalkan pembahasan?",
       features: [
         "Semua isi Paket Fondasi + AI",
         "Kapasitas AI-CMS lebih besar, dengan pemakaian wajar (fair use)",
@@ -453,7 +453,7 @@ export const websiteSeoService: WebsiteSeoServiceConfig = {
   seoDisclaimer:
     "Kami mengerjakan proses SEO yang terukur dan transparan. Hasil di mesin pencari dipengaruhi banyak faktor di luar kendali kami, sehingga kami tidak menjanjikan peringkat atau angka trafik tertentu.",
   whatsappMessage:
-    "Halo RidleyLab, saya tertarik dengan layanan Website SEO & AI CMS. Boleh jadwalkan diskusi kebutuhan atau audit awal untuk website bisnis saya?",
+    "Halo RidleyLab, saya tertarik dengan layanan Website SEO, GEO & AI-CMS. Boleh jadwalkan diskusi kebutuhan atau audit awal untuk website bisnis saya?",
   faqs: [
     {
       question: "Apakah domain dan aset website tetap milik perusahaan saya?",
@@ -462,7 +462,7 @@ export const websiteSeoService: WebsiteSeoServiceConfig = {
     },
     {
       question:
-        "Berapa biaya awal dan biaya langganan untuk Website SEO & AI CMS?",
+        "Berapa biaya awal dan biaya langganan untuk Website SEO, GEO & AI-CMS?",
       answer:
         "Setup awal berkisar Rp5.000.000 – Rp10.000.000 (sekali bayar untuk instalasi di domain milik Anda, struktur halaman SEO, AI-CMS, dan setup Local SEO dasar), dilanjutkan langganan maintenance mulai dari Rp1.000.000 – Rp2.500.000 / bulan sesuai paket. Angka final ditentukan setelah membahas kebutuhan dan alur kerja perusahaan Anda.",
     },
@@ -505,7 +505,7 @@ export const websiteSeoService: WebsiteSeoServiceConfig = {
       question:
         "Apakah layanan ini bisa digabungkan dengan Offline atau Online Mentoring AI Social Media?",
       answer:
-        "Sangat bisa. Banyak klien menggabungkan keduanya agar media sosial (TikTok & Instagram) membangun awareness dan website SEO menangkap pencari aktif di Google maupun AI Search, lalu seluruh leads bermuara ke saluran WhatsApp bisnis Anda.",
+        "Sangat bisa. Banyak klien menggabungkan keduanya agar media sosial (TikTok & Instagram) membangun awareness dan Website SEO & GEO menangkap pencari aktif di Google maupun AI Search, lalu seluruh leads bermuara ke saluran WhatsApp bisnis Anda.",
     },
   ],
 };

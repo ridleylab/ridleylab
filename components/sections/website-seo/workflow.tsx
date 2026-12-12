@@ -73,8 +73,8 @@ export default function WebsiteSeoWorkflow() {
             </h3>
             <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
               TikTok &amp; Instagram membangun perhatian harian tim Anda,
-              sedangkan Website SEO &amp; AI CMS menangkap prospek yang
-              langsung mencari jasa Anda di Google.
+              sedangkan Website SEO, GEO &amp; AI-CMS menangkap prospek yang
+              langsung mencari jasa Anda di Google maupun AI Search.
             </p>
           </div>
           <div className="flex flex-wrap gap-3 shrink-0">

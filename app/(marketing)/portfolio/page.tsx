@@ -21,7 +21,7 @@ import { WhatsAppIcon } from "@/components/ui/social-icons";
 export const revalidate = 60;
 
 export const metadata: Metadata = buildMetadata({
-  title: "Portfolio Klien Pelatihan AI, Website SEO & Custom App",
+  title: "Portfolio Klien Pelatihan AI, Website SEO & GEO, dan Custom App",
   description: `Lihat dokumentasi hasil nyata dan portofolio klien program mentoring AI, website SEO & GEO, serta Custom Web & Mobile App ${siteConfig.name} untuk bisnis & brand di Indonesia.`,
   path: "/portfolio",
   image: "/og/portfolio",
@@ -66,8 +66,9 @@ export default async function PortfolioPage() {
             </h1>
             <p className="text-zinc-600 dark:text-zinc-400 text-base sm:text-lg leading-relaxed">
               Dokumentasi program pendampingan AI Social Media Marketing
-              (Instagram &amp; TikTok), Website SEO &amp; AI-CMS yang sudah live,
-              hingga sistem Custom Web App untuk operasional bisnis &amp; brand.
+              (Instagram &amp; TikTok), Website SEO, GEO &amp; AI-CMS yang sudah
+              live, hingga sistem Custom Web &amp; Mobile App untuk operasional
+              bisnis &amp; brand.
             </p>
           </div>
 
@@ -79,8 +80,8 @@ export default async function PortfolioPage() {
         items={websiteItems}
         variant="subtle"
         borderTop
-        title="Portfolio Website SEO & AI CMS"
-        subtitle="Website klien bisnis & brand (jasa, manufaktur, hingga B2B) yang sudah live dan terindeks organik di mesin pencari."
+        title="Portfolio Website SEO, GEO & AI-CMS"
+        subtitle="Website klien bisnis & brand (jasa, manufaktur, hingga B2B) yang sudah live, terindeks organik di Google Search, dan siap dikutip AI Search (GEO)."
       />
 
       {flagshipApp && (
@@ -89,7 +90,7 @@ export default async function PortfolioPage() {
           id="custom-app"
           variant="default"
           borderTop
-          heading={`Portfolio Custom Web App: ${flagshipApp.name}`}
+          heading={`Portfolio Custom App: ${flagshipApp.name}`}
           subtitle={flagshipApp.summary}
         />
       )}
