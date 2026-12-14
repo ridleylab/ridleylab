@@ -73,19 +73,20 @@ export default function WebsiteSeoLiveShowcase({
 
   const displayedItems = filteredItems.slice(0, visibleCount);
   const remainingCount = filteredItems.length - displayedItems.length;
+  const hasVideoButton = Boolean(showVideoDemo && websiteSeoService.youtubeDemoUrl);
 
   const content = (
     <>
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
-        <div className="max-w-3xl">
-          <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 mb-3 leading-tight">
-            {title}
-          </h2>
-          <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
-            {subtitle}
-          </p>
-        </div>
-        {showVideoDemo && websiteSeoService.youtubeDemoUrl && (
+      {hasVideoButton ? (
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+          <div className="max-w-3xl">
+            <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 mb-3 leading-tight">
+              {title}
+            </h2>
+            <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-3xl">
+              {subtitle}
+            </p>
+          </div>
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <VideoDemoButton
               youtubeUrl={websiteSeoService.youtubeDemoUrl}
@@ -96,8 +97,17 @@ export default function WebsiteSeoLiveShowcase({
               size="md"
             />
           </div>
-        )}
-      </div>
+        </div>
+      ) : (
+        <div className="w-full text-center mb-10">
+          <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 mb-3 leading-tight">
+            {title}
+          </h2>
+          <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-3xl mx-auto">
+            {subtitle}
+          </p>
+        </div>
+      )}
 
       {enableSearchAndFilter && (
         <div className="mb-10 flex flex-col-reverse lg:flex-row lg:items-center justify-between gap-4">
