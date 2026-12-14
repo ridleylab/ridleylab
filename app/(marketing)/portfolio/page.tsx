@@ -18,7 +18,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { WhatsAppIcon } from "@/components/ui/social-icons";
-import { VideoPreviewCard } from "@/components/ui/video-demo-modal";
+import { VideoDemoButton } from "@/components/ui/video-demo-modal";
 
 export const revalidate = 60;
 
@@ -72,32 +72,32 @@ export default async function PortfolioPage() {
               live, hingga sistem Custom Web &amp; Mobile App untuk operasional
               bisnis &amp; brand.
             </p>
+            {(programs.onlineMentoring.youtubeDemoUrl ||
+              programs.offlineMentoring.youtubeDemoUrl) && (
+              <div className="flex flex-wrap items-center justify-center gap-3 mt-6">
+                {programs.onlineMentoring.youtubeDemoUrl && (
+                  <VideoDemoButton
+                    variant="primary"
+                    size="md"
+                    buttonLabel="Cuplikan Online Mentoring"
+                    modalTitle="Cuplikan Sesi Online Mentoring"
+                    modalDescription="Suasana live share screen prompt AI & bedah funnel tim via Google Meet."
+                    youtubeUrl={programs.onlineMentoring.youtubeDemoUrl}
+                  />
+                )}
+                {programs.offlineMentoring.youtubeDemoUrl && (
+                  <VideoDemoButton
+                    variant="outline"
+                    size="md"
+                    buttonLabel="Cuplikan Offline Mentoring"
+                    modalTitle="Cuplikan Workshop Offline Mentoring"
+                    modalDescription="Dokumentasi pendampingan tatap muka langsung di lokasi bisnis klien."
+                    youtubeUrl={programs.offlineMentoring.youtubeDemoUrl}
+                  />
+                )}
+              </div>
+            )}
           </div>
-
-          {/* Video Cuplikan Online & Offline Mentoring */}
-          {(programs.onlineMentoring.youtubeDemoUrl ||
-            programs.offlineMentoring.youtubeDemoUrl) && (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl mx-auto mb-12">
-              {programs.onlineMentoring.youtubeDemoUrl && (
-                <VideoPreviewCard
-                  compact
-                  youtubeUrl={programs.onlineMentoring.youtubeDemoUrl}
-                  badge="VIDEO · GOOGLE MEET"
-                  title="Cuplikan Sesi Online Mentoring"
-                  description="Suasana live share screen prompt AI & bedah funnel tim via Google Meet."
-                />
-              )}
-              {programs.offlineMentoring.youtubeDemoUrl && (
-                <VideoPreviewCard
-                  compact
-                  youtubeUrl={programs.offlineMentoring.youtubeDemoUrl}
-                  badge="VIDEO · TATAP MUKA"
-                  title="Cuplikan Workshop Offline Mentoring"
-                  description="Dokumentasi pendampingan tatap muka langsung di lokasi bisnis klien."
-                />
-              )}
-            </div>
-          )}
 
           <PortfolioContent items={mentoringItems} />
         </Container>

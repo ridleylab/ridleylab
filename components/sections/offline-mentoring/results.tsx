@@ -13,7 +13,7 @@ import { programs } from "@/config/programs";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { Card } from "@/components/ui/card";
-import { VideoPreviewCard } from "@/components/ui/video-demo-modal";
+import { VideoDemoButton } from "@/components/ui/video-demo-modal";
 
 interface MentoringResultsProps {
   items?: PortfolioItem[];
@@ -84,19 +84,19 @@ export default function MentoringResults({
             Dokumentasi klien Offline Mentoring tatap muka dan hasil penerapan
             workflow AI marketing bersama tim internal mereka.
           </p>
+          {programs.offlineMentoring.youtubeDemoUrl && (
+            <div className="mt-6 flex justify-center">
+              <VideoDemoButton
+                variant="primary"
+                size="md"
+                buttonLabel="Tonton Cuplikan Offline Mentoring"
+                modalTitle="Lihat Suasana Workshop Offline Mentoring RidleyLab"
+                modalDescription="Dokumentasi pendampingan tatap muka langsung di lokasi bisnis klien bersama tim konten internal."
+                youtubeUrl={programs.offlineMentoring.youtubeDemoUrl}
+              />
+            </div>
+          )}
         </div>
-
-        {/* Offline Mentoring Video Cuplikan */}
-        {programs.offlineMentoring.youtubeDemoUrl && (
-          <div className="max-w-3xl mx-auto mb-10">
-            <VideoPreviewCard
-              youtubeUrl={programs.offlineMentoring.youtubeDemoUrl}
-              badge="VIDEO CUPLIKAN · TATAP MUKA"
-              title="Lihat Suasana Workshop Offline Mentoring RidleyLab"
-              description="Dokumentasi pendampingan tatap muka langsung di lokasi bisnis klien bersama tim konten internal."
-            />
-          </div>
-        )}
 
         {/* Verified Offline Mentoring Client Highlights */}
         {items.length > 0 && (

@@ -7,7 +7,7 @@ import { programs } from "@/config/programs";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { Card } from "@/components/ui/card";
-import { VideoPreviewCard } from "@/components/ui/video-demo-modal";
+import { VideoDemoButton } from "@/components/ui/video-demo-modal";
 
 interface OnlineMentoringResultsProps {
   items?: PortfolioItem[];
@@ -59,19 +59,19 @@ export default function OnlineMentoringResults({
             AI, dan SOP produksi yang sama persis seperti yang telah diuji di
             klien RidleyLab di Yogyakarta, Jakarta, dan seluruh Indonesia.
           </p>
+          {programs.onlineMentoring.youtubeDemoUrl && (
+            <div className="mt-6 flex justify-center">
+              <VideoDemoButton
+                variant="primary"
+                size="md"
+                buttonLabel="Tonton Cuplikan Online Mentoring"
+                modalTitle="Lihat Suasana Sesi Online Mentoring RidleyLab"
+                modalDescription="Cuplikan langsung bagaimana sesi live Google Meet, share screen prompt AI, dan bedah funnel tim berjalan."
+                youtubeUrl={programs.onlineMentoring.youtubeDemoUrl}
+              />
+            </div>
+          )}
         </div>
-
-        {/* Online Mentoring Video Cuplikan */}
-        {programs.onlineMentoring.youtubeDemoUrl && (
-          <div className="max-w-3xl mx-auto mb-10">
-            <VideoPreviewCard
-              youtubeUrl={programs.onlineMentoring.youtubeDemoUrl}
-              badge="VIDEO CUPLIKAN · GOOGLE MEET"
-              title="Lihat Suasana Sesi Online Mentoring RidleyLab"
-              description="Cuplikan langsung bagaimana sesi live Google Meet, share screen prompt AI, dan bedah funnel tim berjalan."
-            />
-          </div>
-        )}
 
         {/* Client Highlight Strip (Online Mentoring only) */}
         {onlineClients.length > 0 && (
