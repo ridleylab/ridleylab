@@ -96,6 +96,7 @@ function revalidatePortfolioPaths() {
   revalidatePath("/services/website-seo");
   revalidatePath("/services/custom-app");
   revalidatePath("/services/online-mentoring");
+  revalidatePath("/services/offline-mentoring");
   revalidatePath("/llms.txt");
   for (const loc of locations) {
     revalidatePath(`/lokasi/${loc.slug}`);

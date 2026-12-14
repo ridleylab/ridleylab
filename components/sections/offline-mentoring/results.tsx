@@ -1,8 +1,21 @@
 import Image from "next/image";
-import { Award, Check, Home, ShoppingBag, Sparkles } from "lucide-react";
+import Link from "next/link";
+import {
+  ArrowRight,
+  Award,
+  Check,
+  Home,
+  ShoppingBag,
+  Sparkles,
+} from "lucide-react";
+import type { PortfolioItem } from "@/config/portfolio";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { Card } from "@/components/ui/card";
+
+interface MentoringResultsProps {
+  items?: PortfolioItem[];
+}
 
 const results = [
   {
@@ -55,7 +68,9 @@ const results = [
   },
 ];
 
-export default function MentoringResults() {
+export default function MentoringResults({
+  items = [],
+}: MentoringResultsProps) {
   return (
     <Section variant="subtle" borderTop>
       <Container size="xl">
@@ -64,10 +79,52 @@ export default function MentoringResults() {
             Bisnis yang Bertumbuh Setelah Timnya Dilatih Menggunakan AI
           </h2>
           <p className="text-zinc-600 dark:text-zinc-400 text-sm sm:text-base">
-            Beberapa hasil nyata dari bisnis yang sudah menerapkan workflow AI
-            marketing bersama tim internal mereka.
+            Dokumentasi klien Offline Mentoring tatap muka dan hasil penerapan
+            workflow AI marketing bersama tim internal mereka.
           </p>
         </div>
+
+        {/* Verified Offline Mentoring Client Highlights */}
+        {items.length > 0 && (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-10">
+            {items.slice(0, 4).map((client) => (
+              <Card
+                key={client.id}
+                variant="default"
+                padding="md"
+                className="min-w-0"
+              >
+                <div className="flex items-start justify-between gap-4">
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                      {client.location} · {client.businessType}
+                    </p>
+                    <div className="flex flex-wrap items-center gap-2 mt-1">
+                      <h3 className="text-lg font-semibold text-zinc-950 dark:text-zinc-50">
+                        {client.name}
+                      </h3>
+                      {client.program && (
+                        <span className="rounded-full border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 px-2.5 py-0.5 text-[11px] font-medium text-zinc-700 dark:text-zinc-300">
+                          {client.program}
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1.5 leading-relaxed">
+                      {client.mentoringDetails}
+                    </p>
+                  </div>
+                  <Link
+                    href={`/portfolio#${client.slug}`}
+                    className="text-xs font-semibold text-zinc-950 dark:text-zinc-100 hover:underline shrink-0 inline-flex items-center gap-1 whitespace-nowrap"
+                  >
+                    <span>Portfolio</span>
+                    <ArrowRight size={13} />
+                  </Link>
+                </div>
+              </Card>
+            ))}
+          </div>
+        )}
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {results.map((item) => {

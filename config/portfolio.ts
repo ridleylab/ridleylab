@@ -82,7 +82,7 @@ export const portfolioItems: PortfolioItem[] = [
     category: "Konveksi & Fashion",
     businessType: "Bisnis Konveksi",
     location: "Jakarta",
-    program: "Mentoring 8x Pertemuan",
+    program: "Offline Mentoring 8x Pertemuan",
     period: "Juni 2026",
     image: "/images/portfolio/pelatihan-zipzap.png",
     imageAlt:

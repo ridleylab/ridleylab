@@ -11,9 +11,12 @@ import WebsiteSeoBanner from "@/components/sections/shared/website-seo-banner";
 import JsonLd from "@/components/seo/json-ld";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { getProgramSchemaGraph } from "@/lib/seo/schema";
+import { getMentoringPortfolios } from "@/lib/portfolio";
 import { programs } from "@/config/programs";
 
 const program = programs.offlineMentoring;
+
+export const revalidate = 60;
 
 export const metadata = buildMetadata({
   title: "Offline Mentoring Pelatihan AI Social Media Marketing",
@@ -23,7 +26,12 @@ export const metadata = buildMetadata({
   image: program.ogImage,
 });
 
-export default function Page() {
+export default async function Page() {
+  const mentoringItems = await getMentoringPortfolios();
+  const offlineItems = mentoringItems.filter((item) =>
+    /offline|in-house|tatap muka/i.test(item.program)
+  );
+
   return (
     <>
       <JsonLd data={getProgramSchemaGraph(program)} />
@@ -32,7 +40,7 @@ export default function Page() {
       <MentoringHowWeWork />
       <MentoringProgramFlow />
       <MentoringWhatYouGet />
-      <MentoringResults />
+      <MentoringResults items={offlineItems} />
       <MentoringDesignedFor />
       <WebsiteSeoBanner compact standaloneSection variant="default" borderTop />
       <ProgramFaqSection

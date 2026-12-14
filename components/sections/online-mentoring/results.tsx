@@ -41,6 +41,10 @@ const resultCards = [
 export default function OnlineMentoringResults({
   items = portfolioItems,
 }: OnlineMentoringResultsProps) {
+  const onlineClients = items.filter((item) =>
+    /online mentoring|google meet/i.test(item.program)
+  );
+
   return (
     <Section variant="default" borderTop>
       <Container size="xl">
@@ -49,42 +53,41 @@ export default function OnlineMentoringResults({
             Portofolio &amp; Hasil Implementasi Tim Klien
           </h2>
           <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400">
-            Mulai dari Yogyakarta hingga klien luar kota seperti{" "}
-            <span className="font-semibold text-zinc-950 dark:text-zinc-100">
-              Zipzap Garment (Jakarta)
-            </span>
-            , kurikulum mentoring kami terbukti membantu tim memproduksi konten
-            lebih cepat dan relevan.
+            Seluruh 8x sesi Google Meet menerapkan kurikulum, template prompt
+            AI, dan SOP produksi yang sama persis seperti yang telah diuji di
+            klien RidleyLab di Yogyakarta, Jakarta, dan seluruh Indonesia.
           </p>
         </div>
 
-        {/* Client Highlight Strip */}
-        <div className="grid md:grid-cols-2 gap-5 mb-10">
-          {items.slice(0, 2).map((client) => (
-            <Card key={client.id} variant="subtle" padding="md">
-              <div className="flex items-start justify-between gap-4">
-                <div className="min-w-0">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                    {client.location} · {client.businessType}
-                  </p>
-                  <h3 className="text-lg font-semibold text-zinc-950 dark:text-zinc-50 mt-1">
-                    {client.name}
-                  </h3>
-                  <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1.5">
-                    {client.mentoringDetails}
-                  </p>
+        {/* Client Highlight Strip (Online Mentoring only) */}
+        {onlineClients.length > 0 && (
+          <div className="grid md:grid-cols-2 gap-5 mb-10">
+            {onlineClients.slice(0, 4).map((client) => (
+              <Card key={client.id} variant="subtle" padding="md" className="min-w-0">
+                <div className="flex items-start justify-between gap-4">
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                      {client.location} · {client.businessType}
+                    </p>
+                    <h3 className="text-lg font-semibold text-zinc-950 dark:text-zinc-50 mt-1">
+                      {client.name}
+                    </h3>
+                    <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1.5">
+                      {client.mentoringDetails}
+                    </p>
+                  </div>
+                  <Link
+                    href={`/portfolio#${client.slug}`}
+                    className="text-xs font-semibold text-zinc-950 dark:text-zinc-100 hover:underline shrink-0 inline-flex items-center gap-1 whitespace-nowrap"
+                  >
+                    <span>Portfolio</span>
+                    <ArrowRight size={13} />
+                  </Link>
                 </div>
-                <Link
-                  href={`/portfolio#${client.slug}`}
-                  className="text-xs font-semibold text-zinc-950 dark:text-zinc-100 hover:underline shrink-0 inline-flex items-center gap-1"
-                >
-                  <span>Portfolio</span>
-                  <ArrowRight size={13} />
-                </Link>
-              </div>
-            </Card>
-          ))}
-        </div>
+              </Card>
+            ))}
+          </div>
+        )}
 
         {/* 4 Metric Cards */}
         <div className="grid sm:grid-cols-2 gap-6 mb-10">

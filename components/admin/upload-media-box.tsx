@@ -1,6 +1,5 @@
 "use client";
 
-import "@uploadthing/react/styles.css";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { UploadDropzone } from "@/utils/uploadthing";

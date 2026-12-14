@@ -341,8 +341,9 @@ export default async function LocationPage({ params }: LocationPageProps) {
                   Rekam Jejak Klien Mentoring Relevan
                 </h2>
                 <p className="text-sm text-zinc-600 dark:text-zinc-400">
-                  Contoh implementasi mentoring 8x pertemuan untuk bisnis &amp;
-                  brand.
+                  Contoh implementasi kurikulum mentoring 8x pertemuan RidleyLab
+                  (materi &amp; SOP yang sama diterapkan pada sesi Online Google
+                  Meet maupun tatap muka).
                 </p>
               </div>
               <Link

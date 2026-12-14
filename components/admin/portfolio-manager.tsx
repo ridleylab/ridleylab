@@ -51,7 +51,8 @@ interface PortfolioFormState {
   customCategory: string;
   businessType: string;
   location: string;
-  program: string;
+  programSelect: string;
+  customProgram: string;
   period: string;
   image: string;
   imageAlt: string;
@@ -69,6 +70,13 @@ interface PortfolioFormState {
 
 const MAX_UPLOAD_BYTES = 4 * 1024 * 1024;
 const CUSTOM_INDUSTRY_VALUE = "__custom__";
+const CUSTOM_PROGRAM_VALUE = "__custom__";
+const MENTORING_PROGRAM_OPTIONS = [
+  "Offline Mentoring 8x Pertemuan",
+  "Online Mentoring 8x Google Meet",
+  "In-House Workshop / Corporate Training",
+  "Online Course AI Social Media",
+] as const;
 const APP_BADGE_OPTIONS = [
   "Agentic AI",
   "Non-AI System",
@@ -134,12 +142,13 @@ function createEmptyForm(
     customCategory: "",
     businessType: "",
     location: "Indonesia",
-    program:
+    programSelect:
       type === "mentoring"
         ? "Offline Mentoring 8x Pertemuan"
         : type === "app"
           ? "Custom Web & Mobile App"
           : "Website SEO, GEO & AI-CMS",
+    customProgram: "",
     period: type === "mentoring" ? "" : "Live Production",
     image: "",
     imageAlt: "",
@@ -158,6 +167,9 @@ function createEmptyForm(
 
 function formFromRecord(record: AdminPortfolioRecord): PortfolioFormState {
   const isPreset = PORTFOLIO_INDUSTRY_OPTIONS.includes(record.category);
+  const isPresetProgram = (
+    MENTORING_PROGRAM_OPTIONS as readonly string[]
+  ).includes(record.program);
   return {
     id: record.id,
     type: record.type,
@@ -167,7 +179,14 @@ function formFromRecord(record: AdminPortfolioRecord): PortfolioFormState {
     customCategory: isPreset ? "" : record.category,
     businessType: record.businessType,
     location: record.location,
-    program: record.program,
+    programSelect:
+      record.type === "mentoring"
+        ? isPresetProgram
+          ? record.program
+          : CUSTOM_PROGRAM_VALUE
+        : record.program,
+    customProgram:
+      record.type === "mentoring" && !isPresetProgram ? record.program : "",
     period: record.period,
     image: record.image,
     imageAlt: record.imageAlt,
@@ -325,6 +344,25 @@ export default function PortfolioManager({
       .map((line) => line.trim())
       .filter((line) => line.length > 0);
 
+    const resolvedProgram =
+      formState.type === "mentoring"
+        ? formState.programSelect === CUSTOM_PROGRAM_VALUE
+          ? formState.customProgram.trim()
+          : formState.programSelect.trim()
+        : formState.programSelect.trim();
+
+    if (formState.type === "mentoring" && !resolvedProgram) {
+      toast({
+        title: "Program pendampingan wajib diisi",
+        description:
+          formState.programSelect === CUSTOM_PROGRAM_VALUE
+            ? "Tuliskan nama program pendampingan terlebih dahulu."
+            : "Pilih salah satu program pendampingan dari daftar.",
+        variant: "error",
+      });
+      return;
+    }
+
     setIsSaving(true);
     const res = await savePortfolioAction({
       id: formState.id,
@@ -334,7 +372,7 @@ export default function PortfolioManager({
       category: resolvedCategory,
       businessType: formState.businessType,
       location: formState.location,
-      program: formState.program,
+      program: resolvedProgram,
       period: formState.period,
       image: formState.image,
       imageAlt: formState.imageAlt,
@@ -864,19 +902,59 @@ export default function PortfolioManager({
                   >
                     Program Pendampingan
                   </label>
-                  <input
-                    id="pf-program"
-                    type="text"
-                    value={formState.program}
-                    onChange={(e) =>
-                      setFormState((prev) => ({
-                        ...prev,
-                        program: e.target.value,
-                      }))
-                    }
-                    placeholder="Contoh: Offline Mentoring 8x Pertemuan"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-sm text-zinc-950 dark:text-zinc-50 outline-none focus:border-zinc-950 dark:focus:border-zinc-400"
-                  />
+                  <div className="relative">
+                    <select
+                      id="pf-program"
+                      required
+                      value={formState.programSelect}
+                      onChange={(e) => {
+                        const value = e.target.value;
+                        setFormState((prev) => ({
+                          ...prev,
+                          programSelect: value,
+                          customProgram:
+                            value === CUSTOM_PROGRAM_VALUE
+                              ? prev.customProgram
+                              : "",
+                        }));
+                      }}
+                      className="w-full appearance-none pl-3.5 pr-10 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-sm text-zinc-950 dark:text-zinc-50 outline-none focus:border-zinc-950 dark:focus:border-zinc-400 cursor-pointer"
+                    >
+                      {MENTORING_PROGRAM_OPTIONS.map((prog) => (
+                        <option key={prog} value={prog}>
+                          {prog}
+                        </option>
+                      ))}
+                      <option value={CUSTOM_PROGRAM_VALUE}>
+                        Lainnya (Tulis Sendiri...)
+                      </option>
+                    </select>
+                    <ChevronDown
+                      size={15}
+                      aria-hidden="true"
+                      className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-zinc-400"
+                    />
+                  </div>
+                  {formState.programSelect === CUSTOM_PROGRAM_VALUE && (
+                    <input
+                      id="pf-program-custom"
+                      type="text"
+                      required
+                      value={formState.customProgram}
+                      onChange={(e) =>
+                        setFormState((prev) => ({
+                          ...prev,
+                          customProgram: e.target.value,
+                        }))
+                      }
+                      placeholder="Ketik nama program (misal: Online Mentoring 8x Google Meet)"
+                      className="mt-2 w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-sm text-zinc-950 dark:text-zinc-50 outline-none focus:border-zinc-950 dark:focus:border-zinc-400"
+                    />
+                  )}
+                  <p className="mt-1.5 text-[11px] text-zinc-500 dark:text-zinc-400">
+                    Offline/In-House tampil di /services/offline-mentoring ·
+                    Online Mentoring tampil di /services/online-mentoring.
+                  </p>
                 </div>
 
                 <div>

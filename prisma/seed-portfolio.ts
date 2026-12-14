@@ -43,6 +43,16 @@ export async function seedPortfolios() {
     },
   });
 
+  await prisma.portfolio.updateMany({
+    where: {
+      slug: "zipzap-garment",
+      program: "Mentoring 8x Pertemuan",
+    },
+    data: {
+      program: "Offline Mentoring 8x Pertemuan",
+    },
+  });
+
   for (const [index, item] of portfolioItems.entries()) {
     await prisma.portfolio.upsert({
       where: { slug: item.slug },
