@@ -3,9 +3,11 @@ import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { portfolioItems, type PortfolioItem } from "@/config/portfolio";
 import { locations } from "@/config/locations";
+import { programs } from "@/config/programs";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { Card } from "@/components/ui/card";
+import { VideoPreviewCard } from "@/components/ui/video-demo-modal";
 
 interface OnlineMentoringResultsProps {
   items?: PortfolioItem[];
@@ -58,6 +60,18 @@ export default function OnlineMentoringResults({
             klien RidleyLab di Yogyakarta, Jakarta, dan seluruh Indonesia.
           </p>
         </div>
+
+        {/* Online Mentoring Video Cuplikan */}
+        {programs.onlineMentoring.youtubeDemoUrl && (
+          <div className="max-w-3xl mx-auto mb-10">
+            <VideoPreviewCard
+              youtubeUrl={programs.onlineMentoring.youtubeDemoUrl}
+              badge="VIDEO CUPLIKAN · GOOGLE MEET"
+              title="Lihat Suasana Sesi Online Mentoring RidleyLab"
+              description="Cuplikan langsung bagaimana sesi live Google Meet, share screen prompt AI, dan bedah funnel tim berjalan."
+            />
+          </div>
+        )}
 
         {/* Client Highlight Strip (Online Mentoring only) */}
         {onlineClients.length > 0 && (
@@ -136,6 +150,16 @@ export default function OnlineMentoringResults({
               {loc.city}
             </Link>
           ))}
+        </div>
+
+        <div className="mt-8 text-center">
+          <Link
+            href="/portfolio"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-zinc-950 dark:text-zinc-100 hover:underline underline-offset-4"
+          >
+            <span>Lihat Semua Portofolio Klien</span>
+            <ArrowRight size={15} />
+          </Link>
         </div>
       </Container>
     </Section>

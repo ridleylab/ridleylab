@@ -9,9 +9,11 @@ import {
   Sparkles,
 } from "lucide-react";
 import type { PortfolioItem } from "@/config/portfolio";
+import { programs } from "@/config/programs";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { Card } from "@/components/ui/card";
+import { VideoPreviewCard } from "@/components/ui/video-demo-modal";
 
 interface MentoringResultsProps {
   items?: PortfolioItem[];
@@ -83,6 +85,18 @@ export default function MentoringResults({
             workflow AI marketing bersama tim internal mereka.
           </p>
         </div>
+
+        {/* Offline Mentoring Video Cuplikan */}
+        {programs.offlineMentoring.youtubeDemoUrl && (
+          <div className="max-w-3xl mx-auto mb-10">
+            <VideoPreviewCard
+              youtubeUrl={programs.offlineMentoring.youtubeDemoUrl}
+              badge="VIDEO CUPLIKAN · TATAP MUKA"
+              title="Lihat Suasana Workshop Offline Mentoring RidleyLab"
+              description="Dokumentasi pendampingan tatap muka langsung di lokasi bisnis klien bersama tim konten internal."
+            />
+          </div>
+        )}
 
         {/* Verified Offline Mentoring Client Highlights */}
         {items.length > 0 && (
@@ -172,6 +186,16 @@ export default function MentoringResults({
           *Hasil setiap bisnis berbeda tergantung eksekusi, kapasitas tim,
           niche jasa, dan konsistensi implementasi.
         </p>
+
+        <div className="mt-6 text-center">
+          <Link
+            href="/portfolio"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-zinc-950 dark:text-zinc-100 hover:underline underline-offset-4"
+          >
+            <span>Lihat Semua Portofolio Klien</span>
+            <ArrowRight size={15} />
+          </Link>
+        </div>
       </Container>
     </Section>
   );

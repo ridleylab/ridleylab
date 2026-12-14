@@ -1,12 +1,18 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
-import { Check, ExternalLink, Globe, Lock } from "lucide-react";
+import { useState } from "react";
+import { ArrowRight, Check, ExternalLink, Globe, Lock } from "lucide-react";
+import { websiteSeoService } from "@/config/programs";
 import {
   websitePortfolioItems,
   type WebsitePortfolioItem,
 } from "@/config/portfolio";
+import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
+import { VideoDemoButton } from "@/components/ui/video-demo-modal";
 
 interface WebsiteSeoLiveShowcaseProps {
   items?: WebsitePortfolioItem[];
@@ -16,6 +22,9 @@ interface WebsiteSeoLiveShowcaseProps {
   subtitle?: string;
   showRidleyLabNote?: boolean;
   id?: string;
+  enableLoadMore?: boolean;
+  initialCount?: number;
+  showPortfolioLink?: boolean;
 }
 
 export default function WebsiteSeoLiveShowcase({
@@ -26,7 +35,14 @@ export default function WebsiteSeoLiveShowcase({
   subtitle = "Contoh implementasi website bisnis & brand dengan struktur SEO & GEO yang rapi, cepat diakses, dan siap menangkap leads bisnis secara langsung.",
   showRidleyLabNote = true,
   id = "showcase",
+  enableLoadMore = false,
+  initialCount = 6,
+  showPortfolioLink = false,
 }: WebsiteSeoLiveShowcaseProps) {
+  const [visibleCount, setVisibleCount] = useState(initialCount);
+  const displayedItems = items.slice(0, visibleCount);
+  const remainingCount = items.length - displayedItems.length;
+
   return (
     <Section id={id} variant={variant} borderTop={borderTop}>
       <Container size="xl">
@@ -40,7 +56,7 @@ export default function WebsiteSeoLiveShowcase({
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-          {items.map((item) => (
+          {displayedItems.map((item) => (
             <article
               key={item.id}
               className="min-w-0 rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 overflow-hidden flex flex-col transition-all duration-200 hover:border-zinc-400 dark:hover:border-zinc-600 hover:shadow-lg"
@@ -150,9 +166,33 @@ export default function WebsiteSeoLiveShowcase({
           ))}
         </div>
 
+        {enableLoadMore && remainingCount > 0 && (
+          <div className="mt-10 text-center">
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => setVisibleCount((prev) => prev + 6)}
+            >
+              Tampilkan Lebih Banyak (+{remainingCount} lagi)
+            </Button>
+          </div>
+        )}
+
+        {!enableLoadMore && showPortfolioLink && (
+          <div className="mt-8 text-center">
+            <Link
+              href="/portfolio#website-seo"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-zinc-950 dark:text-zinc-100 hover:underline underline-offset-4"
+            >
+              <span>Lihat Semua Portofolio Website</span>
+              <ArrowRight size={15} />
+            </Link>
+          </div>
+        )}
+
         {showRidleyLabNote && (
           <div className="mt-8 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs sm:text-sm">
-            <div className="flex items-start sm:items-center gap-3 text-zinc-600 dark:text-zinc-400">
+            <div className="flex items-start sm:items-center gap-3 text-zinc-600 dark:text-zinc-400 min-w-0">
               <Globe
                 size={18}
                 className="shrink-0 mt-0.5 sm:mt-0 text-zinc-900 dark:text-zinc-100"
@@ -174,6 +214,15 @@ export default function WebsiteSeoLiveShowcase({
                 AI-CMS yang sama.
               </span>
             </div>
+            <VideoDemoButton
+              youtubeUrl={websiteSeoService.youtubeDemoUrl}
+              buttonLabel="Tonton Demo AI-CMS"
+              modalTitle="Video Demo AI-CMS RidleyLab"
+              modalDescription="Tur langsung alur AI Article Brief, editor HTML SEO, Live Google SERP Preview, SEO Health Checklist, hingga manajemen media."
+              variant="outline"
+              size="sm"
+              className="self-start sm:self-auto shrink-0"
+            />
           </div>
         )}
       </Container>

@@ -25,10 +25,15 @@ import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Modal } from "@/components/ui/modal";
 import { Section } from "@/components/ui/section";
+import {
+  extractYouTubeId,
+  YouTubeVideoModal,
+} from "@/components/ui/video-demo-modal";
 import { cn } from "@/lib/utils";
 
 interface AppExplorerProps {
   app: AppPortfolioItem;
+  apps?: AppPortfolioItem[];
   id?: string;
   variant?: "default" | "subtle";
   borderTop?: boolean;
@@ -38,43 +43,46 @@ interface AppExplorerProps {
 
 const ALL_MODULE = "Semua";
 
-function extractYouTubeId(url?: string): string | null {
-  if (!url) return null;
-  try {
-    const parsed = new URL(url);
-    if (parsed.hostname.includes("youtu.be")) {
-      return parsed.pathname.replace(/^\//, "").split("/")[0] || null;
-    }
-    const vParam = parsed.searchParams.get("v");
-    if (vParam) return vParam;
-    const parts = parsed.pathname.split("/").filter(Boolean);
-    const embedIdx = parts.indexOf("embed");
-    if (embedIdx >= 0 && parts[embedIdx + 1]) return parts[embedIdx + 1];
-    return null;
-  } catch {
-    return null;
-  }
-}
-
 export default function AppExplorer({
   app,
+  apps,
   id,
   variant = "default",
   borderTop = true,
-  heading = `Portofolio Aplikasi Flagship: ${app.name}`,
-  subtitle = app.summary,
+  heading,
+  subtitle,
 }: AppExplorerProps) {
+  const resolvedApps = useMemo(() => {
+    if (apps && apps.length > 0) return apps;
+    return [app];
+  }, [apps, app]);
+
+  const [activeAppIndex, setActiveAppIndex] = useState<number>(0);
+  const safeAppIndex = Math.min(
+    activeAppIndex,
+    Math.max(0, resolvedApps.length - 1)
+  );
+  const activeApp = resolvedApps[safeAppIndex] || app;
+  const resolvedHeading =
+    resolvedApps.length > 1 || !heading
+      ? `Portofolio Aplikasi: ${activeApp.name}`
+      : heading;
+  const resolvedSubtitle =
+    resolvedApps.length > 1 || !subtitle ? activeApp.summary : subtitle;
+
   const galleryItems: AppPortfolioGalleryItem[] = useMemo(() => {
-    if (app.gallery && app.gallery.length > 0) return app.gallery;
+    if (activeApp.gallery && activeApp.gallery.length > 0) {
+      return activeApp.gallery;
+    }
     return [
       {
-        src: app.image,
-        title: app.name,
-        caption: app.summary,
+        src: activeApp.image,
+        title: activeApp.name,
+        caption: activeApp.summary,
         module: "Workspace",
       },
     ];
-  }, [app]);
+  }, [activeApp]);
 
   const moduleTabs = useMemo(() => {
     const counts = new Map<string, number>();
@@ -110,7 +118,13 @@ export default function AppExplorer({
 
   const safeIndex = Math.min(activeIndex, Math.max(0, visibleItems.length - 1));
   const currentItem = visibleItems[safeIndex] || visibleItems[0];
-  const youtubeId = extractYouTubeId(app.videoUrl);
+  const youtubeId = extractYouTubeId(activeApp.videoUrl);
+
+  const handleSelectApp = (idx: number) => {
+    setActiveAppIndex(idx);
+    setSelectedModule(ALL_MODULE);
+    setActiveIndex(0);
+  };
 
   const handleSelectModule = (modName: string) => {
     setSelectedModule(modName);
@@ -180,17 +194,47 @@ export default function AppExplorer({
   return (
     <Section id={id} variant={variant} borderTop={borderTop}>
       <Container size="xl">
+        {/* Multi-App Switcher (auto-renders when > 1 custom app exists) */}
+        {resolvedApps.length > 1 && (
+          <div
+            role="tablist"
+            aria-label="Pilih portofolio Custom Web & Mobile App"
+            className="flex flex-wrap items-center gap-2 mb-6"
+          >
+            {resolvedApps.map((item, idx) => {
+              const selected = idx === safeAppIndex;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  onClick={() => handleSelectApp(idx)}
+                  className={cn(
+                    "cursor-pointer rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold transition-colors",
+                    selected
+                      ? "bg-zinc-950 text-white dark:bg-zinc-50 dark:text-zinc-950"
+                      : "border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-zinc-600 dark:text-zinc-400 hover:border-zinc-400 dark:hover:border-zinc-600 hover:text-zinc-950 dark:hover:text-zinc-100"
+                  )}
+                >
+                  {item.name}
+                </button>
+              );
+            })}
+          </div>
+        )}
+
         {/* Header & Video Action */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
           <div className="max-w-3xl">
             <p className="text-xs font-mono text-zinc-500 dark:text-zinc-400 mb-2">
-              {app.badgeLabel} · {app.industry} · {app.location}
+              {activeApp.badgeLabel} · {activeApp.industry} · {activeApp.location}
             </p>
             <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 mb-3 leading-tight">
-              {heading}
+              {resolvedHeading}
             </h2>
             <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
-              {subtitle}
+              {resolvedSubtitle}
             </p>
           </div>
 
@@ -203,12 +247,12 @@ export default function AppExplorer({
                 onClick={() => setIsVideoOpen(true)}
               >
                 <Play size={15} />
-                <span>Tonton Video Demo (9 Menit)</span>
+                <span>Tonton Video Demo</span>
               </Button>
             )}
-            {app.websiteUrl && (
+            {activeApp.websiteUrl && (
               <a
-                href={app.websiteUrl}
+                href={activeApp.websiteUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-300 dark:border-zinc-700 px-4 py-2.5 text-sm font-semibold text-zinc-900 dark:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors cursor-pointer"
@@ -288,7 +332,7 @@ export default function AppExplorer({
               <Image
                 key={currentItem.src}
                 src={currentItem.src}
-                alt={`${app.name} - ${currentItem.title}`}
+                alt={`${activeApp.name} - ${currentItem.title}`}
                 fill
                 sizes="(max-width: 1280px) 100vw, 1200px"
                 className="object-contain"
@@ -328,7 +372,7 @@ export default function AppExplorer({
           {/* Active Screen Caption + Swipe Hint (Mobile) */}
           <div className="px-4 sm:px-6 py-3.5 border-b border-zinc-200 dark:border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">
-              {currentItem.caption || app.summary}
+              {currentItem.caption || activeApp.summary}
             </p>
             {visibleItems.length > 1 && (
               <span className="text-[11px] font-mono text-zinc-400 dark:text-zinc-500 shrink-0 sm:hidden">
@@ -386,9 +430,9 @@ export default function AppExplorer({
         </div>
 
         {/* Highlights Summary */}
-        {app.highlights.length > 0 && (
+        {activeApp.highlights.length > 0 && (
           <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-            {app.highlights.map((highlight) => (
+            {activeApp.highlights.map((highlight) => (
               <div
                 key={highlight}
                 className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/50 p-4 flex items-start gap-2.5 text-xs sm:text-sm text-zinc-700 dark:text-zinc-300"
@@ -449,7 +493,7 @@ export default function AppExplorer({
         >
           <Image
             src={currentItem.src}
-            alt={`${app.name} - ${currentItem.title}`}
+            alt={`${activeApp.name} - ${currentItem.title}`}
             fill
             sizes="95vw"
             className="object-contain"
@@ -458,27 +502,14 @@ export default function AppExplorer({
       </Modal>
 
       {/* Click-to-Play YouTube Demo Modal */}
-      {youtubeId && (
-        <Modal
+      {activeApp.videoUrl && youtubeId && (
+        <YouTubeVideoModal
           open={isVideoOpen}
           onClose={() => setIsVideoOpen(false)}
-          title={`Video Demo Aplikasi: ${app.name}`}
-          description="Tur menyeluruh modul Sales, CRM, WhatsApp Cloud AI Agent, Kalkulator HPP, Visual Estimator, Materials, HRD, dan Finance."
-          size="lg"
-          className="max-w-4xl"
-        >
-          <div className="relative aspect-video w-full rounded-xl overflow-hidden bg-black border border-zinc-800">
-            {isVideoOpen && (
-              <iframe
-                src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0`}
-                title={`Demo ${app.name}`}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowFullScreen
-                className="absolute inset-0 h-full w-full border-0"
-              />
-            )}
-          </div>
-        </Modal>
+          youtubeUrl={activeApp.videoUrl}
+          title={`Video Demo Aplikasi: ${activeApp.name}`}
+          description={activeApp.summary}
+        />
       )}
     </Section>
   );

@@ -34,6 +34,7 @@ export default async function CustomAppPage() {
       {flagshipApp && (
         <AppExplorer
           app={flagshipApp}
+          apps={appItems}
           id="showcase"
           variant="default"
           borderTop

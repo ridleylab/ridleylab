@@ -129,7 +129,7 @@ export default function PortfolioContent({ items }: PortfolioContentProps) {
             variant="outline"
             onClick={() => setVisibleCount((prev) => prev + 6)}
           >
-            Tampilkan Lebih Banyak
+            Tampilkan Lebih Banyak (+{filteredItems.length - visibleCount} lagi)
           </Button>
         </div>
       )}

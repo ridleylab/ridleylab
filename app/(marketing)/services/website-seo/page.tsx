@@ -32,7 +32,13 @@ export default async function WebsiteSeoPage() {
       <WebsiteSeoHero />
       <WebsiteSeoProblems />
       <WebsiteSeoCmsDemo />
-      <WebsiteSeoLiveShowcase items={websiteItems} variant="subtle" borderTop />
+      <WebsiteSeoLiveShowcase
+        items={websiteItems}
+        variant="subtle"
+        borderTop
+        initialCount={3}
+        showPortfolioLink
+      />
       <WebsiteSeoSetupAndPricing />
       <WebsiteSeoWorkflow />
       <ProgramFaqSection

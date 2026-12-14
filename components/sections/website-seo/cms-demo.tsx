@@ -18,11 +18,13 @@ import {
   Tag,
   UploadCloud,
 } from "lucide-react";
+import { websiteSeoService } from "@/config/programs";
 import { getWhatsAppUrl } from "@/config/site";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { WhatsAppIcon } from "@/components/ui/social-icons";
+import { VideoDemoButton } from "@/components/ui/video-demo-modal";
 import { cn } from "@/lib/utils";
 
 type DemoTab = "ai-brief" | "serp-seo" | "management";
@@ -274,11 +276,21 @@ export default function WebsiteSeoCmsDemo() {
           <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 mb-4 leading-tight">
             Coba Simulasi Tampilan AI-CMS
           </h2>
-          <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
+          <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed mb-5">
             Lihat bagaimana tim Anda nantinya membuat draf artikel SEO, menguji
             tampilan judul di Google lewat Live SERP Preview, dan mengelola
             konten dengan ringan, bersih, serta langsung di domain bisnis Anda.
           </p>
+          <div className="flex justify-center">
+            <VideoDemoButton
+              youtubeUrl={websiteSeoService.youtubeDemoUrl}
+              buttonLabel="Tonton Video Demo AI-CMS"
+              modalTitle="Video Demo AI-CMS RidleyLab"
+              modalDescription="Tur langsung alur AI Article Brief, editor HTML SEO, Live Google SERP Preview, SEO Health Checklist, hingga manajemen media."
+              variant="outline"
+              size="md"
+            />
+          </div>
         </div>
 
         {/* Monochrome Browser Window Frame */}
@@ -758,16 +770,26 @@ export default function WebsiteSeoCmsDemo() {
             <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">
               Ingin melihat <strong className="text-zinc-950 dark:text-zinc-100">demo CMS live langsung</strong> memakai contoh topik bisnis Anda?
             </p>
-            <ButtonLink
-              href={demoWhatsappUrl}
-              external
-              variant="primary"
-              size="sm"
-              className="whitespace-nowrap self-start sm:self-auto"
-            >
-              <WhatsAppIcon className="w-3.5 h-3.5" />
-              <span>Jadwalkan Demo Live</span>
-            </ButtonLink>
+            <div className="flex flex-wrap items-center gap-2.5 self-start sm:self-auto">
+              <VideoDemoButton
+                youtubeUrl={websiteSeoService.youtubeDemoUrl}
+                buttonLabel="Tonton Video Demo"
+                modalTitle="Video Demo AI-CMS RidleyLab"
+                modalDescription="Tur langsung alur AI Article Brief, editor HTML SEO, Live Google SERP Preview, SEO Health Checklist, hingga manajemen media."
+                variant="outline"
+                size="sm"
+              />
+              <ButtonLink
+                href={demoWhatsappUrl}
+                external
+                variant="primary"
+                size="sm"
+                className="whitespace-nowrap"
+              >
+                <WhatsAppIcon className="w-3.5 h-3.5" />
+                <span>Jadwalkan Demo Live</span>
+              </ButtonLink>
+            </div>
           </div>
         </div>
       </Container>

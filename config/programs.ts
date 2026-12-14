@@ -20,6 +20,7 @@ export interface ProgramItem {
   sessions?: string;
   courseMode: "online" | "onsite";
   ogImage: string;
+  youtubeDemoUrl?: string;
   badge: string;
   ctaLabel: string;
   whatsappMessage: string;
@@ -152,6 +153,7 @@ export const programs: Record<ProgramItem["key"], ProgramItem> = {
     sessions: "8x sesi live via Google Meet",
     courseMode: "online",
     ogImage: "/og/online-mentoring",
+    youtubeDemoUrl: "https://youtu.be/2PrYPg_BIyY",
     badge: "REMOTE LIVE",
     ctaLabel: "Cek Jadwal Online Mentoring",
     whatsappMessage:
@@ -205,6 +207,7 @@ export const programs: Record<ProgramItem["key"], ProgramItem> = {
     sessions: "8x sesi tatap muka langsung",
     courseMode: "onsite",
     ogImage: "/images/og/og-offmen.png",
+    youtubeDemoUrl: "https://youtu.be/KJNr8CpvZXo",
     badge: "DONE-WITH-YOU",
     ctaLabel: "Cek Ketersediaan Jadwal",
     whatsappMessage:
@@ -316,6 +319,7 @@ export interface WebsiteSeoServiceConfig {
   tagline: string;
   description: string;
   ogImage: string;
+  youtubeDemoUrl: string;
   setupPriceMin: number;
   setupPriceMax: number;
   setupPriceRange: string;
@@ -344,6 +348,7 @@ export const websiteSeoService: WebsiteSeoServiceConfig = {
   description:
     "Layanan pembuatan dan pengelolaan website profesional berfondasi Technical SEO, GEO / AI SEO (Google AI Overviews, ChatGPT, Claude, Gemini, DeepSeek, dan Perplexity), Schema.org, Local SEO dasar, serta CMS berbasis AI yang dipasang langsung di domain milik perusahaan Anda.",
   ogImage: "/og/website-seo",
+  youtubeDemoUrl: "https://youtu.be/PheAAoyCoPg",
   setupPriceMin: 5000000,
   setupPriceMax: 10000000,
   setupPriceRange: "Rp5.000.000 – Rp10.000.000",

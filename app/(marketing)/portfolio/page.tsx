@@ -9,6 +9,7 @@ import {
   getMentoringPortfolios,
   getWebsitePortfolios,
 } from "@/lib/portfolio";
+import { programs } from "@/config/programs";
 import { getWhatsAppUrl, siteConfig } from "@/config/site";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { getPortfolioSchemaGraph } from "@/lib/seo/schema";
@@ -17,6 +18,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { WhatsAppIcon } from "@/components/ui/social-icons";
+import { VideoPreviewCard } from "@/components/ui/video-demo-modal";
 
 export const revalidate = 60;
 
@@ -72,14 +74,42 @@ export default async function PortfolioPage() {
             </p>
           </div>
 
+          {/* Video Cuplikan Online & Offline Mentoring */}
+          {(programs.onlineMentoring.youtubeDemoUrl ||
+            programs.offlineMentoring.youtubeDemoUrl) && (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl mx-auto mb-12">
+              {programs.onlineMentoring.youtubeDemoUrl && (
+                <VideoPreviewCard
+                  compact
+                  youtubeUrl={programs.onlineMentoring.youtubeDemoUrl}
+                  badge="VIDEO · GOOGLE MEET"
+                  title="Cuplikan Sesi Online Mentoring"
+                  description="Suasana live share screen prompt AI & bedah funnel tim via Google Meet."
+                />
+              )}
+              {programs.offlineMentoring.youtubeDemoUrl && (
+                <VideoPreviewCard
+                  compact
+                  youtubeUrl={programs.offlineMentoring.youtubeDemoUrl}
+                  badge="VIDEO · TATAP MUKA"
+                  title="Cuplikan Workshop Offline Mentoring"
+                  description="Dokumentasi pendampingan tatap muka langsung di lokasi bisnis klien."
+                />
+              )}
+            </div>
+          )}
+
           <PortfolioContent items={mentoringItems} />
         </Container>
       </Section>
 
       <WebsiteSeoLiveShowcase
+        id="website-seo"
         items={websiteItems}
         variant="subtle"
         borderTop
+        enableLoadMore
+        initialCount={6}
         title="Portfolio Website SEO, GEO & AI-CMS"
         subtitle="Website klien bisnis & brand (jasa, manufaktur, hingga B2B) yang sudah live, terindeks organik di Google Search, dan siap dikutip AI Search (GEO)."
       />
@@ -87,6 +117,7 @@ export default async function PortfolioPage() {
       {flagshipApp && (
         <AppExplorer
           app={flagshipApp}
+          apps={appItems}
           id="custom-app"
           variant="default"
           borderTop
