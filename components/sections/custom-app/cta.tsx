@@ -33,7 +33,7 @@ export default function CustomAppCTA() {
             <span>Konsultasi via WhatsApp</span>
           </ButtonLink>
           <ButtonLink
-            href="/portfolio"
+            href="/portfolio?tab=custom-app"
             variant="inverted-outline"
             size="lg"
             className="whitespace-nowrap"

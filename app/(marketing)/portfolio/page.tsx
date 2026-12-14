@@ -1,15 +1,17 @@
 import { Metadata } from "next";
+import { Suspense } from "react";
 import { ArrowRight } from "lucide-react";
-import PortfolioContent from "@/components/portfolio/portfolio-content";
-import WebsiteSeoLiveShowcase from "@/components/sections/website-seo/live-showcase";
-import AppExplorer from "@/components/sections/custom-app/app-explorer";
+import PortfolioTabsHub from "@/components/portfolio/portfolio-tabs-hub";
 import JsonLd from "@/components/seo/json-ld";
 import {
   getAppPortfolios,
   getMentoringPortfolios,
   getWebsitePortfolios,
 } from "@/lib/portfolio";
-import { programs } from "@/config/programs";
+import {
+  isOfflineMentoringProgram,
+  isOnlineMentoringProgram,
+} from "@/config/portfolio";
 import { getWhatsAppUrl, siteConfig } from "@/config/site";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { getPortfolioSchemaGraph } from "@/lib/seo/schema";
@@ -18,28 +20,32 @@ import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { WhatsAppIcon } from "@/components/ui/social-icons";
-import { VideoDemoButton } from "@/components/ui/video-demo-modal";
 
 export const revalidate = 60;
 
 export const metadata: Metadata = buildMetadata({
   title: "Portfolio Klien Pelatihan AI, Website SEO & GEO, dan Custom App",
-  description: `Lihat dokumentasi hasil nyata dan portofolio klien program mentoring AI, website SEO & GEO, serta Custom Web & Mobile App ${siteConfig.name} untuk bisnis & brand di Indonesia.`,
+  description: `Lihat dokumentasi hasil nyata dan portofolio klien program Offline & Online Mentoring AI, Website SEO & GEO AI-CMS, serta Custom Web & Mobile App ${siteConfig.name} untuk bisnis & brand di Indonesia.`,
   path: "/portfolio",
   image: "/og/portfolio",
 });
 
 export default async function PortfolioPage() {
+  const whatsappUrl = getWhatsAppUrl(
+    "Halo RidleyLab, saya tertarik dengan portofolio klien Anda dan ingin diskusi untuk bisnis saya."
+  );
+
   const [mentoringItems, websiteItems, appItems] = await Promise.all([
     getMentoringPortfolios(),
     getWebsitePortfolios(),
     getAppPortfolios(),
   ]);
 
-  const flagshipApp = appItems[0];
-
-  const whatsappUrl = getWhatsAppUrl(
-    "Halo RidleyLab, saya sudah melihat portofolio klien di website dan ingin berkonsultasi untuk kebutuhan bisnis saya."
+  const offlineItems = mentoringItems.filter((item) =>
+    isOfflineMentoringProgram(item.program)
+  );
+  const onlineItems = mentoringItems.filter((item) =>
+    isOnlineMentoringProgram(item.program)
   );
 
   return (
@@ -62,69 +68,27 @@ export default async function PortfolioPage() {
             className="mb-8"
           />
 
-          <div className="max-w-3xl mx-auto text-center mb-12">
-            <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 mb-4 leading-tight">
+          <div className="max-w-3xl mb-8">
+            <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 mb-3 leading-tight">
               Portfolio Klien {siteConfig.name}
             </h1>
             <p className="text-zinc-600 dark:text-zinc-400 text-base sm:text-lg leading-relaxed">
-              Dokumentasi program pendampingan AI Social Media Marketing
-              (Instagram &amp; TikTok), Website SEO, GEO &amp; AI-CMS yang sudah
-              live, hingga sistem Custom Web &amp; Mobile App untuk operasional
-              bisnis &amp; brand.
+              Pilih kategori layanan di bawah untuk melihat studi kasus, demo
+              video, dan implementasi nyata yang sesuai dengan kebutuhan bisnis
+              atau brand Anda.
             </p>
-            {(programs.onlineMentoring.youtubeDemoUrl ||
-              programs.offlineMentoring.youtubeDemoUrl) && (
-              <div className="flex flex-wrap items-center justify-center gap-3 mt-6">
-                {programs.onlineMentoring.youtubeDemoUrl && (
-                  <VideoDemoButton
-                    variant="primary"
-                    size="md"
-                    buttonLabel="Cuplikan Online Mentoring"
-                    modalTitle="Cuplikan Sesi Online Mentoring"
-                    modalDescription="Suasana live share screen prompt AI & bedah funnel tim via Google Meet."
-                    youtubeUrl={programs.onlineMentoring.youtubeDemoUrl}
-                  />
-                )}
-                {programs.offlineMentoring.youtubeDemoUrl && (
-                  <VideoDemoButton
-                    variant="outline"
-                    size="md"
-                    buttonLabel="Cuplikan Offline Mentoring"
-                    modalTitle="Cuplikan Workshop Offline Mentoring"
-                    modalDescription="Dokumentasi pendampingan tatap muka langsung di lokasi bisnis klien."
-                    youtubeUrl={programs.offlineMentoring.youtubeDemoUrl}
-                  />
-                )}
-              </div>
-            )}
           </div>
 
-          <PortfolioContent items={mentoringItems} />
+          <Suspense fallback={null}>
+            <PortfolioTabsHub
+              offlineItems={offlineItems}
+              onlineItems={onlineItems}
+              websiteItems={websiteItems}
+              appItems={appItems}
+            />
+          </Suspense>
         </Container>
       </Section>
-
-      <WebsiteSeoLiveShowcase
-        id="website-seo"
-        items={websiteItems}
-        variant="subtle"
-        borderTop
-        enableLoadMore
-        initialCount={6}
-        title="Portfolio Website SEO, GEO & AI-CMS"
-        subtitle="Website klien bisnis & brand (jasa, manufaktur, hingga B2B) yang sudah live, terindeks organik di Google Search, dan siap dikutip AI Search (GEO)."
-      />
-
-      {flagshipApp && (
-        <AppExplorer
-          app={flagshipApp}
-          apps={appItems}
-          id="custom-app"
-          variant="default"
-          borderTop
-          heading={`Portfolio Custom App: ${flagshipApp.name}`}
-          subtitle={flagshipApp.summary}
-        />
-      )}
 
       {/* Closing CTA Strip */}
       <Section variant="subtle" borderTop spacing="md">

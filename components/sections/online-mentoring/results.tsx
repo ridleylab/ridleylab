@@ -1,7 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
-import { portfolioItems, type PortfolioItem } from "@/config/portfolio";
+import {
+  isOnlineMentoringProgram,
+  portfolioItems,
+  type PortfolioItem,
+} from "@/config/portfolio";
 import { locations } from "@/config/locations";
 import { programs } from "@/config/programs";
 import { Container } from "@/components/ui/container";
@@ -44,23 +48,25 @@ export default function OnlineMentoringResults({
   items = portfolioItems,
 }: OnlineMentoringResultsProps) {
   const onlineClients = items.filter((item) =>
-    /online mentoring|google meet/i.test(item.program)
+    isOnlineMentoringProgram(item.program)
   );
 
   return (
     <Section variant="default" borderTop>
       <Container size="xl">
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 mb-4 leading-tight">
-            Portofolio &amp; Hasil Implementasi Tim Klien
-          </h2>
-          <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400">
-            Seluruh 8x sesi Google Meet menerapkan kurikulum, template prompt
-            AI, dan SOP produksi yang sama persis seperti yang telah diuji di
-            klien RidleyLab di Yogyakarta, Jakarta, dan seluruh Indonesia.
-          </p>
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div className="max-w-3xl">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 mb-3 leading-tight">
+              Portofolio &amp; Hasil Implementasi Tim Klien
+            </h2>
+            <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Seluruh 8x sesi Google Meet menerapkan kurikulum, template prompt
+              AI, dan SOP produksi yang sama persis seperti yang telah diuji di
+              klien RidleyLab di Yogyakarta, Jakarta, dan seluruh Indonesia.
+            </p>
+          </div>
           {programs.onlineMentoring.youtubeDemoUrl && (
-            <div className="mt-6 flex justify-center">
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
               <VideoDemoButton
                 variant="primary"
                 size="md"
@@ -154,7 +160,7 @@ export default function OnlineMentoringResults({
 
         <div className="mt-8 text-center">
           <Link
-            href="/portfolio"
+            href="/portfolio?tab=online-mentoring"
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-zinc-950 dark:text-zinc-100 hover:underline underline-offset-4"
           >
             <span>Lihat Semua Portofolio Klien</span>

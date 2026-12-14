@@ -24,6 +24,8 @@ import {
 } from "@/app/(admin)/admin/portfolio/actions";
 import type { AdminPortfolioRecord, PortfolioKind } from "@/lib/portfolio";
 import {
+  isOfflineMentoringProgram,
+  isOnlineMentoringProgram,
   PORTFOLIO_INDUSTRY_OPTIONS,
   type AppPortfolioGalleryItem,
 } from "@/config/portfolio";
@@ -38,6 +40,7 @@ import { uploadFiles } from "@/utils/uploadthing";
 
 interface PortfolioManagerProps {
   mode: PortfolioKind;
+  mentoringSubtype?: "offline" | "online";
   initialItems: AdminPortfolioRecord[];
   initialMedia: MediaAssetItem[];
 }
@@ -75,6 +78,14 @@ const MENTORING_PROGRAM_OPTIONS = [
   "Offline Mentoring 8x Pertemuan",
   "Online Mentoring 8x Google Meet",
   "In-House Workshop / Corporate Training",
+  "Online Course AI Social Media",
+] as const;
+const OFFLINE_MENTORING_PROGRAM_OPTIONS = [
+  "Offline Mentoring 8x Pertemuan",
+  "In-House Workshop / Corporate Training",
+] as const;
+const ONLINE_MENTORING_PROGRAM_OPTIONS = [
+  "Online Mentoring 8x Google Meet",
   "Online Course AI Social Media",
 ] as const;
 const APP_BADGE_OPTIONS = [
@@ -130,10 +141,22 @@ function toSlug(value: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
+function getProgramOptions(mentoringSubtype?: "offline" | "online"): readonly string[] {
+  if (mentoringSubtype === "online") return ONLINE_MENTORING_PROGRAM_OPTIONS;
+  if (mentoringSubtype === "offline") return OFFLINE_MENTORING_PROGRAM_OPTIONS;
+  return MENTORING_PROGRAM_OPTIONS;
+}
+
 function createEmptyForm(
   type: PortfolioKind,
-  nextSortOrder: number
+  nextSortOrder: number,
+  mentoringSubtype?: "offline" | "online"
 ): PortfolioFormState {
+  const defaultMentoringProgram =
+    mentoringSubtype === "online"
+      ? "Online Mentoring 8x Google Meet"
+      : "Offline Mentoring 8x Pertemuan";
+
   return {
     type,
     name: "",
@@ -144,7 +167,7 @@ function createEmptyForm(
     location: "Indonesia",
     programSelect:
       type === "mentoring"
-        ? "Offline Mentoring 8x Pertemuan"
+        ? defaultMentoringProgram
         : type === "app"
           ? "Custom Web & Mobile App"
           : "Website SEO, GEO & AI-CMS",
@@ -165,11 +188,13 @@ function createEmptyForm(
   };
 }
 
-function formFromRecord(record: AdminPortfolioRecord): PortfolioFormState {
+function formFromRecord(
+  record: AdminPortfolioRecord,
+  mentoringSubtype?: "offline" | "online"
+): PortfolioFormState {
   const isPreset = PORTFOLIO_INDUSTRY_OPTIONS.includes(record.category);
-  const isPresetProgram = (
-    MENTORING_PROGRAM_OPTIONS as readonly string[]
-  ).includes(record.program);
+  const programOptions = getProgramOptions(mentoringSubtype);
+  const isPresetProgram = programOptions.includes(record.program);
   return {
     id: record.id,
     type: record.type,
@@ -205,6 +230,7 @@ function formFromRecord(record: AdminPortfolioRecord): PortfolioFormState {
 
 export default function PortfolioManager({
   mode,
+  mentoringSubtype,
   initialItems,
   initialMedia,
 }: PortfolioManagerProps) {
@@ -217,7 +243,7 @@ export default function PortfolioManager({
 
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [formState, setFormState] = useState<PortfolioFormState>(() =>
-    createEmptyForm(mode, 0)
+    createEmptyForm(mode, 0, mentoringSubtype)
   );
   const [isSlugManual, setIsSlugManual] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
@@ -230,8 +256,20 @@ export default function PortfolioManager({
   const [isDeleting, setIsDeleting] = useState(false);
 
   const modeItems = useMemo(
-    () => initialItems.filter((item) => item.type === mode),
-    [initialItems, mode]
+    () =>
+      initialItems.filter((item) => {
+        if (item.type !== mode) return false;
+        if (mode !== "mentoring" || !mentoringSubtype) return true;
+        return mentoringSubtype === "online"
+          ? isOnlineMentoringProgram(item.program)
+          : isOfflineMentoringProgram(item.program);
+      }),
+    [initialItems, mode, mentoringSubtype]
+  );
+
+  const programOptions = useMemo(
+    () => getProgramOptions(mentoringSubtype),
+    [mentoringSubtype]
   );
 
   const filteredItems = useMemo(() => {
@@ -250,13 +288,13 @@ export default function PortfolioManager({
   }, [modeItems, search]);
 
   const openCreateModal = () => {
-    setFormState(createEmptyForm(mode, modeItems.length));
+    setFormState(createEmptyForm(mode, modeItems.length, mentoringSubtype));
     setIsSlugManual(false);
     setIsFormOpen(true);
   };
 
   const openEditModal = (record: AdminPortfolioRecord) => {
-    setFormState(formFromRecord(record));
+    setFormState(formFromRecord(record, mentoringSubtype));
     setIsSlugManual(true);
     setIsFormOpen(true);
   };
@@ -920,7 +958,7 @@ export default function PortfolioManager({
                       }}
                       className="w-full appearance-none pl-3.5 pr-10 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-sm text-zinc-950 dark:text-zinc-50 outline-none focus:border-zinc-950 dark:focus:border-zinc-400 cursor-pointer"
                     >
-                      {MENTORING_PROGRAM_OPTIONS.map((prog) => (
+                      {programOptions.map((prog) => (
                         <option key={prog} value={prog}>
                           {prog}
                         </option>
@@ -952,8 +990,9 @@ export default function PortfolioManager({
                     />
                   )}
                   <p className="mt-1.5 text-[11px] text-zinc-500 dark:text-zinc-400">
-                    Offline/In-House tampil di /services/offline-mentoring ·
-                    Online Mentoring tampil di /services/online-mentoring.
+                    Offline/In-House tampil di /services/offline-mentoring &amp;
+                    tab Offline Mentoring · Online Mentoring tampil di
+                    /services/online-mentoring &amp; tab Online Mentoring.
                   </p>
                 </div>
 

@@ -272,22 +272,24 @@ export default function WebsiteSeoCmsDemo() {
   return (
     <Section variant="default" borderTop id="demo-cms">
       <Container size="xl">
-        <div className="max-w-3xl mx-auto text-center mb-10 sm:mb-12">
-          <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 mb-4 leading-tight">
-            Coba Simulasi Tampilan AI-CMS
-          </h2>
-          <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed mb-5">
-            Lihat bagaimana tim Anda nantinya membuat draf artikel SEO, menguji
-            tampilan judul di Google lewat Live SERP Preview, dan mengelola
-            konten dengan ringan, bersih, serta langsung di domain bisnis Anda.
-          </p>
-          <div className="flex justify-center">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 sm:mb-10">
+          <div className="max-w-3xl">
+            <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 mb-3 leading-tight">
+              Coba Simulasi Tampilan AI-CMS
+            </h2>
+            <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Lihat bagaimana tim Anda nantinya membuat draf artikel SEO, menguji
+              tampilan judul di Google lewat Live SERP Preview, dan mengelola
+              konten dengan ringan, bersih, serta langsung di domain bisnis Anda.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
             <VideoDemoButton
               youtubeUrl={websiteSeoService.youtubeDemoUrl}
               buttonLabel="Tonton Video Demo AI-CMS"
               modalTitle="Video Demo AI-CMS RidleyLab"
               modalDescription="Tur langsung alur AI Article Brief, editor HTML SEO, Live Google SERP Preview, SEO Health Checklist, hingga manajemen media."
-              variant="outline"
+              variant="primary"
               size="md"
             />
           </div>

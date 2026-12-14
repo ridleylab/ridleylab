@@ -39,6 +39,7 @@ interface AppExplorerProps {
   borderTop?: boolean;
   heading?: string;
   subtitle?: string;
+  embedded?: boolean;
 }
 
 const ALL_MODULE = "Semua";
@@ -51,6 +52,7 @@ export default function AppExplorer({
   borderTop = true,
   heading,
   subtitle,
+  embedded = false,
 }: AppExplorerProps) {
   const resolvedApps = useMemo(() => {
     if (apps && apps.length > 0) return apps;
@@ -191,10 +193,9 @@ export default function AppExplorer({
   const progressPercent =
     visibleItems.length > 0 ? ((safeIndex + 1) / visibleItems.length) * 100 : 100;
 
-  return (
-    <Section id={id} variant={variant} borderTop={borderTop}>
-      <Container size="xl">
-        {/* Multi-App Switcher (auto-renders when > 1 custom app exists) */}
+  const inner = (
+    <>
+      {/* Multi-App Switcher (auto-renders when > 1 custom app exists) */}
         {resolvedApps.length > 1 && (
           <div
             role="tablist"
@@ -446,7 +447,6 @@ export default function AppExplorer({
             ))}
           </div>
         )}
-      </Container>
 
       {/* Lightbox Fullscreen Modal */}
       <Modal
@@ -511,6 +511,16 @@ export default function AppExplorer({
           description={activeApp.summary}
         />
       )}
+    </>
+  );
+
+  if (embedded) {
+    return <div id={id}>{inner}</div>;
+  }
+
+  return (
+    <Section id={id} variant={variant} borderTop={borderTop}>
+      <Container size="xl">{inner}</Container>
     </Section>
   );
 }

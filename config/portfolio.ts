@@ -53,6 +53,15 @@ export interface PortfolioItem {
   highlights: string[];
 }
 
+export function isOnlineMentoringProgram(program?: string | null): boolean {
+  if (!program) return false;
+  return /online mentoring|google meet|online course/i.test(program);
+}
+
+export function isOfflineMentoringProgram(program?: string | null): boolean {
+  return !isOnlineMentoringProgram(program);
+}
+
 export const portfolioItems: PortfolioItem[] = [
   {
     id: "1",

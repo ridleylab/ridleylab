@@ -36,7 +36,10 @@ export async function deleteMediaAction(id: string, url: string) {
     revalidatePath("/admin/media");
     revalidatePath("/admin/portfolio");
     revalidatePath("/admin/portfolio/pelatihan-ai");
+    revalidatePath("/admin/portfolio/offline-mentoring");
+    revalidatePath("/admin/portfolio/online-mentoring");
     revalidatePath("/admin/portfolio/website-seo");
+    revalidatePath("/admin/portfolio/custom-app");
     revalidatePath("/admin/posts/new");
     return { success: true };
   } catch (error: unknown) {
@@ -66,7 +69,10 @@ export async function updateMediaFolderAction(
     revalidatePath("/admin/media");
     revalidatePath("/admin/portfolio");
     revalidatePath("/admin/portfolio/pelatihan-ai");
+    revalidatePath("/admin/portfolio/offline-mentoring");
+    revalidatePath("/admin/portfolio/online-mentoring");
     revalidatePath("/admin/portfolio/website-seo");
+    revalidatePath("/admin/portfolio/custom-app");
     revalidatePath("/admin/posts/new");
     return { success: true };
   } catch (error: unknown) {

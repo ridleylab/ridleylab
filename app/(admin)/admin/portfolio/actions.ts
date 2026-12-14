@@ -88,6 +88,8 @@ function normalizeWebsiteUrl(urlValue: string, domainValue: string): string {
 function revalidatePortfolioPaths() {
   revalidatePath("/admin/portfolio");
   revalidatePath("/admin/portfolio/pelatihan-ai");
+  revalidatePath("/admin/portfolio/offline-mentoring");
+  revalidatePath("/admin/portfolio/online-mentoring");
   revalidatePath("/admin/portfolio/website-seo");
   revalidatePath("/admin/portfolio/custom-app");
   revalidatePath("/admin");

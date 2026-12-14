@@ -22,6 +22,7 @@ import {
   Sun,
   Tag,
   User,
+  Video,
   X,
 } from "lucide-react";
 import { useTheme } from "@/components/layout/theme-provider";
@@ -52,9 +53,14 @@ const navItems = [
 
 const navPortfolio = [
   {
-    name: "Pelatihan AI Digital Marketing",
-    href: "/admin/portfolio/pelatihan-ai",
+    name: "Offline Mentoring",
+    href: "/admin/portfolio/offline-mentoring",
     icon: GraduationCap,
+  },
+  {
+    name: "Online Mentoring",
+    href: "/admin/portfolio/online-mentoring",
+    icon: Video,
   },
   {
     name: "Website SEO, GEO & AI-CMS",

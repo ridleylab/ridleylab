@@ -76,16 +76,18 @@ export default function MentoringResults({
   return (
     <Section variant="subtle" borderTop>
       <Container size="xl">
-        <div className="text-center max-w-3xl mx-auto mb-14">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 leading-tight mb-4">
-            Bisnis yang Bertumbuh Setelah Timnya Dilatih Menggunakan AI
-          </h2>
-          <p className="text-zinc-600 dark:text-zinc-400 text-sm sm:text-base">
-            Dokumentasi klien Offline Mentoring tatap muka dan hasil penerapan
-            workflow AI marketing bersama tim internal mereka.
-          </p>
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div className="max-w-3xl">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 leading-tight mb-3">
+              Bisnis yang Bertumbuh Setelah Timnya Dilatih Menggunakan AI
+            </h2>
+            <p className="text-zinc-600 dark:text-zinc-400 text-sm sm:text-base leading-relaxed">
+              Dokumentasi klien Offline Mentoring tatap muka dan hasil penerapan
+              workflow AI marketing bersama tim internal mereka.
+            </p>
+          </div>
           {programs.offlineMentoring.youtubeDemoUrl && (
-            <div className="mt-6 flex justify-center">
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
               <VideoDemoButton
                 variant="primary"
                 size="md"
@@ -189,7 +191,7 @@ export default function MentoringResults({
 
         <div className="mt-6 text-center">
           <Link
-            href="/portfolio"
+            href="/portfolio?tab=offline-mentoring"
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-zinc-950 dark:text-zinc-100 hover:underline underline-offset-4"
           >
             <span>Lihat Semua Portofolio Klien</span>

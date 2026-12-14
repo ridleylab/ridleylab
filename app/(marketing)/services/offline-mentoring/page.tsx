@@ -11,7 +11,10 @@ import WebsiteSeoBanner from "@/components/sections/shared/website-seo-banner";
 import JsonLd from "@/components/seo/json-ld";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { getProgramSchemaGraph } from "@/lib/seo/schema";
-import { getMentoringPortfolios } from "@/lib/portfolio";
+import {
+  getMentoringPortfolios,
+} from "@/lib/portfolio";
+import { isOfflineMentoringProgram } from "@/config/portfolio";
 import { programs } from "@/config/programs";
 
 const program = programs.offlineMentoring;
@@ -29,7 +32,7 @@ export const metadata = buildMetadata({
 export default async function Page() {
   const mentoringItems = await getMentoringPortfolios();
   const offlineItems = mentoringItems.filter((item) =>
-    /offline|in-house|tatap muka/i.test(item.program)
+    isOfflineMentoringProgram(item.program)
   );
 
   return (

@@ -36,12 +36,12 @@ export default async function AdminPortfolioWebsitePage() {
         </div>
 
         <Link
-          href="/portfolio"
+          href="/portfolio?tab=website-seo"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center justify-center gap-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-4 py-2.5 text-xs font-semibold text-zinc-800 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors w-full sm:w-auto"
         >
-          <span>Lihat Halaman Portfolio</span>
+          <span>Lihat Tab Website SEO</span>
           <ExternalLink size={14} />
         </Link>
       </div>

@@ -48,24 +48,8 @@ export default function PortfolioContent({ items }: PortfolioContentProps) {
   return (
     <div>
       {/* SEARCH AND FILTERS */}
-      <div className="mb-12 space-y-5">
-        <div className="relative w-full max-w-md mx-auto">
-          <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-zinc-400">
-            <Search size={17} />
-          </div>
-          <input
-            type="text"
-            placeholder="Cari bisnis, kategori, hasil, atau kota..."
-            value={query}
-            onChange={(e) => {
-              setQuery(e.target.value);
-              setVisibleCount(6);
-            }}
-            className="w-full pl-11 pr-4 py-3 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 focus:border-zinc-950 dark:focus:border-zinc-400 focus:bg-white dark:focus:bg-zinc-950 text-zinc-950 dark:text-zinc-50 placeholder-zinc-400 rounded-xl outline-none transition-colors text-sm"
-          />
-        </div>
-
-        <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+      <div className="mb-10 flex flex-col-reverse lg:flex-row lg:items-center justify-between gap-4">
+        <div className="flex flex-wrap items-center gap-2">
           <span className="text-xs font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mr-1">
             Industri:
           </span>
@@ -90,6 +74,22 @@ export default function PortfolioContent({ items }: PortfolioContentProps) {
               </button>
             );
           })}
+        </div>
+
+        <div className="relative w-full lg:w-80 shrink-0">
+          <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-zinc-400">
+            <Search size={17} />
+          </div>
+          <input
+            type="text"
+            placeholder="Cari bisnis, kategori, hasil, atau kota..."
+            value={query}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setVisibleCount(6);
+            }}
+            className="w-full pl-11 pr-4 py-2.5 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 focus:border-zinc-950 dark:focus:border-zinc-400 focus:bg-white dark:focus:bg-zinc-950 text-zinc-950 dark:text-zinc-50 placeholder-zinc-400 rounded-xl outline-none transition-colors text-sm"
+          />
         </div>
       </div>
 

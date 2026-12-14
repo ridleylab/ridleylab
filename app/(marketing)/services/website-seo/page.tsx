@@ -38,6 +38,7 @@ export default async function WebsiteSeoPage() {
         borderTop
         initialCount={3}
         showPortfolioLink
+        showVideoDemo={false}
       />
       <WebsiteSeoSetupAndPricing />
       <WebsiteSeoWorkflow />
