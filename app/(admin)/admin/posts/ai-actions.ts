@@ -1,6 +1,6 @@
 "use server";
 
-import { GoogleGenAI } from "@google/genai";
+import { GoogleGenAI, Type } from "@google/genai";
 import { z } from "zod";
 import { requireAdminSession } from "@/lib/auth/require-admin";
 import type { PostFaqItem } from "@/lib/posts";
@@ -10,13 +10,20 @@ const ai = new GoogleGenAI({
 });
 
 const seoInputSchema = z.object({
-  content: z.string().trim().min(50, "Konten minimal 50 karakter untuk generate SEO."),
+  content: z
+    .string()
+    .trim()
+    .min(50, "Konten minimal 50 karakter untuk generate SEO."),
   focusKeyword: z.string().trim().max(100).optional(),
 });
 
 const rewriteInputSchema = z.object({
   selectedText: z.string().trim().min(3, "Pilih teks terlebih dahulu."),
-  instruction: z.string().trim().min(3, "Instruksi minimal 3 karakter.").max(500),
+  instruction: z
+    .string()
+    .trim()
+    .min(3, "Instruksi minimal 3 karakter.")
+    .max(500),
 });
 
 const articleCtaTargets = [
@@ -28,7 +35,16 @@ const articleCtaTargets = [
   "customApp",
 ] as const;
 
+const resolvedCtaTargets = [
+  "onlineMentoring",
+  "offlineMentoring",
+  "onlineCourse",
+  "websiteSeo",
+  "customApp",
+] as const;
+
 export type ArticleCtaTarget = (typeof articleCtaTargets)[number];
+type ResolvedCtaTarget = (typeof resolvedCtaTargets)[number];
 
 const articleBriefSchema = z.object({
   topic: z.string().trim().min(5, "Topik artikel minimal 5 karakter.").max(300),
@@ -40,33 +56,55 @@ const articleBriefSchema = z.object({
 
 export type ArticleBriefInput = z.infer<typeof articleBriefSchema>;
 
-function getCtaInstruction(ctaTarget: ArticleCtaTarget): string {
-  switch (ctaTarget) {
+function isResolvedCtaTarget(value: unknown): value is ResolvedCtaTarget {
+  return (
+    typeof value === "string" &&
+    (resolvedCtaTargets as readonly string[]).includes(value)
+  );
+}
+
+function buildCtaButtonHtml(target: ResolvedCtaTarget): string {
+  switch (target) {
     case "websiteSeo":
-      return `7. Tutup "content" dengan ajakan bertindak (CTA) relevan dan sertakan persis 1 tombol CTA HTML semantik berikut:
-   <p><a data-type="cta-button" class="article-cta-btn" href="/services/website-seo" target="_blank" rel="noopener noreferrer">Pelajari Website SEO, GEO &amp; AI CMS</a></p>`;
+      return '<p><a data-type="cta-button" class="article-cta-btn" href="/services/website-seo" target="_blank" rel="noopener noreferrer">Pelajari Website SEO, GEO &amp; AI-CMS</a></p>';
     case "customApp":
-      return `7. Tutup "content" dengan ajakan bertindak (CTA) relevan dan sertakan persis 1 tombol CTA HTML semantik berikut:
-   <p><a data-type="cta-button" class="article-cta-btn" href="/services/custom-app" target="_blank" rel="noopener noreferrer">Konsultasi Custom Web &amp; Mobile App</a></p>`;
-    case "onlineMentoring":
-      return `7. Tutup "content" dengan ajakan bertindak (CTA) relevan dan sertakan persis 1 tombol CTA HTML semantik berikut:
-   <p><a data-type="cta-button" class="article-cta-btn" href="/services/online-mentoring" target="_blank" rel="noopener noreferrer">Konsultasi Online Mentoring RidleyLab</a></p>`;
+      return '<p><a data-type="cta-button" class="article-cta-btn" href="/services/custom-app" target="_blank" rel="noopener noreferrer">Konsultasi Custom Web &amp; Mobile App</a></p>';
     case "offlineMentoring":
-      return `7. Tutup "content" dengan ajakan bertindak (CTA) relevan dan sertakan persis 1 tombol CTA HTML semantik berikut:
-   <p><a data-type="cta-button" class="article-cta-btn" href="/services/offline-mentoring" target="_blank" rel="noopener noreferrer">Cek Jadwal Offline Mentoring RidleyLab</a></p>`;
+      return '<p><a data-type="cta-button" class="article-cta-btn" href="/services/offline-mentoring" target="_blank" rel="noopener noreferrer">Cek Jadwal Offline Mentoring RidleyLab</a></p>';
     case "onlineCourse":
-      return `7. Tutup "content" dengan ajakan bertindak (CTA) relevan dan sertakan persis 1 tombol CTA HTML semantik berikut:
-   <p><a data-type="cta-button" class="article-cta-btn" href="/services/online-course" target="_blank" rel="noopener noreferrer">Pelajari Online Course RidleyLab</a></p>`;
-    case "auto":
+      return '<p><a data-type="cta-button" class="article-cta-btn" href="/services/online-course" target="_blank" rel="noopener noreferrer">Pelajari Online Course RidleyLab</a></p>';
+    case "onlineMentoring":
     default:
-      return `7. Tutup "content" dengan ajakan bertindak (CTA) relevan dan sertakan persis 1 tombol CTA HTML semantik yang paling cocok dengan topik artikel:
-   - Jika topik membahas Custom Web App, Mobile App (Android/iOS), ERP internal, manajemen proyek, CRM WhatsApp Cloud API, atau Agentic AI, gunakan:
-     <p><a data-type="cta-button" class="article-cta-btn" href="/services/custom-app" target="_blank" rel="noopener noreferrer">Konsultasi Custom Web &amp; Mobile App</a></p>
-   - Jika topik membahas SEO website, GEO / AI SEO (Google AI Overviews, ChatGPT, Claude, Gemini, DeepSeek, dan Perplexity), Schema.org, Google Business Profile (GBP), PageSpeed, atau AI-CMS, gunakan:
-     <p><a data-type="cta-button" class="article-cta-btn" href="/services/website-seo" target="_blank" rel="noopener noreferrer">Pelajari Website SEO, GEO &amp; AI CMS</a></p>
-   - Jika topik membahas social media, TikTok/Instagram, sistem konten tim, SOP produksi konten, atau AI marketing umum, gunakan:
-     <p><a data-type="cta-button" class="article-cta-btn" href="/services/online-mentoring" target="_blank" rel="noopener noreferrer">Konsultasi Online Mentoring RidleyLab</a></p>`;
+      return '<p><a data-type="cta-button" class="article-cta-btn" href="/services/online-mentoring" target="_blank" rel="noopener noreferrer">Konsultasi Online Mentoring RidleyLab</a></p>';
   }
+}
+
+function getCtaSelectionRule(ctaTarget: ArticleCtaTarget): string {
+  if (ctaTarget !== "auto") {
+    return `7. Tutup "content" dengan 1 paragraf ajakan bertindak (CTA) yang relevan untuk layanan "${ctaTarget}" (JANGAN sertakan tag tombol <a> CTA karena tombol CTA akan ditambahkan otomatis oleh sistem), dan isi field JSON "recommendedCta" dengan "${ctaTarget}".`;
+  }
+
+  return `7. Tutup "content" dengan 1 paragraf ajakan bertindak (CTA) yang relevan (JANGAN sertakan tag tombol <a> CTA karena tombol CTA akan ditambahkan otomatis oleh sistem), lalu pilih value paling tepat untuk field JSON "recommendedCta":
+   - "customApp": jika topik membahas Custom Web App, Mobile App (Android/iOS), chatbot CS / WhatsApp Cloud API, ERP internal, manajemen proyek, CRM, atau Agentic AI.
+   - "websiteSeo": jika topik membahas SEO website, GEO / AI SEO (Google AI Overviews, ChatGPT, Claude, Gemini, DeepSeek, dan Perplexity), Schema.org, Google Business Profile (GBP), PageSpeed, atau AI-CMS.
+   - "onlineMentoring": jika topik membahas social media, TikTok/Instagram, sistem konten tim, SOP produksi konten, atau AI marketing umum.`;
+}
+
+function parseJsonResponse<T>(rawText: string): T {
+  const cleaned = rawText
+    .trim()
+    .replace(/^```(?:json)?\s*/i, "")
+    .replace(/\s*```$/i, "")
+    .trim();
+
+  const firstBrace = cleaned.indexOf("{");
+  const lastBrace = cleaned.lastIndexOf("}");
+  const candidate =
+    firstBrace !== -1 && lastBrace > firstBrace
+      ? cleaned.slice(firstBrace, lastBrace + 1)
+      : cleaned;
+
+  return JSON.parse(candidate) as T;
 }
 
 export async function generateSEO(content: string, focusKeyword?: string) {
@@ -104,12 +142,6 @@ Berdasarkan konten artikel berikut, buat:
 2. "description": Meta description persuasif antara 120 hingga 155 karakter.
 ${keywordInstruction}
 
-Kembalikan HANYA objek JSON murni dengan format:
-{
-  "title": "...",
-  "description": "..."
-}
-
 KONTEN ARTIKEL:
 ${plainText}`;
 
@@ -118,6 +150,14 @@ ${plainText}`;
       contents: prompt,
       config: {
         responseMimeType: "application/json",
+        responseSchema: {
+          type: Type.OBJECT,
+          properties: {
+            title: { type: Type.STRING },
+            description: { type: Type.STRING },
+          },
+          required: ["title", "description"],
+        },
       },
     });
 
@@ -126,7 +166,7 @@ ${plainText}`;
       throw new Error("Respons AI kosong.");
     }
 
-    const data = JSON.parse(text) as { title?: string; description?: string };
+    const data = parseJsonResponse<{ title?: string; description?: string }>(text);
     return {
       success: true,
       data: {
@@ -194,6 +234,67 @@ Ketentuan keluaran:
   }
 }
 
+interface GeneratedArticlePayload {
+  title?: string;
+  description?: string;
+  suggestedSlug?: string;
+  recommendedCta?: string;
+  content?: string;
+  faqs?: Array<{ question?: string; answer?: string }>;
+}
+
+async function requestGeneratedArticle(
+  prompt: string
+): Promise<GeneratedArticlePayload> {
+  const response = await ai.models.generateContent({
+    model: "gemini-2.5-flash",
+    contents: prompt,
+    config: {
+      responseMimeType: "application/json",
+      maxOutputTokens: 8192,
+      responseSchema: {
+        type: Type.OBJECT,
+        properties: {
+          title: { type: Type.STRING },
+          description: { type: Type.STRING },
+          suggestedSlug: { type: Type.STRING },
+          recommendedCta: {
+            type: Type.STRING,
+            enum: [...resolvedCtaTargets],
+          },
+          content: { type: Type.STRING },
+          faqs: {
+            type: Type.ARRAY,
+            items: {
+              type: Type.OBJECT,
+              properties: {
+                question: { type: Type.STRING },
+                answer: { type: Type.STRING },
+              },
+              required: ["question", "answer"],
+            },
+          },
+        },
+        required: [
+          "title",
+          "description",
+          "suggestedSlug",
+          "recommendedCta",
+          "content",
+          "faqs",
+        ],
+      },
+    },
+  });
+
+  const text = response.text;
+  if (!text) {
+    throw new Error("Respons AI kosong.");
+  }
+
+  return parseJsonResponse<GeneratedArticlePayload>(text);
+}
+
 export async function generateFullArticle(input: string | ArticleBriefInput) {
   try {
     await requireAdminSession();
@@ -222,7 +323,7 @@ export async function generateFullArticle(input: string | ArticleBriefInput) {
       ctaTarget = "auto",
     } = parsed.data;
 
-    const ctaInstruction = getCtaInstruction(ctaTarget);
+    const ctaRule = getCtaSelectionRule(ctaTarget);
 
     const prompt = `Anda adalah senior content strategist & SEO specialist berbahasa Indonesia untuk RidleyLab (AI & Digital Systems Lab untuk bisnis & brand di Indonesia: pelatihan AI Social Media Marketing, Website SEO & GEO AI-CMS, serta Custom Web & Mobile App).
 
@@ -233,60 +334,47 @@ Susun artikel blog SEO yang mendalam dan komprehensif dari brief berikut:
 - Gaya Bahasa: ${tone}
 
 Ketentuan Kualitas & Struktur (WAJIB DIPATUHI):
-1. Panjang artikel antara 1.200 hingga 1.600 kata. Tulis substansial, konkret, tidak normatif/klise.
+1. Panjang artikel antara 1.100 hingga 1.500 kata. Tulis substansial, konkret, tidak normatif/klise.
 2. Paragraf pembuka langsung menjawab kebutuhan audiens dan menyebut focus keyword secara natural.
 3. Gunakan struktur heading HTML rapi: 4 sampai 5 heading <h2> serta beberapa <h3> pendukung di dalamnya. Jangan pakai tag <h1>.
-4. Sertakan contoh nyata penerapan untuk bisnis & brand di Indonesia (sesuai topik: misalnya alur riset ide & prompt AI di dalam <blockquote>, SOP tim konten, funnel DM/WA, checklist audit SEO & GEO AI Search, atau arsitektur ERP/CRM, WhatsApp Cloud API, dan Custom Web & Mobile App).
+4. Sertakan contoh nyata penerapan untuk bisnis & brand di Indonesia (sesuai topik: misalnya alur riset ide & prompt AI di dalam <blockquote>, SOP tim konten, funnel DM/WA, checklist audit SEO & GEO AI Search, atau arsitektur chatbot CS, WhatsApp Cloud API, ERP/CRM, dan Custom Web & Mobile App).
 5. Gunakan daftar poin (<ul><li> atau <ol><li>) dan penebalan (<strong>) agar artikel nyaman dipindai pembaca.
-6. JANGAN masukkan bagian FAQ ke dalam "content" HTML. Sebagai gantinya, susun tepat 3 tanya-jawab ringkas dan praktis di field JSON "faqs" (yang otomatis dirender sebagai Accordion FAQ + Schema FAQPage).
-${ctaInstruction}
+6. JANGAN masukkan bagian FAQ ke dalam "content" HTML. Sebagai gantinya, susun tepat 3 tanya-jawab ringkas dan praktis di field JSON "faqs" (tanpa tag HTML).
+${ctaRule}
 8. Gunakan bahasa Indonesia yang natural dan manusiawi: HINDARI tanda pisah em dash (—) dan kata klise "sekadar" atau pola "bukan sekadar X, melainkan Y". Gunakan tanda koma, titik, atau kalimat lugas.
-9. Kembalikan HTML bersih (<p>, <h2>, <h3>, <ul>, <ol>, <li>, <strong>, <blockquote>, <a>) TANPA markdown dan TANPA backticks.
+9. Di dalam "content", gunakan HTML bersih sederhana (<p>, <h2>, <h3>, <ul>, <ol>, <li>, <strong>, <blockquote>) TANPA atribut style/class dan TANPA markdown atau backticks.`;
 
-Format respons HARUS berupa JSON murni persis dengan key berikut:
-{
-  "title": "Judul Artikel SEO menarik (maks 60 karakter, mengandung keyword)",
-  "description": "Meta description memancing klik (120-155 karakter)",
-  "suggestedSlug": "slug-url-ringkas-huruf-kecil-dan-strip",
-  "content": "<p>...</p><h2>...</h2>...",
-  "faqs": [
-    {
-      "question": "Pertanyaan relevan terkait topik artikel?",
-      "answer": "Jawaban ringkas dan aplikatif tanpa tag HTML."
+    let data: GeneratedArticlePayload;
+    try {
+      data = await requestGeneratedArticle(prompt);
+    } catch (firstError) {
+      // Retry once if the model output hit a transient JSON truncation or syntax hiccup.
+      console.warn("AI Article Gen retry after error:", firstError);
+      data = await requestGeneratedArticle(prompt);
     }
-  ]
-}`;
-
-    const response = await ai.models.generateContent({
-      model: "gemini-2.5-flash",
-      contents: prompt,
-      config: {
-        responseMimeType: "application/json",
-      },
-    });
-
-    const text = response.text;
-    if (!text) {
-      throw new Error("Respons AI kosong.");
-    }
-
-    const data = JSON.parse(text) as {
-      title?: string;
-      description?: string;
-      suggestedSlug?: string;
-      content?: string;
-      faqs?: Array<{ question?: string; answer?: string }>;
-    };
 
     const faqs: PostFaqItem[] = Array.isArray(data.faqs)
       ? data.faqs
           .map((item) => ({
-            question: typeof item?.question === "string" ? item.question.trim() : "",
+            question:
+              typeof item?.question === "string" ? item.question.trim() : "",
             answer: typeof item?.answer === "string" ? item.answer.trim() : "",
           }))
           .filter((item) => item.question.length > 0 && item.answer.length > 0)
           .slice(0, 8)
       : [];
+
+    const resolvedCta: ResolvedCtaTarget =
+      ctaTarget !== "auto"
+        ? ctaTarget
+        : isResolvedCtaTarget(data.recommendedCta)
+          ? data.recommendedCta
+          : "onlineMentoring";
+
+    const rawContent = (data.content || "").trim();
+    const finalContent = rawContent.includes('data-type="cta-button"')
+      ? rawContent
+      : `${rawContent}\n${buildCtaButtonHtml(resolvedCta)}`.trim();
 
     return {
       success: true,
@@ -298,14 +386,16 @@ Format respons HARUS berupa JSON murni persis dengan key berikut:
           .trim()
           .replace(/[^a-z0-9\s-]/g, "")
           .replace(/\s+/g, "-"),
-        content: (data.content || "").trim(),
+        content: finalContent,
         faqs,
       },
     };
   } catch (error: unknown) {
     console.error("AI Article Gen Error:", error);
     const message =
-      error instanceof Error ? error.message : "Gagal menghasilkan artikel dengan AI.";
+      error instanceof Error
+        ? error.message
+        : "Gagal menghasilkan artikel dengan AI.";
     return { success: false, error: message };
   }
 }
