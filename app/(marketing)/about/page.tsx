@@ -162,9 +162,9 @@ export default function AboutPage() {
           <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/60 px-7 pt-7 pb-7 sm:px-10 sm:pt-10 md:pb-0 mb-20 overflow-hidden">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 md:items-end">
               <div className="min-w-0 md:col-span-5 lg:col-span-4 flex justify-center">
-                <div className="relative w-full max-w-[340px] aspect-square">
+                <div className="relative w-full max-w-[340px] aspect-[4/5]">
                   <Image
-                    src="/images/about/zakaanshori.png"
+                    src="/images/about/founder-about.png"
                     alt={`${siteConfig.founder.name} - ${siteConfig.founder.role}`}
                     fill
                     className="object-contain object-bottom"
