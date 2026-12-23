@@ -117,3 +117,15 @@ model Portfolio {
 
   @@index([type, published, sortOrder])
 }
+
+model TopicIdea {
+  id         String   @id @default(cuid())
+  category   String
+  title      String
+  defaultCta String?
+  source     String   @default("preset") // "preset" | "ai"
+  sortOrder  Int      @default(0)
+  createdAt  DateTime @default(now())
+
+  @@index([category, sortOrder])
+}

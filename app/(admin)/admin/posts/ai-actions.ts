@@ -2,6 +2,7 @@
 
 import { GoogleGenAI, Type } from "@google/genai";
 import { z } from "zod";
+import { prisma } from "@/lib/db/prisma";
 import { requireAdminSession } from "@/lib/auth/require-admin";
 import type { PostFaqItem } from "@/lib/posts";
 
@@ -376,16 +377,41 @@ ${ctaRule}
       ? rawContent
       : `${rawContent}\n${buildCtaButtonHtml(resolvedCta)}`.trim();
 
+    const baseSlug =
+      (data.suggestedSlug || topic)
+        .toLowerCase()
+        .trim()
+        .replace(/[^a-z0-9\s-]/g, "")
+        .replace(/\s+/g, "-")
+        .replace(/-+/g, "-")
+        .replace(/^-+|-+$/g, "") || "artikel-baru";
+
+    let uniqueSlug = baseSlug;
+    try {
+      const existingSlugs = await prisma.post.findMany({
+        where: { slug: { startsWith: baseSlug } },
+        select: { slug: true },
+      });
+      if (existingSlugs.length > 0) {
+        const slugSet = new Set(existingSlugs.map((row) => row.slug));
+        if (slugSet.has(baseSlug)) {
+          let suffix = 2;
+          while (slugSet.has(`${baseSlug}-${suffix}`)) {
+            suffix += 1;
+          }
+          uniqueSlug = `${baseSlug}-${suffix}`;
+        }
+      }
+    } catch (slugError) {
+      console.warn("Failed to check duplicate slug:", slugError);
+    }
+
     return {
       success: true,
       data: {
         title: (data.title || topic).trim(),
         description: (data.description || "").trim(),
-        suggestedSlug: (data.suggestedSlug || "")
-          .toLowerCase()
-          .trim()
-          .replace(/[^a-z0-9\s-]/g, "")
-          .replace(/\s+/g, "-"),
+        suggestedSlug: uniqueSlug,
         content: finalContent,
         faqs,
       },
