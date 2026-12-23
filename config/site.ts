@@ -16,7 +16,6 @@ export const siteConfig = {
   founder: {
     name: "Thofhan Zaka Anshori",
     role: "Founder RidleyLab",
-    portfolioUrl: "https://zakaanshori-porto.vercel.app/",
   },
   contact: {
     whatsappNumber: "6281210004453",

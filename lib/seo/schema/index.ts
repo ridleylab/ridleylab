@@ -114,13 +114,12 @@ export function buildFounderPersonNode(): SchemaNode {
     "@id": SCHEMA_IDS.founder,
     name: siteConfig.founder.name,
     jobTitle: siteConfig.founder.role,
-    url: siteConfig.founder.portfolioUrl,
+    url: toAbsoluteUrl("/about"),
     image: toAbsoluteUrl("/images/about/founder-about.png"),
     worksFor: {
       "@id": SCHEMA_IDS.organization,
     },
     sameAs: [
-      siteConfig.founder.portfolioUrl,
       siteConfig.social.instagram.url,
       siteConfig.social.tiktok.url,
     ],

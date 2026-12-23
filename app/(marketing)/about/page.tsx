@@ -3,7 +3,6 @@ import Image from "next/image";
 import {
   ArrowRight,
   Award,
-  ExternalLink,
   Mail,
   MapPin,
   Phone,
@@ -160,8 +159,8 @@ export default function AboutPage() {
 
           {/* FOUNDER */}
           <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/60 px-7 pt-7 pb-7 sm:px-10 sm:pt-10 md:pb-0 mb-20 overflow-hidden">
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 md:items-end">
-              <div className="min-w-0 md:col-span-5 lg:col-span-4 flex justify-center">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12">
+              <div className="min-w-0 md:col-span-5 lg:col-span-4 flex justify-center md:self-end">
                 <div className="relative w-full max-w-[340px] aspect-[4/5]">
                   <Image
                     src="/images/about/founder-about.png"
@@ -173,7 +172,7 @@ export default function AboutPage() {
                 </div>
               </div>
 
-              <div className="min-w-0 md:col-span-7 lg:col-span-8 md:pb-10">
+              <div className="min-w-0 md:col-span-7 lg:col-span-8 md:self-center md:py-10">
                 <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2">
                   {siteConfig.founder.role}
                 </p>
@@ -181,12 +180,12 @@ export default function AboutPage() {
                   {siteConfig.founder.name}
                 </h2>
 
-                <div className="space-y-4 text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed mb-6">
+                <div className="space-y-4 text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
                   <p>
-                    Saya mendirikan {siteConfig.name} dengan satu keyakinan:
-                    teknologi AI harus bisa diakses dan diterapkan secara
-                    praktis oleh bisnis &amp; brand yang ingin berkembang lebih
-                    cepat.
+                    Saya mendirikan {siteConfig.name}{" "}
+                    dengan satu keyakinan: teknologi AI harus bisa diakses dan
+                    diterapkan secara praktis oleh bisnis &amp; brand yang ingin
+                    berkembang lebih cepat.
                   </p>
                   <p>
                     Pengalaman lapangan menunjukkan bahwa kendala terbesar
@@ -202,16 +201,6 @@ export default function AboutPage() {
                     operasional sehari-hari.
                   </p>
                 </div>
-
-                <ButtonLink
-                  href={siteConfig.founder.portfolioUrl}
-                  external
-                  variant="outline"
-                  size="sm"
-                >
-                  <span>Portfolio Personal Founder</span>
-                  <ExternalLink size={14} />
-                </ButtonLink>
               </div>
             </div>
           </div>
