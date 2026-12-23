@@ -41,65 +41,65 @@ export const programs: Record<ProgramItem["key"], ProgramItem> = {
     slug: "online-course",
     path: "/services/online-course",
     name: "Online Course",
-    fullName: "Online Course Pelatihan AI Social Media Marketing",
+    fullName: "Online Course Dasar AI Social Media Marketing (Belajar Mandiri)",
     serviceType: "AI Social Media Marketing Online Course",
     description:
-      "Program belajar mandiri Pelatihan AI Social Media Marketing untuk riset konten, pembuatan skrip, dan alur konversi otomatis di TikTok dan Instagram.",
+      "Kelas video belajar mandiri untuk perorangan dan pemula: membahas fondasi riset ide, penulisan skrip dasar dengan AI, dan pengantar alur konten TikTok & Instagram (tanpa pendampingan maupun audit bisnis).",
     price: 199000,
     priceFormatted: "Rp199.000",
     priceDisplayNumber: "199.000",
     priceUnit: "",
     courseMode: "online",
     ogImage: "/og/online-course",
-    badge: "BELAJAR MANDIRI",
+    badge: "KELAS MANDIRI DASAR",
     ctaLabel: "Download Online Course",
     whatsappMessage:
-      "Halo RidleyLab, saya tertarik dengan program Online Course AI Social Media Marketing (Rp199.000). Boleh info cara aksesnya?",
+      "Halo RidleyLab, saya tertarik dengan program Online Course dasar AI Social Media Marketing (Rp199.000). Boleh info cara aksesnya?",
     features: [
-      "10+ modul video terstruktur",
-      "Template & struktur AI konten",
-      "Funnel & conversion system",
-      "SOP dasar tim konten",
+      "10+ modul video dasar terstruktur",
+      "Template prompt dasar riset & skrip",
+      "Pengantar alur funnel TikTok & Instagram",
+      "Checklist profil mandiri (tanpa pendampingan)",
     ],
     faqs: [
       {
         question: "Berapa harga online course?",
-        answer: `${siteConfig.name} menyediakan Online Course dengan harga Rp199.000 sekali bayar.`,
+        answer: `${siteConfig.name} menyediakan Online Course dasar dengan harga Rp199.000 sekali bayar untuk belajar mandiri.`,
       },
       {
         question: "Apa yang dipelajari dalam online course ini?",
         answer:
-          "Materi mencakup riset konten dengan AI, pembuatan skrip, alur konversi otomatis di TikTok dan Instagram, serta SOP operasional untuk bisnis & brand.",
+          "Materi berfokus pada fondasi: riset ide konten dengan AI, struktur penulisan skrip video pendek dasar, pengantar alur funnel TikTok dan Instagram, serta checklist kerapian profil secara mandiri.",
+      },
+      {
+        question: "Apa bedanya Online Course Rp199.000 dengan Mentoring Rp4 - 4,5 juta?",
+        answer:
+          "Online Course dirancang khusus untuk perorangan atau pemula yang ingin belajar teori dan fondasi secara mandiri lewat rekaman video. Sementara Online & Offline Mentoring adalah program In-House Training privat untuk 1 tim perusahaan: mencakup audit bisnis langsung, custom prompt library, Produksi Visual & Video dengan AI, SOP delegasi tim, Pengantar Meta & TikTok Ads untuk Percepat Jangkauan, hingga evaluasi data nyata selama 8x sesi.",
       },
       {
         question: "Apakah online course cocok untuk pemula?",
         answer:
-          "Ya. Materi dirancang agar mudah dipahami oleh pemula maupun pelaku bisnis yang ingin membangun sistem kerja yang lebih baik.",
+          "Ya. Materi dirancang ringan dan terstruktur agar mudah dipahami oleh pemula maupun individu yang baru mulai menggunakan AI untuk konten.",
       },
       {
         question: "Apakah online course cocok untuk pemilik bisnis & brand?",
         answer:
-          "Ya. Materi sangat relevan untuk bisnis & brand yang ingin membangun sistem konten, SOP, workflow, dan operasional yang lebih efisien.",
+          "Cocok bila Anda masih bekerja sendiri dan ingin memahami fondasinya lebih dulu. Namun bila Anda sudah punya tim internal dan ingin sistem konten langsung terpasang sesuai kondisi bisnis, program In-House Online atau Offline Mentoring jauh lebih efektif.",
       },
       {
         question: "Apakah saya harus memiliki tim terlebih dahulu?",
         answer:
-          "Tidak. Materi dapat dipelajari baik oleh pemilik bisnis yang bekerja sendiri maupun yang sudah memiliki tim.",
+          "Tidak. Online Course justru paling pas untuk individu atau pemilik usaha yang masih menangani konten sendiri.",
       },
       {
-        question: "Apakah materi membahas sistem konten?",
+        question: "Apakah online course termasuk sesi tanya jawab atau audit akun?",
         answer:
-          "Ya. Pelatihan AI Social Media Marketing ini sangat berfokus pada sistem pembuatan konten otomatis yang konsisten dan terukur.",
-      },
-      {
-        question: "Apakah materi membahas SOP bisnis?",
-        answer:
-          "Ya. Peserta akan memahami pentingnya SOP dan bagaimana SOP membantu operasional bisnis berjalan lebih rapi.",
+          "Tidak. Paket Rp199.000 murni akses video belajar mandiri dan template dasar. Jika Anda membutuhkan sesi praktek langsung, audit akun, dan penyusunan SOP khusus bisnis bersama mentor, silakan pilih Online Mentoring atau Offline Mentoring.",
       },
       {
         question: "Apakah materi membahas penggunaan AI?",
         answer:
-          "Ya. Course membahas implementasi AI untuk membantu efisiensi kerja, produksi konten, dan proses operasional bisnis.",
+          "Ya. Course membahas dasar penggunaan AI untuk membantu riset ide dan penyusunan draf skrip konten TikTok dan Instagram.",
       },
       {
         question: "Apakah online course bisa diakses kapan saja?",
@@ -142,10 +142,10 @@ export const programs: Record<ProgramItem["key"], ProgramItem> = {
     slug: "online-mentoring",
     path: "/services/online-mentoring",
     name: "Online Mentoring",
-    fullName: "Online Mentoring Pelatihan AI Social Media Marketing (Google Meet)",
-    serviceType: "AI Social Media Marketing Online Mentoring",
+    fullName: "In-House Online Mentoring AI Social Media Marketing untuk Tim (Google Meet)",
+    serviceType: "In-House AI Social Media Marketing Training Online",
     description:
-      "Program pendampingan live 8x sesi via Google Meet dengan kurikulum custom, instalasi workflow AI, SOP konten, dan optimasi funnel konten (bio & CTA) untuk bisnis & brand di seluruh Indonesia.",
+      "Program In-House Training & pendampingan live 8x sesi via Google Meet khusus untuk tim bisnis dan perusahaan: mencakup audit funnel, custom prompt library, Produksi Visual & Video dengan AI, SOP delegasi tim, serta Pengantar Meta & TikTok Ads untuk Percepat Jangkauan.",
     price: 4000000,
     priceFormatted: "Rp4.000.000",
     priceDisplayNumber: "4.000.000",
@@ -154,36 +154,43 @@ export const programs: Record<ProgramItem["key"], ProgramItem> = {
     courseMode: "online",
     ogImage: "/og/online-mentoring",
     youtubeDemoUrl: "https://youtu.be/2PrYPg_BIyY",
-    badge: "REMOTE LIVE",
+    badge: "IN-HOUSE REMOTE",
     ctaLabel: "Cek Jadwal Online Mentoring",
     whatsappMessage:
-      "Halo RidleyLab, saya tertarik dengan program Online Mentoring via Google Meet (Rp4.000.000 / tim). Boleh konsultasi jadwal dan kurikulumnya?",
+      "Halo RidleyLab, saya tertarik dengan program In-House Online Mentoring via Google Meet (Rp4.000.000 / tim). Boleh konsultasi jadwal dan kurikulumnya?",
     features: [
-      "Kurikulum custom sesuai bisnis",
-      "8x sesi live Google Meet bersama tim",
-      "SOP + AI system setup",
-      "Optimasi profil, bio & funnel CTA",
-      "Evaluasi eksekusi real & rekaman sesi",
+      "Privat 1 tim bisnis / perusahaan (8x Google Meet)",
+      "Audit bisnis, akun & strategi funnel WA",
+      "Custom prompt library & scripting harian",
+      "Produksi Visual & Video dengan AI",
+      "SOP delegasi tim & optimasi profil/CTA",
+      "Pengantar Meta & TikTok Ads untuk Percepat Jangkauan",
+      "Evaluasi data nyata & rekaman setiap sesi",
     ],
     faqs: [
       {
         question: "Berapa biaya program Online Mentoring?",
-        answer: `Program Online Mentoring ${siteConfig.name} tersedia dengan investasi Rp4.000.000 per tim untuk 8x sesi pendampingan live via Google Meet.`,
+        answer: `Program In-House Online Mentoring ${siteConfig.name} tersedia dengan investasi Rp4.000.000 per tim untuk 8x sesi pendampingan live via Google Meet.`,
       },
       {
         question: "Apa bedanya Online Mentoring dan Offline Mentoring?",
         answer:
-          "Bab materi, kurikulum custom, instalasi workflow AI, SOP konten, hingga optimasi profil dan funnel CTA konten sama persis. Bedanya hanya pada medium pelaksanaan: Online Mentoring dilakukan live interaktif melalui Google Meet tanpa biaya transport/akomodasi mentor ke luar kota.",
+          "Seluruh 8 sesi kurikulum custom, audit bisnis, custom prompt library, Produksi Visual & Video dengan AI, SOP delegasi tim, Pengantar Meta & TikTok Ads untuk Percepat Jangkauan, hingga evaluasi data nyata sama persis. Bedanya hanya medium pelaksanaan: Online Mentoring dilakukan live via Google Meet tanpa biaya transport/akomodasi mentor ke luar kota.",
+      },
+      {
+        question: "Apa bedanya dengan Online Course Rp199.000?",
+        answer:
+          "Online Course Rp199.000 adalah video belajar mandiri dasar untuk perorangan. Online Mentoring adalah program In-House Training privat untuk tim perusahaan Anda yang mencakup audit akun, praktek langsung lewat share screen, Produksi Visual & Video dengan AI, Pengantar Meta & TikTok Ads untuk Percepat Jangkauan, serta penyusunan SOP yang disesuaikan kondisi bisnis Anda.",
       },
       {
         question: "Apakah tim dari luar Yogyakarta bisa ikut Online Mentoring?",
         answer:
-          "Ya, sangat cocok. Online Mentoring dirancang khusus untuk bisnis & brand (jasa, produk lokal, hingga B2B) di Jakarta, Bandung, Semarang, Surabaya, Malang, dan seluruh Indonesia.",
+          "Ya, sangat cocok. Online Mentoring dirancang khusus untuk tim bisnis & brand (jasa, produk lokal, klinik, hingga B2B) di Jakarta, Bandung, Semarang, Surabaya, Malang, dan seluruh Indonesia.",
       },
       {
         question: "Apakah tim langsung praktek saat sesi Google Meet?",
         answer:
-          "Ya. Setiap sesi bersifat hands-on dengan share screen, bedah akun & funnel bisnis Anda, setup prompt AI langsung, serta evaluasi eksekusi mingguan.",
+          "Ya. Setiap sesi bersifat hands-on dengan share screen, bedah akun dan funnel bisnis Anda, setup prompt AI dan produksi konten langsung, serta evaluasi eksekusi mingguan.",
       },
       {
         question: "Bagaimana cara mendaftar Online Mentoring?",
@@ -196,10 +203,10 @@ export const programs: Record<ProgramItem["key"], ProgramItem> = {
     slug: "offline-mentoring",
     path: "/services/offline-mentoring",
     name: "Offline Mentoring",
-    fullName: "Offline Mentoring Pelatihan AI Social Media Marketing",
-    serviceType: "AI Social Media Marketing Offline Mentoring",
+    fullName: "In-House Training & Offline Mentoring AI Social Media Marketing untuk Tim",
+    serviceType: "In-House AI Social Media Marketing Training Onsite",
     description:
-      "Workshop tatap muka intensif. Latih tim Anda menggunakan AI untuk produksi konten dan akuisisi leads agar bisnis & brand Anda dapat scale up dengan cepat.",
+      "Program In-House Training & workshop tatap muka 8x sesi di lokasi bisnis Anda untuk membangun sistem konten dengan AI: mulai dari audit funnel, Produksi Visual & Video dengan AI, SOP delegasi tim, hingga Pengantar Meta & TikTok Ads untuk Percepat Jangkauan.",
     price: 4500000,
     priceFormatted: "Rp4.500.000",
     priceDisplayNumber: "4.500.000",
@@ -208,78 +215,75 @@ export const programs: Record<ProgramItem["key"], ProgramItem> = {
     courseMode: "onsite",
     ogImage: "/images/og/og-offmen.png",
     youtubeDemoUrl: "https://youtu.be/KJNr8CpvZXo",
-    badge: "DONE-WITH-YOU",
+    badge: "IN-HOUSE TATAP MUKA",
     ctaLabel: "Cek Ketersediaan Jadwal",
     whatsappMessage:
-      "Halo RidleyLab, saya ingin konsultasi untuk program Offline Mentoring (Rp4.500.000 / tim). Apakah masih ada slot jadwal?",
+      "Halo RidleyLab, saya ingin konsultasi program In-House Offline Mentoring untuk tim kami (Rp4.500.000 / tim). Apakah masih ada slot jadwal?",
     features: [
-      "Kurikulum custom sesuai bisnis",
-      "8x tatap muka, implementasi langsung",
-      "SOP + AI system setup",
-      "Optimasi profil, bio & funnel CTA",
-      "Evaluasi eksekusi real",
+      "Privat 1 tim bisnis / perusahaan (8x tatap muka)",
+      "Audit bisnis, akun & strategi funnel WA",
+      "Custom prompt library & scripting harian",
+      "Produksi Visual & Video dengan AI",
+      "SOP delegasi tim & optimasi profil/CTA",
+      "Pengantar Meta & TikTok Ads untuk Percepat Jangkauan",
+      "Evaluasi eksekusi nyata di lapangan",
     ],
     faqs: [
       {
-        question: "Berapa harga offline mentoring?",
-        answer: `Program Offline Mentoring ${siteConfig.name} tersedia mulai dari Rp4.500.000 per tim.`,
+        question: "Berapa biaya program In-House Offline Mentoring?",
+        answer: `Program In-House Offline Mentoring ${siteConfig.name} tersedia mulai dari Rp4.500.000 per tim untuk 8x pertemuan tatap muka.`,
       },
       {
-        question: "Apa yang akan dibahas dalam offline mentoring?",
+        question: "Apa yang akan dibahas dalam 8 sesi Offline Mentoring?",
         answer:
-          "Materi mencakup strategi penggunaan AI untuk riset konten, pembuatan skrip, optimasi funnel konten, workflow tim, SOP operasional, dan strategi scale up bisnis & brand.",
+          "Sesi 1-2 audit bisnis dan strategi funnel TikTok/IG ke WhatsApp; Sesi 3-4 custom prompt library, scripting, dan Produksi Visual & Video dengan AI; Sesi 5-6 SOP delegasi tim, optimasi profil/CTA, dan Pengantar Meta & TikTok Ads untuk Percepat Jangkauan; Sesi 7-8 evaluasi data nyata dan optimasi scale up.",
       },
       {
-        question: "Apakah mentoring dilakukan secara tatap muka?",
+        question: "Apakah mentoring dilakukan secara tatap muka di kantor kami?",
         answer:
-          "Ya. Program dilakukan secara langsung agar proses diskusi, analisa, dan implementasi berjalan lebih efektif.",
+          "Ya. Mentor datang langsung ke kantor atau studio Anda agar diskusi, praktek produksi, dan setup SOP sesuai ritme kerja tim sehari-hari.",
       },
       {
-        question: "Siapa yang cocok mengikuti program ini?",
+        question: "Siapa yang cocok mengikuti program In-House Training ini?",
         answer:
-          "Program ini cocok untuk pemilik bisnis & brand, agency, personal brand, dan perusahaan yang ingin membangun sistem kerja yang lebih terstruktur.",
+          "Dirancang khusus untuk pemilik bisnis & brand, manajer marketing, HRD, dan tim konten internal perusahaan yang ingin punya mesin konten mandiri tanpa tergantung penuh pada owner atau agensi.",
       },
       {
-        question: "Apakah bisnis yang masih kecil bisa mengikuti mentoring?",
+        question: "Apakah ini berbeda dari Online Course Rp199.000?",
         answer:
-          "Bisa. Sistem yang baik sebaiknya dibangun sejak awal agar bisnis lebih siap bertumbuh di masa depan.",
+          "Sangat berbeda. Online Course Rp199.000 adalah materi video mandiri dasar untuk individu. Offline Mentoring adalah In-House Training privat untuk tim perusahaan lengkap dengan audit bisnis, Produksi Visual & Video dengan AI, Pengantar Meta & TikTok Ads untuk Percepat Jangkauan, penyusunan SOP custom, dan evaluasi hasil nyata.",
       },
       {
-        question: "Apakah tim saya bisa ikut dalam sesi mentoring?",
+        question: "Apakah bisnis yang timnya masih kecil bisa ikut?",
         answer:
-          "Ya. Tim dapat dilibatkan agar proses implementasi, transfer knowledge, dan penyusunan SOP berjalan lebih optimal.",
+          "Bisa. Sistem dan SOP yang rapi justru sebaiknya dibangun sejak tim masih 1-3 orang agar saat perusahaan bertumbuh, standar kerja sudah jelas.",
       },
       {
-        question: "Apakah mentoring hanya membahas konten?",
+        question: "Apakah owner dan seluruh tim konten bisa hadir bersama?",
         answer:
-          "Tidak. Selain sistem konten, program juga membahas workflow bisnis, SOP operasional, pembagian tugas, produktivitas tim, dan implementasi AI.",
+          "Ya. Owner dianjurkan hadir di sesi strategi awal dan evaluasi, sementara tim konten, editor, dan admin sosmed mengikuti penuh seluruh sesi praktek.",
       },
       {
-        question: "Apakah saya akan mendapatkan SOP bisnis?",
+        question: "Apakah materi hanya membahas konten organik?",
         answer:
-          "Ya. Penyusunan SOP merupakan salah satu fokus utama agar aktivitas operasional dapat berjalan lebih konsisten.",
+          "Fokus utamanya adalah sistem konten organik TikTok & Instagram yang menghasilkan leads, dilengkapi Produksi Visual & Video dengan AI, SOP delegasi tim, serta Pengantar Meta & TikTok Ads untuk Percepat Jangkauan konten terbaik.",
       },
       {
-        question: "Apakah mentoring membahas penggunaan AI?",
+        question: "Apakah perusahaan kami akan mendapatkan dokumen SOP?",
         answer:
-          "Ya. Program mencakup implementasi AI untuk membantu efisiensi produksi konten, dokumentasi, workflow, dan proses operasional lainnya.",
+          "Ya. Penyusunan SOP produksi, delegasi tugas, dan template prompt khusus brand Anda adalah output wajib dari program ini.",
       },
       {
-        question: "Berapa lama proses mentoring berlangsung?",
+        question: "Berapa lama seluruh rangkaian 8x sesi berlangsung?",
         answer:
-          "Program mencakup 8x sesi tatap muka dengan durasi dan jadwal yang disesuaikan kebutuhan ruang lingkup implementasi bisnis Anda.",
+          "Umumnya berjalan 4 hingga 8 minggu (1-2 sesi per minggu) agar tim sempat mempraktekkan materi dan membawa data nyata ke sesi evaluasi berikutnya.",
       },
       {
-        question: "Apakah ada evaluasi setelah implementasi?",
-        answer:
-          "Ya. Evaluasi dilakukan untuk membantu memastikan sistem yang dibangun dapat diterapkan dan berjalan dengan baik.",
+        question: "Apakah tersedia untuk perusahaan di luar Yogyakarta?",
+        answer: `Ya. Untuk luar Yogyakarta tersedia opsi Online Mentoring via Google Meet (Rp4.000.000/tim) maupun In-House Offline Mentoring dengan kesepakatan akomodasi. Hubungi ${siteConfig.name} untuk diskusi jadwal dan lokasi.`,
       },
       {
-        question: "Apakah mentoring tersedia untuk luar Yogyakarta?",
-        answer: `Ya. Untuk luar Yogyakarta tersedia opsi Online Mentoring via Google Meet (Rp4.000.000/tim) maupun in-house offline mentoring. Hubungi ${siteConfig.name} untuk mendiskusikan kebutuhan dan lokasi pelaksanaan.`,
-      },
-      {
-        question: "Bagaimana cara mendaftar offline mentoring?",
+        question: "Bagaimana cara mendaftar Offline Mentoring?",
         answer: `Pendaftaran dapat dilakukan melalui WhatsApp ${siteConfig.name} di ${siteConfig.contact.phoneLocal} untuk konsultasi awal dan penjadwalan sesi.`,
       },
     ],
@@ -523,20 +527,32 @@ export const programComparisonRows: ProgramComparisonRow[] = [
     offlineMentoring: "Rp4.500.000 / tim",
   },
   {
+    aspect: "Target Peserta",
+    onlineCourse: "Perorangan / pemula belajar mandiri",
+    onlineMentoring: "Privat 1 tim bisnis / karyawan perusahaan",
+    offlineMentoring: "Privat 1 tim bisnis / karyawan perusahaan",
+  },
+  {
     aspect: "Format Pelaksanaan",
-    onlineCourse: "Video on-demand mandiri",
-    onlineMentoring: "8x sesi live via Google Meet",
-    offlineMentoring: "8x sesi tatap muka di lokasi",
+    onlineCourse: "Video on-demand mandiri (tanpa mentoring)",
+    onlineMentoring: "8x sesi live Google Meet + rekaman",
+    offlineMentoring: "8x sesi in-house tatap muka di lokasi",
   },
   {
     aspect: "Kurikulum & SOP",
-    onlineCourse: "Kurikulum & SOP standar",
-    onlineMentoring: "Custom disesuaikan bisnis Anda",
-    offlineMentoring: "Custom disesuaikan bisnis Anda",
+    onlineCourse: "Materi & prompt dasar standar",
+    onlineMentoring: "Custom Prompt Library & SOP delegasi tim",
+    offlineMentoring: "Custom Prompt Library & SOP delegasi tim",
+  },
+  {
+    aspect: "Visual/Video AI & Pengantar Ads",
+    onlineCourse: "Tidak termasuk (fokus fondasi dasar)",
+    onlineMentoring: "Termasuk: Produksi Visual & Video dengan AI + Pengantar Meta & TikTok Ads",
+    offlineMentoring: "Termasuk: Produksi Visual & Video dengan AI + Pengantar Meta & TikTok Ads",
   },
   {
     aspect: "Audit Akun & Evaluasi Konten",
-    onlineCourse: "Panduan audit mandiri di modul",
+    onlineCourse: "Tidak termasuk audit akun / pendampingan",
     onlineMentoring: "Audit akun & bedah performa langsung",
     offlineMentoring: "Audit akun & bedah performa langsung",
   },

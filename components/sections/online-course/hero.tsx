@@ -9,10 +9,10 @@ import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 
 const previewModules = [
-  { num: "01", title: "Fondasi Funnel TikTok & Instagram Jasa", meta: "Video · 18m" },
-  { num: "02", title: "Riset Angle & Hook Kompetitor Pakai AI", meta: "Video + Prompt" },
-  { num: "03", title: "Scripting Video Pendek 30–60 Detik", meta: "Template Siap Pakai" },
-  { num: "04", title: "SOP Produksi Tim & Funnel CTA", meta: "Dokumen SOP" },
+  { num: "01", title: "Fondasi Funnel TikTok & Instagram Dasar", meta: "Video · 18m" },
+  { num: "02", title: "Riset Angle & Hook Kompetitor dengan AI", meta: "Video + Prompt" },
+  { num: "03", title: "Scripting Video Pendek 30-60 Detik", meta: "Template Dasar" },
+  { num: "04", title: "Checklist Profil & Alur Konten Mandiri", meta: "Checklist Dasar" },
 ];
 
 export default function CourseHero() {
@@ -35,13 +35,14 @@ export default function CourseHero() {
           {/* LEFT CONTENT */}
           <div className="min-w-0 lg:col-span-6">
             <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-zinc-950 dark:text-zinc-50 mb-6">
-              Online Course AI Social Media Marketing untuk TikTok &amp; Instagram.
+              Online Course Dasar AI Social Media Marketing untuk Belajar Mandiri.
             </h1>
 
             <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-xl mb-8">
-              Belajar mandiri cara memakai AI untuk riset pasar, menulis skrip
-              konten, dan membangun alur konversi yang rapi, lengkap dengan
-              template prompt dan SOP dasar tim konten. Investasi{" "}
+              Kelas video mandiri untuk perorangan dan pemula: memahami fondasi
+              riset ide, penulisan skrip dasar dengan AI, dan checklist profil
+              TikTok &amp; Instagram (tanpa pendampingan maupun audit bisnis).
+              Investasi{" "}
               <span className="font-semibold text-zinc-950 dark:text-zinc-100">
                 {program.priceFormatted}
                 {program.priceUnit ? ` (${program.priceUnit})` : ""}
@@ -55,7 +56,7 @@ export default function CourseHero() {
                 <span>{program.ctaLabel}</span>
               </ButtonLink>
               <ButtonLink href="/services/online-mentoring" variant="outline" size="lg">
-                Butuh Bimbingan Tim Live?
+                Punya Tim? Cek In-House Mentoring
               </ButtonLink>
             </div>
 

@@ -6,27 +6,27 @@ import { Card } from "@/components/ui/card";
 const modules = [
   {
     icon: Search,
-    title: "Riset Konten dengan AI",
+    title: "Riset Ide Konten dengan AI",
     description:
-      "Membaca kebutuhan market bisnis & brand dan memetakan ide konten relevan secara presisi menggunakan AI.",
+      "Dasar membaca kebutuhan audiens dan memetakan ide topik video pendek secara praktis menggunakan AI.",
   },
   {
     icon: Workflow,
-    title: "Workflow Berbasis AI",
+    title: "Struktur Skrip Video Pendek",
     description:
-      "Mempercepat brainstorming, penulisan skrip hook–isi–CTA, hingga jadwal produksi agar kerja tim efisien.",
+      "Pola dasar penulisan hook, isi, dan ajakan bertindak (CTA) untuk konten TikTok dan Instagram.",
   },
   {
     icon: FileCheck2,
-    title: "SOP AI & Delegasi Tim",
+    title: "Template Prompt Dasar",
     description:
-      "Panduan praktis menyerahkan alur produksi konten ke staf dengan instruksi yang jelas dan mudah diulang.",
+      "Kumpulan contoh prompt awal untuk membantu Anda berlatih membuat draf ide dan skrip sendiri.",
   },
   {
     icon: Target,
-    title: "Optimasi Profil & Funnel CTA",
+    title: "Checklist Profil & CTA Mandiri",
     description:
-      "Menata bio, penawaran, dan pola CTA di setiap video agar audiens lebih yakin untuk menghubungi bisnis Anda.",
+      "Panduan mandiri merapikan bio, highlight, dan arah kontak tanpa sesi audit langsung dari mentor.",
   },
 ];
 
@@ -36,11 +36,13 @@ export default function CourseWhatYouGet() {
       <Container size="xl">
         <div className="text-center max-w-3xl mx-auto mb-14">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 mb-4 leading-tight">
-            Semua yang Dibutuhkan untuk Membangun Tim Marketing Berbasis AI
+            Fondasi Belajar Mandiri Konten AI untuk Perorangan &amp; Pemula
           </h2>
           <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
-            Bukan cuma teori konten, tapi panduan operasional yang
-            membuat bisnis bergerak lebih cepat dan rapi.
+            Cocok bagi Anda yang ingin mengenal dasarnya dulu dengan biaya
+            ringan. Untuk pelatihan tim perusahaan, audit akun, Produksi Visual
+            &amp; Video dengan AI, dan Pengantar Ads, pilih program In-House
+            Mentoring.
           </p>
         </div>
 

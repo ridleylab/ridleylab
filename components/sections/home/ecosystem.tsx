@@ -52,7 +52,7 @@ const PHASES: GrowthPhase[] = [
     problem:
       "Tim konten sering buntu ide, produksi video pendek lambat, dan penjualan dari Instagram/TikTok masih bergantung ke owner.",
     solution:
-      "Mulai dari Online Course atau Mentoring 8x sesi untuk membangun workflow riset AI, skrip hook 30-60 detik, SOP tim, dan funnel chat WhatsApp.",
+      "Mulai dari Online Course dasar (perorangan) atau In-House Mentoring 8x sesi untuk tim: mencakup custom prompt library, Produksi Visual & Video dengan AI, SOP delegasi, dan Pengantar Meta & TikTok Ads untuk Percepat Jangkauan.",
     nextStep:
       "Begitu traffic sosmed stabil dan tim konten jalan mandiri, naik ke Fase 02 (Website SEO & GEO) agar buyer yang aktif mencari di Google & AI Search juga menemukan brand Anda.",
     href: "/services",
@@ -110,14 +110,14 @@ function ContentEngineVisual() {
     },
     {
       num: "02",
-      title: "Skrip Video 30-60 Detik",
-      meta: "Hook Masalah-Solusi + CTA Jelas",
+      title: "Skrip, Visual & Video dengan AI",
+      meta: "Hook Masalah-Solusi + Produksi Cepat",
       tag: "TikTok & IG Reels",
     },
     {
       num: "03",
-      title: "SOP Tim & Funnel WhatsApp",
-      meta: "Batch Kalender Konten Mingguan",
+      title: "SOP Tim & Pengantar Meta/TikTok Ads",
+      meta: "Delegasi Harian + Percepat Jangkauan",
       tag: "Leads Terukur",
     },
   ];

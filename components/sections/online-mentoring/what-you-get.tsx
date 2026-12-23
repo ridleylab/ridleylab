@@ -16,39 +16,39 @@ import { Card } from "@/components/ui/card";
 const deliverables = [
   {
     icon: Video,
-    title: "8x Sesi Live Eksklusif",
+    title: "8x Sesi In-House Live",
     description:
-      "Pertemuan privat khusus untuk satu tim bisnis Anda bersama mentor via Google Meet.",
+      "Pertemuan privat khusus untuk satu tim perusahaan Anda bersama mentor via Google Meet, lengkap dengan rekaman sesi.",
   },
   {
     icon: Laptop,
-    title: "Share Screen Praktek Langsung",
+    title: "Produksi Visual & Video dengan AI",
     description:
-      "Kami memandu langkah demi langkah cara menjalankan tools AI langsung dari laptop tim Anda.",
+      "Praktek langsung lewat share screen untuk membangun alur produksi visual dan video pendek dengan AI dari laptop tim Anda.",
   },
   {
     icon: Workflow,
-    title: "SOP Produksi & Delegasi",
+    title: "SOP Delegasi & Prompt Library",
     description:
-      "Dokumen alur kerja harian yang menghubungkan riset, penulisan skrip, produksi, hingga upload.",
+      "Dokumen alur kerja harian dari riset hingga upload serta kumpulan prompt khusus sesuai gaya bahasa brand Anda.",
   },
   {
     icon: Sparkles,
-    title: "Custom Prompt Library",
+    title: "Pengantar Meta & TikTok Ads untuk Percepat Jangkauan",
     description:
-      "Kumpulan prompt AI yang sudah disesuaikan dengan gaya bahasa dan penawaran bisnis & brand Anda.",
+      "Dasar praktis memanfaatkan iklan berbayar untuk mendorong konten organik potensial menjangkau lebih banyak calon klien.",
   },
   {
     icon: MessageSquare,
     title: "Optimasi Profil & Funnel CTA",
     description:
-      "Penataan bio, highlight, pinned video, serta struktur CTA konten agar audiens terdorong mengirim inquiry.",
+      "Penataan bio, highlight, pinned video, serta struktur CTA konten agar audiens terdorong mengirim inquiry ke WhatsApp.",
   },
   {
     icon: LineChart,
     title: "Audit Data & Evaluasi",
     description:
-      "Pembacaan metrik konten dan chat mingguan untuk terus menyempurnakan angle konten yang menang.",
+      "Pembacaan metrik konten dan chat mingguan untuk terus menyempurnakan angle konten yang menghasilkan leads.",
   },
 ];
 

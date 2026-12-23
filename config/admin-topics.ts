@@ -2,6 +2,30 @@ import type { TopicCategoryGroup } from "@/components/admin/topics-explorer";
 
 export const topicCategories: TopicCategoryGroup[] = [
   {
+    name: "In-House Training AI Perusahaan",
+    defaultCta: "offlineMentoring",
+    topics: [
+      "Berapa Biaya In-House Training AI untuk Karyawan & Tim Marketing di 2027?",
+      "Perbandingan Melatih Tim Konten Internal dengan AI vs Memakai Jasa Agensi Bulanan",
+      "Checklist HRD & Owner Memilih Vendor In-House Training AI yang Fokus ke Hasil Kerja",
+      "Cara Menyusun Kurikulum Pelatihan AI Khusus Tim Konten & Social Media Perusahaan",
+      "Kenapa Video Course Murah Jarang Diterapkan Tim Tanpa Pendampingan Live?",
+      "Panduan Produksi Visual & Video dengan AI agar Output Tim Konten 3x Lebih Cepat",
+      "Mengubah Prompt Umum Menjadi Custom Prompt Library Sesuai Karakter Brand Perusahaan",
+      "Cara Menghitung ROI In-House Training AI untuk Divisi Marketing & Sales",
+      "Online Mentoring Google Meet vs Offline In-House Workshop: Mana yang Paling Efektif?",
+      "Strategi Menyiapkan SOP Delegasi Tim Konten agar Owner Tidak Ikut Pusing Setiap Hari",
+      "Pengantar Meta & TikTok Ads untuk Percepat Jangkauan Konten Organik Bisnis",
+      "Kapan Konten Organik Perusahaan Layak Didorong dengan Meta atau TikTok Ads?",
+      "Kesalahan Umum Perusahaan Saat Mengadopsi AI di Tim Marketing (dan Cara Mencegahnya)",
+      "Pelatihan AI untuk Tim Konten Perusahaan Kontraktor, Properti, & Interior",
+      "Pelatihan AI untuk Tim Marketing Konveksi, Manufaktur, & Vendor B2B",
+      "Pelatihan AI untuk Tim Klinik Kecantikan, Kesehatan, & Bisnis Jasa",
+      "Cara Mengukur Produktivitas Staf Konten Sebelum dan Sesudah Training AI 8 Sesi",
+      "Roadmap Transformasi AI untuk Perusahaan: Mulai dari Tim Konten, Website, hingga Custom App",
+    ],
+  },
+  {
     name: "AI Implementation",
     topics: [
       "Cara Menggunakan ChatGPT untuk Menulis Script Video Pendek",
@@ -149,6 +173,11 @@ export const topicCategories: TopicCategoryGroup[] = [
       "Jasa AI SEO vs SEO Tradisional: Perbedaan Pendekatan untuk Website Bisnis Modern",
       "Cara Menyusun Struktur Jawaban & FAQ Schema Agar Terbaca Mesin AI Search",
       "Audit Kesiapan Entitas Brand agar Direkomendasikan oleh AI Assistant di 2026",
+      "Estimasi Biaya Pembuatan Website SEO, GEO & AI-CMS untuk Perusahaan di Indonesia",
+      "Perbandingan Website WordPress vs Next.js AI-CMS untuk Kecepatan & SEO Jangka Panjang",
+      "Cara Memilih Jasa Website SEO & GEO yang Transparan dan Aman untuk Domain Bisnis",
+      "Berapa Lama Website Bisnis Baru Mulai Muncul di Google Search & AI Overviews?",
+      "Checklist Audit Website Perusahaan Sebelum Memesan Redesign SEO & AI-CMS",
     ],
   },
   {
@@ -170,6 +199,11 @@ export const topicCategories: TopicCategoryGroup[] = [
       "Kapan Bisnis Jasa & Retail Membutuhkan Portal Pelanggan dan Notifikasi WhatsApp Otomatis?",
       "Mengapa Maintenance Bulanan Aplikasi Web Penting Setelah Sistem Selesai Dibangun",
       "Checklist Persiapan SOP Bisnis Sebelum Memesan Jasa Pembuatan Custom Web App",
+      "Estimasi Biaya Pembuatan Custom Web App & Aplikasi Internal Perusahaan di 2027",
+      "Paket Terima Beres (Siap Pakai) vs Full Custom Development: Mana yang Lebih Hemat?",
+      "Cara Memilih Vendor Jasa Pembuatan Aplikasi Bisnis & ERP yang Aman untuk Jangka Panjang",
+      "Studi Kasus: Menyatukan Sales, CRM, WhatsApp Cloud API, HRD, & Finance dalam Satu Aplikasi",
+      "Berapa Lama Waktu Pembuatan Aplikasi Web & Mobile Custom Secara Bertahap?",
     ],
   },
 ];

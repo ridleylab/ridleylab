@@ -23,10 +23,10 @@ export const locations: LocationItem[] = [
     region: "Daerah Istimewa Yogyakarta",
     title: "Pelatihan AI Social Media Marketing Yogyakarta",
     metaDescription:
-      "Pelatihan AI Social Media Marketing & Offline Mentoring langsung di Yogyakarta untuk bisnis & brand (jasa, produk lokal, klinik, hingga B2B) bersama RidleyLab.",
+      "In-House Training & Pelatihan AI Social Media Marketing langsung di Yogyakarta untuk tim bisnis & perusahaan: Produksi Visual & Video dengan AI, SOP tim, dan Pengantar Meta & TikTok Ads.",
     heroHeadline: "Pelatihan AI Social Media Marketing Bisnis & Brand di Yogyakarta",
     heroSubheadline:
-      "Pendampingan tatap muka langsung dari basecamp RidleyLab di Sleman, DIY. Bangun sistem konten AI dan funnel konten penarik leads bersama tim Anda tanpa biaya akomodasi.",
+      "In-House Training tatap muka langsung dari basecamp RidleyLab di Sleman, DIY. Latih tim Anda membangun SOP konten, Produksi Visual & Video dengan AI, hingga Pengantar Meta & TikTok Ads untuk Percepat Jangkauan.",
     localContext:
       "Ekosistem bisnis & brand di Yogyakarta (mulai dari jasa bangun rumah/interior, klinik kecantikan, hospitality, hingga brand produk lokal) punya persaingan konten organik yang makin ketat sementara biaya SDM kreatif terus naik. Tim kecil di Jogja membutuhkan workflow AI yang ringan tapi konsisten mengubah views menjadi chat WhatsApp.",
     targetIndustries: [
@@ -68,10 +68,10 @@ export const locations: LocationItem[] = [
     region: "DKI Jakarta & Jabodetabek",
     title: "Pelatihan AI Social Media Marketing Jakarta",
     metaDescription:
-      "Pelatihan AI Social Media Marketing untuk bisnis & brand (jasa, konveksi, retail, dan B2B) di Jakarta via Online Mentoring Google Meet atau In-House Workshop RidleyLab.",
+      "In-House Training & Pelatihan AI untuk tim bisnis & perusahaan di Jakarta via Online Mentoring Google Meet atau Workshop Tatap Muka: Produksi Visual & Video dengan AI dan Pengantar Meta & TikTok Ads.",
     heroHeadline: "Pelatihan AI Social Media Marketing Bisnis & Brand di Jakarta",
     heroSubheadline:
-      "Tingkatkan output konten dan kecepatan respon tim tanpa menambah headcount mahal di Jakarta, tersedia lewat Online Mentoring via Google Meet maupun In-House Workshop.",
+      "In-House Training untuk tim perusahaan di Jakarta tanpa menambah headcount mahal. Tersedia via Online Mentoring Google Meet atau tatap muka di kantor, termasuk Produksi Visual & Video dengan AI serta Pengantar Meta & TikTok Ads.",
     localContext:
       "Bisnis & brand di Jakarta dan Jabodetabek menghadapi biaya iklan berbayar (Ads) yang tinggi serta ekspektasi respon calon klien B2B maupun B2C yang sangat cepat. Mengandalkan produksi konten serba manual membuat tim agency, brand lokal, konveksi, hingga jasa profesional tertinggal dari kompetitor yang sudah mengintegrasikan AI ke pipeline harian.",
     targetIndustries: [
@@ -93,7 +93,7 @@ export const locations: LocationItem[] = [
       {
         question: "Apakah Online Mentoring efektif untuk tim konveksi atau B2B Jakarta?",
         answer:
-          "Sangat efektif. Seluruh 8 bab materi, mulai dari riset angle, prompt scripting, SOP produksi, hingga optimasi profil & funnel CTA konten, dipraktekkan langsung lewat share screen dan evaluasi mingguan.",
+          "Sangat efektif. Seluruh 8 sesi materi, mulai dari audit funnel, custom prompt library, Produksi Visual & Video dengan AI, SOP delegasi, hingga Pengantar Meta & TikTok Ads untuk Percepat Jangkauan, dipraktekkan langsung lewat share screen.",
       },
       {
         question: "Apakah sudah ada portofolio klien dari Jakarta?",
@@ -113,10 +113,10 @@ export const locations: LocationItem[] = [
     region: "Jawa Barat",
     title: "Pelatihan AI Social Media Marketing Bandung",
     metaDescription:
-      "Pelatihan AI Social Media Marketing untuk brand kreatif, fashion, F&B, dan bisnis jasa di Bandung bersama RidleyLab via Google Meet & In-House.",
+      "In-House Training & Pelatihan AI untuk tim brand kreatif, fashion, dan bisnis jasa di Bandung: Produksi Visual & Video dengan AI, SOP tim, dan Pengantar Meta & TikTok Ads.",
     heroHeadline: "Pelatihan AI Social Media Marketing Bisnis & Brand di Bandung",
     heroSubheadline:
-      "Percepat riset visual, skrip video pendek, dan SOP produksi serta distribusi konten agar bisnis & brand kreatif Bandung tetap unggul di tengah ketatnya persaingan konten.",
+      "In-House Training bagi tim kreatif di Bandung untuk mempercepat riset, skrip, dan Produksi Visual & Video dengan AI, lengkap dengan SOP tim serta Pengantar Meta & TikTok Ads untuk Percepat Jangkauan.",
     localContext:
       "Bandung dikenal sebagai kota kreatif dengan standar selera visual dan storytelling yang tinggi, mulai dari brand fashion, studio jasa kreatif, wedding/event, hingga kuliner. Tantangan terbesar pelaku usaha Bandung bukan kurang ide, melainkan konsistensi produksi di berbagai platform tanpa membuat tim kreatif kelelahan (burnout).",
     targetIndustries: [
@@ -148,7 +148,7 @@ export const locations: LocationItem[] = [
       {
         question: "Bisakah mulai dari Online Course dulu sebelum mentoring tim Bandung?",
         answer:
-          "Tentu. Anda atau tim dapat mempelajari fondasinya lebih dulu melalui Online Course Rp199.000 sebelum naik ke sesi mentoring intensif 8 pertemuan.",
+          "Boleh jika untuk belajar mandiri dasar perorangan (Rp199.000, tanpa audit akun atau pendampingan). Untuk langsung melatih tim internal beserta Produksi Visual & Video dengan AI dan SOP custom, pilih In-House Mentoring 8x sesi.",
       },
     ],
   },
@@ -158,10 +158,10 @@ export const locations: LocationItem[] = [
     region: "Jawa Tengah",
     title: "Pelatihan AI Social Media Marketing Semarang",
     metaDescription:
-      "Pelatihan AI Social Media Marketing & penyusunan SOP tim konten untuk bisnis & brand (jasa, properti, retail, dan distributor) di Semarang bersama RidleyLab.",
+      "In-House Training & Pelatihan AI untuk tim bisnis & perusahaan di Semarang: Produksi Visual & Video dengan AI, SOP delegasi konten, dan Pengantar Meta & TikTok Ads.",
     heroHeadline: "Pelatihan AI Social Media Marketing Bisnis & Brand di Semarang",
     heroSubheadline:
-      "Bangun sistem akuisisi organik yang rapi dari Semarang tanpa bergantung pada owner, lewat pendampingan langsung via Google Meet atau workshop tatap muka.",
+      "In-House Training untuk membangun sistem konten mandiri di Semarang tanpa bergantung pada owner: mencakup SOP tim, Produksi Visual & Video dengan AI, serta Pengantar Meta & TikTok Ads untuk Percepat Jangkauan.",
     localContext:
       "Sebagai pusat perdagangan dan jasa di Jawa Tengah, banyak bisnis di Semarang (seperti jasa logistik, properti, kontraktor, dan layanan kesehatan) masih mengandalkan referensi mulut ke mulut atau bergantung pada keputusan teknis owner. Dengan SOP konten dan AI workflow yang tepat, tim internal bisa menjalankan mesin leads harian secara mandiri.",
     targetIndustries: [
@@ -188,7 +188,7 @@ export const locations: LocationItem[] = [
       {
         question: "Apakah materi hanya seputar bikin video TikTok?",
         answer:
-          "Tidak. Fokusnya adalah keseluruhan alur akuisisi bisnis & brand: riset topik bernilai komersial, produksi konten TikTok/IG yang terarah, hingga optimasi profil, bio, dan struktur CTA penarik leads.",
+          "Tidak. Fokusnya adalah keseluruhan sistem konten perusahaan: riset topik bernilai komersial, Produksi Visual & Video dengan AI, SOP delegasi tim, optimasi funnel WA, hingga Pengantar Meta & TikTok Ads untuk Percepat Jangkauan.",
       },
       {
         question: "Berapa lama seluruh rangkaian 8x sesi diselesaikan?",
@@ -203,10 +203,10 @@ export const locations: LocationItem[] = [
     region: "Jawa Timur",
     title: "Pelatihan AI Social Media Marketing Surabaya",
     metaDescription:
-      "Pelatihan AI Social Media Marketing untuk bisnis & brand (jasa B2B, klinik, manufaktur, retail) di Surabaya bersama RidleyLab.",
+      "In-House Training & Pelatihan AI untuk tim perusahaan B2B, klinik, dan manufaktur di Surabaya: Produksi Visual & Video dengan AI, SOP tim, dan Pengantar Meta & TikTok Ads.",
     heroHeadline: "Pelatihan AI Social Media Marketing Bisnis & Brand di Surabaya",
     heroSubheadline:
-      "Skalakan kapasitas tim marketing bisnis & brand Anda di Surabaya dengan SOP berbasis AI dan sistem konversi yang terukur lewat 8x sesi intensif.",
+      "In-House Training 8x sesi untuk tim marketing di Surabaya dengan SOP berbasis AI, Produksi Visual & Video dengan AI, serta Pengantar Meta & TikTok Ads untuk Percepat Jangkauan.",
     localContext:
       "Pasar bisnis di Surabaya dan Jawa Timur bagian timur sangat berorientasi pada kecepatan eksekusi, angka ROI, dan skalabilitas operasional. Perusahaan jasa teknis, klinik, distributor, hingga jasa korporat di Surabaya memerlukan sistem konten yang tidak hanya mengejar viral, tapi menghasilkan pipeline inquiry yang terukur setiap minggu.",
     targetIndustries: [
@@ -248,10 +248,10 @@ export const locations: LocationItem[] = [
     region: "Jawa Timur",
     title: "Pelatihan AI Social Media Marketing Malang",
     metaDescription:
-      "Pelatihan AI Social Media Marketing untuk bisnis lokal, brand produk, hospitality, dan edukasi di Malang via Online Mentoring & Course RidleyLab.",
+      "In-House Training & Pelatihan AI untuk tim bisnis lokal, brand produk, dan hospitality di Malang: Produksi Visual & Video dengan AI, SOP tim, dan Pengantar Meta & TikTok Ads.",
     heroHeadline: "Pelatihan AI Social Media Marketing Bisnis & Brand di Malang",
     heroSubheadline:
-      "Optimalkan tim kecil di Malang agar mampu memproduksi konten konsisten dan membangun funnel konten penarik leads lebih rapi dengan bantuan AI.",
+      "In-House Training untuk tim ramping di Malang agar mampu memproduksi konten konsisten dengan Produksi Visual & Video dengan AI, SOP kerja, dan Pengantar Meta & TikTok Ads untuk Percepat Jangkauan.",
     localContext:
       "Di Malang dan Batu, pertumbuhan sektor edukasi, villa/hospitality, klinik, brand produk lokal, serta berbagai bisnis jasa bergerak cepat dengan komposisi tim yang umumnya masih ramping. Dengan melatih tim kecil memakai AI untuk riset, penulisan skrip, dan kalender distribusi konten, bisnis di Malang bisa bersaing setara dengan tim agensi besar.",
     targetIndustries: [
@@ -278,7 +278,7 @@ export const locations: LocationItem[] = [
       {
         question: "Apakah materi Online Mentoring Malang sama dengan Offline Mentoring Jogja?",
         answer:
-          "Ya, 100% sama dalam kedalaman bab, praktek langsung, penyusunan SOP, dan evaluasi. Bedanya hanya format pertemuannya dilaksanakan secara live lewat Google Meet.",
+          "Ya, 100% sama: 8 sesi lengkap mencakup audit funnel, custom prompt library, Produksi Visual & Video dengan AI, SOP delegasi, hingga Pengantar Meta & TikTok Ads untuk Percepat Jangkauan via Google Meet.",
       },
       {
         question: "Bagaimana cara konsultasi sebelum memilih program di Malang?",

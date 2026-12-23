@@ -9,13 +9,13 @@ const PILLARS = [
   {
     number: "01",
     icon: Sparkles,
-    title: "Pelatihan AI Social Media Marketing",
+    title: "In-House Training & Pelatihan AI Sosmed",
     subtitle:
-      "Bekali tim internal Anda riset konten, skrip TikTok/Reels & Instagram, serta funnel konversi berbasis AI agar produksi konten berjalan tanpa tergantung owner.",
+      "Latih tim internal perusahaan membangun sistem konten TikTok & Instagram: mulai dari riset, skrip, Produksi Visual & Video dengan AI, SOP delegasi, hingga Pengantar Meta & TikTok Ads untuk Percepat Jangkauan.",
     href: "/services",
     ctaLabel: "Bandingkan 3 Format",
     priceLabel: `${programs.onlineCourse.priceFormatted} - ${programs.offlineMentoring.priceFormatted}/tim`,
-    chips: ["Online Course", "Google Meet 8x", "Tatap Muka 8x", "SOP & Funnel"],
+    chips: ["Online Course", "In-House 8x", "Visual & Video AI", "Pengantar Ads"],
     motif: "wave" as const,
   },
   {

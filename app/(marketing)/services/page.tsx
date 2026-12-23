@@ -18,9 +18,9 @@ import CustomAppBanner from "@/components/sections/shared/custom-app-banner";
 
 export const metadata: Metadata = buildMetadata({
   title:
-    "Layanan Pelatihan AI Marketing, Website SEO & GEO, dan Custom App",
+    "Layanan In-House Training AI, Website SEO & GEO, dan Custom App",
   description:
-    "Eksplorasi 3 layanan utama RidleyLab untuk Bisnis & Brand: Pelatihan AI Social Media Marketing (Online Course Rp199rb, Online & Offline Mentoring), Website SEO & GEO AI-CMS, serta Custom Web & Mobile App.",
+    "Eksplorasi 3 layanan utama RidleyLab untuk Bisnis & Brand: Online Course Dasar Rp199rb, In-House Training AI Tim (Online & Offline Mentoring 8x sesi), Website SEO & GEO AI-CMS, serta Custom Web & Mobile App.",
   path: "/services",
   image: "/og/services",
 });
@@ -57,9 +57,10 @@ export default function ServicesHubPage() {
             </h1>
             <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed">
               Pilih titik mulai paling relevan untuk bisnis jasa, brand produk
-              lokal, hingga B2B Anda: mulai dari pelatihan tim konten AI di
-              Instagram &amp; TikTok, pembangunan Website SEO &amp; GEO AI-CMS,
-              hingga pengembangan Custom Web &amp; Mobile App sesuai SOP tim.
+              lokal, hingga B2B Anda: mulai dari In-House Training AI tim konten
+              (termasuk Produksi Visual &amp; Video dengan AI dan Pengantar Meta
+              &amp; TikTok Ads), Website SEO &amp; GEO AI-CMS, hingga Custom Web
+              &amp; Mobile App sesuai SOP perusahaan.
             </p>
           </div>
         </Container>
@@ -178,9 +179,10 @@ export default function ServicesHubPage() {
               Perbandingan Detail Program
             </h2>
             <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400">
-              Materi inti Online Mentoring dan Offline Mentoring sama persis.
-              Perbedaannya hanya pada format pertemuan, apakah via Google Meet
-              atau tatap muka langsung di lokasi.
+              Online Course dirancang untuk belajar mandiri dasar. Sementara
+              Online &amp; Offline Mentoring adalah program In-House Training
+              privat tim dengan 8 sesi yang sama persis (beda medium Google Meet
+              vs tatap muka di lokasi).
             </p>
           </div>
 
@@ -237,15 +239,15 @@ export default function ServicesHubPage() {
           <div className="grid md:grid-cols-3 gap-5 mb-14">
             <Card variant="default" padding="lg">
               <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2">
-                Solo / Pemilik Awal
+                Solo / Pemula Belajar Mandiri
               </p>
               <h3 className="text-lg font-semibold text-zinc-950 dark:text-zinc-50 mb-2">
                 Pilih Online Course
               </h3>
               <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-4">
-                Cocok jika Anda ingin memahami fondasi riset konten AI, struktur
-                skrip, dan funnel TikTok–Instagram secara mandiri dengan biaya
-                ringan.
+                Cocok bagi individu atau pemula yang ingin memahami fondasi
+                riset konten AI dan struktur skrip dasar lewat rekaman video
+                mandiri (tanpa pendampingan maupun audit akun).
               </p>
               <Link
                 href={programs.onlineCourse.path}
@@ -258,15 +260,15 @@ export default function ServicesHubPage() {
 
             <Card variant="default" padding="lg">
               <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2">
-                Tim Bisnis Luar Yogyakarta
+                In-House Remote Tim Luar Kota
               </p>
               <h3 className="text-lg font-semibold text-zinc-950 dark:text-zinc-50 mb-2">
                 Pilih Online Mentoring
               </h3>
               <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-4">
-                Cocok untuk tim di Jakarta, Bandung, Semarang, Surabaya, Malang,
-                atau kota lain yang ingin 8x bimbingan live Google Meet tanpa
-                biaya transport.
+                Cocok untuk tim perusahaan di Jakarta, Bandung, Semarang,
+                Surabaya, Malang, atau kota lain yang ingin 8x In-House Training
+                live Google Meet tanpa biaya transport.
               </p>
               <Link
                 href={programs.onlineMentoring.path}
@@ -279,15 +281,15 @@ export default function ServicesHubPage() {
 
             <Card variant="default" padding="lg">
               <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2">
-                Yogyakarta &amp; In-House
+                In-House Tatap Muka / Perusahaan
               </p>
               <h3 className="text-lg font-semibold text-zinc-950 dark:text-zinc-50 mb-2">
                 Pilih Offline Mentoring
               </h3>
               <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-4">
-                Cocok untuk tim yang membutuhkan mentor hadir langsung di kantor
-                atau studio guna praktek produksi, setup SOP, dan audit akun
-                secara langsung.
+                Cocok untuk tim perusahaan yang membutuhkan mentor hadir
+                langsung di kantor untuk praktek Produksi Visual &amp; Video
+                dengan AI, SOP tim, dan Pengantar Meta &amp; TikTok Ads.
               </p>
               <Link
                 href={programs.offlineMentoring.path}

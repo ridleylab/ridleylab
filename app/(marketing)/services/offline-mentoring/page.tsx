@@ -22,9 +22,9 @@ const program = programs.offlineMentoring;
 export const revalidate = 60;
 
 export const metadata = buildMetadata({
-  title: "Offline Mentoring Pelatihan AI Social Media Marketing",
+  title: "In-House Training & Offline Mentoring AI untuk Tim Bisnis & Perusahaan",
   description:
-    "Workshop tatap muka 8x sesi di lokasi bisnis Anda bersama RidleyLab. Bangun sistem konten AI, SOP tim, dan optimasi funnel konten mulai Rp4.500.000/tim.",
+    "In-House Training & workshop tatap muka 8x sesi di lokasi bisnis Anda bersama RidleyLab: Produksi Visual & Video dengan AI, SOP tim, dan Pengantar Meta & TikTok Ads untuk Percepat Jangkauan. Mulai Rp4.500.000/tim.",
   path: program.path,
   image: program.ogImage,
 });

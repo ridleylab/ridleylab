@@ -3,26 +3,26 @@ import { Section } from "@/components/ui/section";
 
 const phases = [
   {
-    step: "Sesi 01 – 02",
+    step: "Sesi 01 - 02",
     title: "Audit Bisnis & Strategi Funnel",
     description:
-      "Memetakan penawaran jasa Anda, profil target klien, bottleneck akun sosial media saat ini, dan menyusun arsitektur funnel TikTok–IG menuju WhatsApp.",
+      "Memetakan penawaran jasa Anda, profil target klien, kendala akun sosial media saat ini, dan menyusun alur funnel TikTok dan Instagram menuju WhatsApp.",
   },
   {
-    step: "Sesi 03 – 04",
-    title: "Instalasi AI Workflow & Prompt Bank",
+    step: "Sesi 03 - 04",
+    title: "Prompt Library, Scripting & Produksi Visual & Video dengan AI",
     description:
-      "Membangun prompt khusus brand voice bisnis Anda untuk riset angle, penyusunan hook, penulisan script video pendek, dan kalender produksi mingguan.",
+      "Membangun prompt khusus brand voice bisnis untuk riset angle dan skrip video pendek, dilanjutkan praktek Produksi Visual & Video dengan AI langsung bersama tim.",
   },
   {
-    step: "Sesi 05 – 06",
-    title: "SOP Tim Konten & Optimasi Funnel CTA",
+    step: "Sesi 05 - 06",
+    title: "SOP Delegasi Tim & Pengantar Meta & TikTok Ads",
     description:
-      "Menyusun SOP delegasi dari riset hingga upload agar tidak bergantung pada owner, dilanjutkan optimasi bio, pinned content, dan pola CTA penarik leads.",
+      "Menyusun SOP delegasi harian dan optimasi profil/CTA agar tidak tergantung owner, plus Pengantar Meta & TikTok Ads untuk Percepat Jangkauan konten potensial.",
   },
   {
-    step: "Sesi 07 – 08",
-    title: "Review Eksekusi Nyata & Optimasi Scale Up",
+    step: "Sesi 07 - 08",
+    title: "Evaluasi Data Nyata & Optimasi Scale Up",
     description:
       "Membedah data konten yang sudah tayang selama mentoring berjalan, memperbaiki bagian yang masih bocor, dan menetapkan ritme kerja jangka panjang.",
   },

@@ -13,9 +13,9 @@ import { programs } from "@/config/programs";
 const program = programs.onlineCourse;
 
 export const metadata = buildMetadata({
-  title: "Online Course Pelatihan AI Social Media Marketing",
+  title: "Online Course Dasar AI Social Media Marketing (Belajar Mandiri)",
   description:
-    "Belajar mandiri 10+ modul AI Social Media Marketing untuk TikTok & Instagram bisnis & brand, lengkap dengan template prompt dan SOP tim hanya Rp199.000.",
+    "Kelas video belajar mandiri untuk perorangan dan pemula: fondasi riset konten, struktur skrip TikTok & Instagram dengan AI, dan template prompt dasar hanya Rp199.000 (tanpa pendampingan).",
   path: program.path,
   image: program.ogImage,
 });

@@ -13,33 +13,33 @@ import { Section } from "@/components/ui/section";
 const deliverables = [
   {
     icon: PlayCircle,
-    title: "10+ Video Pembelajaran",
-    desc: "Materi terstruktur yang bisa dipelajari ulang kapan saja sesuai jadwal Anda.",
+    title: "10+ Video Materi Dasar",
+    desc: "Rekaman terstruktur untuk belajar mandiri sesuai kecepatan Anda sendiri.",
   },
   {
     icon: Sparkles,
-    title: "Template Prompt AI",
-    desc: "Prompt siap adaptasi untuk riset ide, penulisan skrip, dan optimasi penawaran.",
+    title: "Template Prompt Dasar",
+    desc: "Contoh prompt awal untuk latihan riset ide dan penulisan skrip pendek.",
   },
   {
     icon: ClipboardList,
-    title: "SOP Tim Konten",
-    desc: "Membantu workflow harian tim lebih rapi dan konsisten.",
+    title: "Checklist Audit Mandiri",
+    desc: "Daftar periksa dasar untuk merapikan profil TikTok dan Instagram Anda.",
   },
   {
     icon: CheckSquare,
-    title: "Bonus Checklist",
-    desc: "Checklist audit akun dan fondasi profil agar siap menerima leads.",
+    title: "Akses Mandiri 24/7",
+    desc: "Tanpa jadwal kelas kaku, tanpa sesi live Google Meet maupun audit mentor.",
   },
   {
     icon: InfinityIcon,
     title: "Sekali Bayar",
-    desc: "Tidak ada tagihan langganan bulanan untuk mengakses materi course.",
+    desc: "Tidak ada tagihan langganan bulanan untuk mengakses materi course dasar.",
   },
   {
     icon: RefreshCw,
-    title: "Update Materi Baru",
-    desc: "Penyesuaian materi sesuai perkembangan tren konten dan tools AI.",
+    title: "Siap Naik ke Mentoring",
+    desc: "Bila nanti sudah punya tim, Anda dapat lanjut ke In-House Mentoring 8x sesi.",
   },
 ];
 
@@ -51,11 +51,11 @@ export default function CourseOffer() {
       <Container size="xl">
         <div className="text-center max-w-3xl mx-auto mb-12">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white mb-5 leading-tight">
-            Semua Materi Pelatihan AI Ini Bisa Anda Akses Sekali Bayar
+            Mulai Belajar Dasar AI Social Media dengan Sekali Bayar
           </h2>
           <p className="text-zinc-400 text-sm sm:text-base leading-relaxed mb-8">
-            Dirancang untuk membantu bisnis membangun fondasi tim marketing yang
-            lebih rapi, cepat beradaptasi, dan siap berkembang.
+            Pilihan hemat untuk perorangan dan pemula yang ingin memahami
+            fondasi riset serta skrip konten AI secara mandiri.
           </p>
 
           <div className="inline-flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1 rounded-2xl sm:rounded-full bg-white text-zinc-950 px-6 sm:px-7 py-3.5 shadow-lg max-w-full">

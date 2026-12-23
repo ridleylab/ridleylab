@@ -17,33 +17,33 @@ import { Card } from "@/components/ui/card";
 const items = [
   {
     icon: Calendar,
-    title: "8x Sesi Tatap Muka",
-    desc: "Pendampingan langsung untuk strategi, implementasi, serta evaluasi eksekusi.",
+    title: "8x Sesi In-House Tatap Muka",
+    desc: "Pendampingan privat khusus 1 tim perusahaan di lokasi bisnis Anda dari strategi hingga evaluasi.",
   },
   {
     icon: Laptop,
-    title: "Praktek AI Bersama",
-    desc: "Kami pandu tim Anda mengoperasikan AI langsung, tidak hanya memberi materi.",
+    title: "Produksi Visual & Video dengan AI",
+    desc: "Praktek langsung membangun alur produksi konten visual dan video pendek dengan AI agar output tim jauh lebih cepat.",
   },
   {
     icon: Workflow,
-    title: "Workflow AI Lengkap",
-    desc: "SOP produksi yang menggabungkan tenaga manusia dan kecepatan AI.",
+    title: "SOP Delegasi & Prompt Library",
+    desc: "Dokumen SOP produksi harian dan kumpulan prompt khusus brand yang mudah diulang staf Anda.",
   },
   {
     icon: Sparkles,
-    title: "Template Prompt AI",
-    desc: "Prompt siap pakai agar riset dan scripting lebih cepat serta konsisten.",
+    title: "Pengantar Meta & TikTok Ads untuk Percepat Jangkauan",
+    desc: "Dasar praktis mendorong konten organik potensial lewat Ads agar lebih cepat menjangkau calon pembeli.",
   },
   {
     icon: MessageSquare,
     title: "Optimasi Profil & Funnel CTA",
-    desc: "Penataan bio, highlight, dan pola CTA video agar audiens terdorong menghubungi bisnis Anda.",
+    desc: "Penataan bio, highlight, dan pola CTA video agar audiens terdorong menghubungi WhatsApp bisnis Anda.",
   },
   {
     icon: LineChart,
-    title: "Monitoring & Feedback",
-    desc: "Evaluasi sistematis untuk peningkatan performa konten berkelanjutan.",
+    title: "Audit Data & Evaluasi",
+    desc: "Bedah metrik konten dan chat mingguan untuk terus menyempurnakan angle konten yang menghasilkan leads.",
   },
 ];
 

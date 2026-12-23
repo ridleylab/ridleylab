@@ -10,12 +10,12 @@ import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 
 const checklist = [
-  "8x sesi tatap muka langsung",
-  "SOP Produksi Konten",
-  "Workflow Tim Terstruktur",
-  "Template Prompt AI",
-  "Optimasi Profil & CTA",
-  "Evaluasi & Scale-up",
+  "8x sesi in-house tatap muka",
+  "Audit bisnis & strategi funnel",
+  "Produksi Visual & Video dengan AI",
+  "SOP tim & custom prompt library",
+  "Pengantar Meta & TikTok Ads",
+  "Evaluasi data nyata & scale-up",
 ];
 
 export default function MentoringHero() {
@@ -38,7 +38,7 @@ export default function MentoringHero() {
           {/* LEFT CONTENT */}
           <div className="min-w-0 lg:col-span-6">
             <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.09] text-zinc-950 dark:text-zinc-50 mb-6">
-              Offline Mentoring AI Social Media Marketing di Lokasi Bisnis Anda.
+              In-House Training &amp; Offline Mentoring AI untuk Tim Bisnis Anda.
             </h1>
 
             <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-xl mb-8">
@@ -46,9 +46,9 @@ export default function MentoringHero() {
               <span className="font-semibold text-zinc-950 dark:text-zinc-100">
                 {program.priceFormatted} {program.priceUnit}
               </span>
-              ) yang melatih tim Anda menggunakan AI untuk produksi konten dan
-              akuisisi leads secara efektif. Kurikulum khusus, latihan kasus nyata,
-              dan hasil terukur.
+              ) khusus untuk 1 tim perusahaan: mulai dari audit funnel,
+              Produksi Visual &amp; Video dengan AI, SOP delegasi, hingga
+              Pengantar Meta &amp; TikTok Ads untuk Percepat Jangkauan.
             </p>
 
             <div className="grid sm:grid-cols-2 gap-3 mb-8">

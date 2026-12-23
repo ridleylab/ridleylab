@@ -49,13 +49,13 @@ const OG_META: Record<OgSlug, OgSpec> = {
     footerRight: "ridleylab.com/services/website-seo",
   },
   "online-mentoring": {
-    pill: "ONLINE MENTORING · GOOGLE MEET",
-    footerLeft: "Seluruh materi & template Notion/Doc dibagikan setelah sesi",
+    pill: "IN-HOUSE REMOTE · GOOGLE MEET",
+    footerLeft: "Visual & Video AI · SOP Tim · Pengantar Meta & TikTok Ads",
     footerRight: "ridleylab.com/services/online-mentoring",
   },
   "online-course": {
-    pill: "ONLINE COURSE · RP199.000",
-    footerLeft: "Belajar Mandiri 24/7 · Siap Praktek",
+    pill: "KELAS MANDIRI DASAR · RP199.000",
+    footerLeft: "Belajar Mandiri 24/7 · Perorangan & Pemula",
     footerRight: "ridleylab.com/services/online-course",
   },
   services: {
@@ -83,8 +83,8 @@ const OG_META: Record<OgSlug, OgSpec> = {
 function renderHomeBody() {
   const services = [
     {
-      title: "Pelatihan AI Social Media Marketing",
-      subtitle: "Online Course · Online Mentoring · Offline Mentoring",
+      title: "In-House Training & Pelatihan AI Sosmed",
+      subtitle: "Online Course Dasar · Online & Offline Mentoring Tim 8x Sesi",
     },
     {
       title: "Pembuatan Website SEO, GEO & AI-CMS",
@@ -353,7 +353,7 @@ function renderOnlineMentoringBody() {
             color: "#ffffff",
           }}
         >
-          Online Mentoring AI Social Media Marketing
+          Online Mentoring AI untuk Tim Bisnis
         </div>
         <div
           style={{
@@ -430,7 +430,7 @@ function renderOnlineMentoringBody() {
             }}
           >
             <span style={{ fontSize: "15px", fontWeight: 600, color: "#f4f4f5" }}>
-              Screen Share · Bedah Funnel &amp; Prompt AI
+              Screen Share · Visual/Video AI, SOP &amp; Ads
             </span>
             <span style={{ fontSize: "14px", color: "#a1a1aa" }}>Direct Feedback</span>
           </div>
@@ -491,10 +491,10 @@ function renderOnlineMentoringBody() {
 
 function renderOnlineCourseBody() {
   const modules = [
-    { title: "01. Fondasi Funnel TikTok & Instagram", tag: "Video · 18m" },
-    { title: "02. Riset Angle & Hook Kompetitor Pakai AI", tag: "Video + Prompt" },
-    { title: "03. Scripting Video Pendek 30-60 Detik", tag: "Template Siap Pakai" },
-    { title: "04. SOP Produksi Tim & Funnel CTA", tag: "Dokumen SOP" },
+    { title: "01. Fondasi Funnel TikTok & Instagram Dasar", tag: "Video · 18m" },
+    { title: "02. Riset Angle & Hook Kompetitor dengan AI", tag: "Video + Prompt" },
+    { title: "03. Scripting Video Pendek 30-60 Detik", tag: "Template Dasar" },
+    { title: "04. Checklist Profil & Alur Konten Mandiri", tag: "Checklist Dasar" },
   ];
 
   return (
@@ -622,8 +622,8 @@ function renderServicesBody() {
   const cards = [
     {
       num: "01",
-      title: "Pelatihan AI Sosmed",
-      desc: "Online Course Rp199rb · Online & Offline Mentoring 8x sesi untuk tim konten.",
+      title: "In-House Training AI",
+      desc: "Online Course Dasar Rp199rb · In-House Online & Offline Mentoring 8x sesi untuk tim.",
     },
     {
       num: "02",

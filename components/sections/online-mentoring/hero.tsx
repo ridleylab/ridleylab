@@ -15,12 +15,12 @@ import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 
 const checklist = [
-  "8x sesi live via Google Meet",
-  "Kurikulum custom sesuai bisnis",
-  "SOP produksi konten & delegasi",
-  "Template prompt AI siap pakai",
-  "Optimasi profil, bio & funnel CTA",
-  "Evaluasi eksekusi + rekaman sesi",
+  "8x sesi in-house via Google Meet",
+  "Audit bisnis & strategi funnel",
+  "Produksi Visual & Video dengan AI",
+  "SOP tim & custom prompt library",
+  "Pengantar Meta & TikTok Ads",
+  "Evaluasi data nyata + rekaman sesi",
 ];
 
 export default function OnlineMentoringHero() {
@@ -43,7 +43,7 @@ export default function OnlineMentoringHero() {
           {/* LEFT */}
           <div className="min-w-0 lg:col-span-6">
             <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.09] text-zinc-950 dark:text-zinc-50 mb-6">
-              Online Mentoring AI Social Media Marketing Live via Google Meet.
+              In-House Online Mentoring AI untuk Tim Bisnis via Google Meet.
             </h1>
 
             <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-xl mb-8">
@@ -51,9 +51,10 @@ export default function OnlineMentoringHero() {
               <span className="font-semibold text-zinc-950 dark:text-zinc-100">
                 {program.priceFormatted} {program.priceUnit}
               </span>
-              ) untuk tim bisnis &amp; brand di seluruh Indonesia. Bab materi, setup
-              SOP, prompt AI, hingga optimasi profil &amp; funnel konten sama persis dengan
-              Offline Mentoring, tanpa biaya akomodasi ke luar kota.
+              ) khusus untuk 1 tim perusahaan di seluruh Indonesia: mencakup
+              Produksi Visual &amp; Video dengan AI, SOP delegasi, hingga
+              Pengantar Meta &amp; TikTok Ads untuk Percepat Jangkauan. Materi
+              100% sama dengan Offline Mentoring tanpa biaya akomodasi.
             </p>
 
             <div className="grid sm:grid-cols-2 gap-3 mb-8">

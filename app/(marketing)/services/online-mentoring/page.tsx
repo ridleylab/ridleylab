@@ -17,9 +17,9 @@ const program = programs.onlineMentoring;
 export const revalidate = 60;
 
 export const metadata = buildMetadata({
-  title: "Online Mentoring AI Social Media Marketing (Google Meet)",
+  title: "In-House Online Mentoring AI untuk Tim Bisnis & Perusahaan (Google Meet)",
   description:
-    "Program pendampingan live 8x sesi via Google Meet bersama RidleyLab. Kurikulum custom, SOP konten AI, dan optimasi funnel konten Rp4.000.000/tim untuk seluruh Indonesia.",
+    "In-House Training live 8x sesi via Google Meet bersama RidleyLab: Produksi Visual & Video dengan AI, SOP tim, dan Pengantar Meta & TikTok Ads untuk Percepat Jangkauan. Rp4.000.000/tim se-Indonesia.",
   path: program.path,
   image: program.ogImage,
 });

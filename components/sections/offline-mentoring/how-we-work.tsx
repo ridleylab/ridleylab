@@ -5,27 +5,27 @@ import { Section } from "@/components/ui/section";
 const pillars = [
   {
     icon: CalendarCheck,
-    title: "Pendampingan Offline Terstruktur",
+    title: "In-House Training Terstruktur",
     description:
-      "8 sesi tatap muka intensif di lokasi untuk memastikan seluruh implementasi berjalan tanpa hambatan teknis.",
+      "8 sesi tatap muka privat khusus 1 perusahaan agar seluruh tim mempraktekkan materi langsung tanpa hambatan teknis.",
   },
   {
     icon: Target,
-    title: "Strategi Spesifik Bisnis Anda",
+    title: "Audit Bisnis & Strategi Funnel",
     description:
-      "Analisis funnel, positioning jasa, dan target pasar sebelum menyusun blueprint konten bisnis Anda.",
+      "Analisis penawaran, posisi pasar, dan alur konten TikTok & Instagram ke WhatsApp sebelum produksi dimulai.",
   },
   {
     icon: Cpu,
-    title: "Training Tim Berbasis AI",
+    title: "Produksi Visual & Video dengan AI",
     description:
-      "Tim dilatih langsung menggunakan template prompt AI dan SOP produksi agar rutinitas harian jauh lebih efisien.",
+      "Tim dilatih menyusun prompt library, skrip video pendek, dan alur produksi visual/video dengan AI agar kerja jauh lebih cepat.",
   },
   {
     icon: TrendingUp,
-    title: "Evaluasi & Scale-up Rutin",
+    title: "Pengantar Ads & Evaluasi Data",
     description:
-      "Audit performa berkala untuk memastikan sistem konten menghasilkan leads organik yang terukur.",
+      "Pengantar Meta & TikTok Ads untuk Percepat Jangkauan konten potensial, disertai audit performa mingguan yang terukur.",
   },
 ];
 
@@ -35,12 +35,12 @@ export default function MentoringHowWeWork() {
       <Container size="xl">
         <div className="text-center max-w-3xl mx-auto mb-14">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white mb-5 leading-tight">
-            Bukan Cuma Pelatihan, Tapi Langsung Praktek Bersama Tim Anda.
+            Bukan Kelas Teori Umum, Tapi In-House Training Langsung untuk Tim Anda.
           </h2>
           <p className="text-zinc-400 text-sm sm:text-base leading-relaxed">
-            Kami turun mendampingi bisnis Anda membangun workflow AI yang
-            mempercepat seluruh proses dari ide konten hingga distribusi &amp;
-            evaluasi konten.
+            Kami mendampingi tim internal perusahaan Anda membangun mesin konten
+            dengan AI dari riset, produksi visual dan video, hingga distribusi
+            dan evaluasi hasil.
           </p>
         </div>
 

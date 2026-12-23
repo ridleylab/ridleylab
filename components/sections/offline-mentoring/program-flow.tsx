@@ -4,27 +4,31 @@ import { Section } from "@/components/ui/section";
 const steps = [
   {
     num: "01",
-    title: "Audit & Diagnosa",
+    label: "Sesi 01 - 02",
+    title: "Audit Bisnis, Positioning & Strategi Funnel",
     description:
-      "Memetakan kondisi bisnis, target market, serta bottleneck operasional yang menghambat pertumbuhan.",
+      "Memetakan penawaran jasa atau produk, profil calon klien, kendala akun saat ini, serta alur funnel TikTok dan Instagram menuju WhatsApp.",
   },
   {
     num: "02",
-    title: "AI Strategy & Workflow",
+    label: "Sesi 03 - 04",
+    title: "Prompt Library, Scripting & Produksi Visual & Video dengan AI",
     description:
-      "Menyusun SOP kerja tim, template prompt AI khusus brand Anda, dan alur produksi yang efisien.",
+      "Menyusun custom prompt sesuai karakter brand, skrip hook 30-60 detik, serta alur Produksi Visual & Video dengan AI agar tim bekerja jauh lebih cepat.",
   },
   {
     num: "03",
-    title: "Implementasi AI Tools",
+    label: "Sesi 05 - 06",
+    title: "SOP Delegasi Tim, Funnel CTA & Pengantar Meta & TikTok Ads",
     description:
-      "Melatih tim menerapkan AI dalam riset konten, scripting harian, hingga optimasi profil, bio, dan struktur CTA konten.",
+      "Menata SOP kerja harian dan optimasi profil/CTA agar tidak tergantung owner, ditambah Pengantar Meta & TikTok Ads untuk Percepat Jangkauan konten potensial.",
   },
   {
     num: "04",
-    title: "Optimasi & Scale Up",
+    label: "Sesi 07 - 08",
+    title: "Evaluasi Data Nyata & Optimasi Scale Up",
     description:
-      "Evaluasi eksekusi nyata di lapangan agar output leads semakin stabil dan siap ditingkatkan.",
+      "Membedah performa konten yang sudah tayang selama pelatihan, memperbaiki bagian yang bocor, dan mengunci ritme produksi jangka panjang.",
   },
 ];
 
@@ -66,6 +70,9 @@ export default function MentoringProgramFlow() {
                     }`}
                   >
                     <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-6">
+                      <span className="inline-block text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-zinc-950 text-white dark:bg-zinc-100 dark:text-zinc-950 mb-3">
+                        {step.label}
+                      </span>
                       <h3 className="text-lg font-semibold text-zinc-950 dark:text-zinc-50 mb-2">
                         {step.title}
                       </h3>
